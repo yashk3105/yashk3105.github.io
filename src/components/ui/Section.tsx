@@ -16,9 +16,9 @@ export function Section({ id, eyebrow, title, lead, children, className }: Secti
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className={cn("relative mx-auto w-full max-w-7xl px-5 py-28 sm:px-8 md:py-40", className)}
+      className={cn("relative mx-auto w-full max-w-7xl px-5 py-20 sm:px-8 md:py-28", className)}
     >
-      <header className="mb-14 max-w-4xl md:mb-20">
+      <header className="mb-10 max-w-4xl md:mb-14">
         <p className="t-eyebrow mb-6 flex items-center gap-3" data-reveal>
           <span className="h-2 w-2 rounded-full bg-warm" aria-hidden />
           {eyebrow}

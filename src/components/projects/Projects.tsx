@@ -6,7 +6,6 @@ import { visible } from "@/lib/visibility";
 import { Section } from "@/components/ui/Section";
 import { PendingBadge } from "@/components/ui/PendingBadge";
 import { ClinicalDiagram } from "./ClinicalDiagram";
-import { WorkflowCompare } from "./WorkflowCompare";
 import { ProjectVisual } from "./ProjectVisual";
 import { cn } from "@/lib/utils";
 
@@ -79,11 +78,6 @@ export function Projects() {
               {p.id === "clinical-agentic-ai" && (
                 <div className="mt-12" data-reveal>
                   <ClinicalDiagram />
-                </div>
-              )}
-              {p.id === "workflow-automation" && (
-                <div className="mt-12" data-reveal>
-                  <WorkflowCompare />
                 </div>
               )}
             </article>

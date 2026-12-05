@@ -92,9 +92,24 @@ export function MatrixLayer() {
 
   useEffect(() => clear, []);
 
+  // Mark when the hero is behind us so the rain can recede behind reading sections.
+  useEffect(() => {
+    const d = document.documentElement;
+    const onScroll = () => d.classList.toggle("scrolled-past-hero", window.scrollY > window.innerHeight * 0.6);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
     <>
-      {on && <MatrixRain intensity={0.5} interactive className="pointer-events-none fixed inset-0 -z-10 h-full w-full opacity-[0.55]" />}
+      {on && (
+        <MatrixRain
+          intensity={0.5}
+          interactive
+          className="matrix-ambient pointer-events-none fixed inset-0 -z-10 h-full w-full transition-opacity duration-700"
+        />
+      )}
       {intro && (
         <div
           className="fixed inset-0 z-[200] cursor-pointer bg-black"

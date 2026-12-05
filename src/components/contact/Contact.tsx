@@ -20,7 +20,7 @@ export function Contact() {
         style={{ background: "radial-gradient(circle, var(--glow), transparent 65%)" }}
         aria-hidden
       />
-      <div className="mx-auto max-w-7xl px-5 py-32 sm:px-8 md:py-48">
+      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 md:py-32">
         <p className="t-eyebrow mb-5" data-reveal>Contact</p>
         <h2 id="contact-title" className="t-h2 text-balance !text-[clamp(3rem,2rem+6vw,7.5rem)]" data-reveal-lines>
           {["Have an interesting", "problem worth solving?"].map((l, i) => (

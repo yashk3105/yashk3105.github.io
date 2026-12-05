@@ -1,6 +1,5 @@
 import { Hero } from "@/components/hero/Hero";
 import { Overview } from "@/components/identity/Overview";
-import { About } from "@/components/about/About";
 import { Skills } from "@/components/skills/Skills";
 import { ExperienceTimeline } from "@/components/experience/Experience";
 import { Projects } from "@/components/projects/Projects";
@@ -40,7 +39,6 @@ export default function Home() {
           <ArchitectureLab />
         </div>
       </Section>
-      <About />
       <Education />
       <Beyond />
       <Section

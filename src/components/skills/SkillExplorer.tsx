@@ -122,6 +122,7 @@ export function SkillExplorer({ showPending = SHOW_PENDING }: { showPending?: bo
                   aria-pressed={active}
                   aria-controls="skill-detail"
                   title={s.name}
+                  data-domain-color
                   style={{ ["--c" as string]: col }}
                   className={cn(
                     "group relative flex aspect-square w-full flex-col justify-between overflow-hidden rounded-xl border bg-surface-2 p-2.5 text-left transition-all duration-300 [transition-timing-function:var(--ease-spring)] sm:p-3",
@@ -130,7 +131,7 @@ export function SkillExplorer({ showPending = SHOW_PENDING }: { showPending?: bo
                       : "border-line hover:-translate-y-1 hover:border-line-strong",
                   )}
                 >
-                  <span className="absolute inset-x-0 top-0 h-1" style={{ background: col }} aria-hidden />
+                  <span className="absolute inset-x-0 top-0 h-1" data-domain-bar style={{ background: col }} aria-hidden />
                   <span className="font-mono text-[10px] text-subtle" aria-hidden>
                     {n + 1}
                   </span>
@@ -158,13 +159,14 @@ export function SkillExplorer({ showPending = SHOW_PENDING }: { showPending?: bo
             <div className="flex flex-wrap items-center gap-2">
               <span
                 className="rounded-full px-2.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[#0b1030]"
+                data-domain-bar
                 style={{ background: domainColor[selected.domain] }}
               >
                 {domainOf(selected.domain).label}
               </span>
               <PendingBadge status={selected.status} />
             </div>
-            <p className="mt-5 font-mono text-7xl font-medium leading-none text-accent dark:text-[var(--c)]" style={{ ["--c" as string]: domainColor[selected.domain] }} aria-hidden>
+            <p data-domain-color className="mt-5 font-mono text-7xl font-medium leading-none text-accent dark:text-[var(--c)]" style={{ ["--c" as string]: domainColor[selected.domain] }} aria-hidden>
               {symbolFor(selected.name)}
             </p>
             <h3 className="t-h3 mt-4">{selected.name}</h3>

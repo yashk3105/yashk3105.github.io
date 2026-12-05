@@ -86,7 +86,7 @@ export function IdentityCard() {
   };
 
   const face =
-    "flip-face absolute inset-0 flex flex-col overflow-hidden rounded-[22px] bg-[#f6f6fc] p-6 text-[#0f1233] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.65)]";
+    "id-face flip-face absolute inset-0 flex flex-col overflow-hidden rounded-[22px] bg-[var(--card-bg)] p-6 text-[var(--card-fg)] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.65)]";
 
   return (
     <div className="relative mx-auto w-full max-w-[360px] pt-[110px]">
@@ -109,7 +109,7 @@ export function IdentityCard() {
           >
             {/* FRONT */}
             <div className={face} aria-hidden={flipped} inert={flipped}>
-              <div className="flex items-center justify-between text-xs font-medium text-[#4a4f78]">
+              <div className="flex items-center justify-between text-xs font-medium text-[var(--card-muted)]">
                 <span>Engineer ID</span>
                 <span className="inline-flex items-center gap-1.5">
                   <span className="h-2 w-2 rounded-full bg-emerald-600" />
@@ -117,7 +117,7 @@ export function IdentityCard() {
                 </span>
               </div>
 
-              <div className="relative mt-5 grid h-40 w-32 place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#4f46e5] via-[#7c3aed] to-[#c2410c] shadow-[0_10px_30px_-12px_rgba(49,46,129,0.6)]">
+              <div className="id-photo relative mt-5 grid h-40 w-32 place-items-center overflow-hidden rounded-2xl bg-gradient-to-br from-[#4f46e5] via-[#7c3aed] to-[#c2410c] shadow-[0_10px_30px_-12px_rgba(49,46,129,0.6)]">
                 {site.headshot ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
@@ -139,21 +139,21 @@ export function IdentityCard() {
                 <br />
                 Khairnar
               </p>
-              <p className="mt-2 text-[13px] font-semibold leading-snug text-[#4338ca]">{site.title}</p>
+              <p className="mt-2 text-[13px] font-semibold leading-snug text-[var(--card-accent)]">{site.title}</p>
 
               <dl className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3 text-[13px]">
                 <div>
-                  <dt className="text-[#4a4f78]">Based in</dt>
+                  <dt className="text-[var(--card-muted)]">Based in</dt>
                   <dd className="font-semibold">{site.location}</dd>
                 </div>
                 <div>
-                  <dt className="text-[#4a4f78]">At IBM</dt>
+                  <dt className="text-[var(--card-muted)]">At IBM</dt>
                   <dd className="font-semibold">
                     <Tenure />
                   </dd>
                 </div>
                 <div className="col-span-2">
-                  <dt className="text-[#4a4f78]">Experience</dt>
+                  <dt className="text-[var(--card-muted)]">Experience</dt>
                   <dd className="font-semibold">
                     <TotalYears /> in {site.domains.join(" | ")}
                   </dd>
@@ -161,33 +161,33 @@ export function IdentityCard() {
               </dl>
 
               <div className="mt-auto flex items-end justify-between pt-5">
-                <svg viewBox="0 0 150 28" className="h-7 w-40 text-[#0f1233]" aria-hidden>
+                <svg viewBox="0 0 150 28" className="h-7 w-40 text-[var(--card-fg)]" aria-hidden>
                   {Array.from({ length: 46 }).map((_, i) => (
                     <rect key={i} x={i * 3.2} y={0} width={(i * 7) % 3 === 0 ? 2 : 1} height={28} fill="currentColor" />
                   ))}
                 </svg>
-                <span className="text-[11px] text-[#4a4f78]">Tap to flip</span>
+                <span className="text-[11px] text-[var(--card-muted)]">Tap to flip</span>
               </div>
             </div>
 
             {/* BACK */}
             <div className={`${face} flip-back`} aria-hidden={!flipped} inert={!flipped}>
-              <span className="text-xs font-medium text-[#4a4f78]">Summary</span>
-              <p className="mt-3 text-[14.5px] leading-relaxed text-[#2c3160]">
+              <span className="text-xs font-medium text-[var(--card-muted)]">Summary</span>
+              <p className="mt-3 text-[14.5px] leading-relaxed text-[var(--card-body)]">
                 Technical lead, AI engineer and forward deployed engineer at IBM, with 5+ years across healthcare, agentic AI and
                 finance. I connect software architecture, data engineering and applied AI into systems that are
                 auditable and built for production.
               </p>
-              <p className="mt-5 text-xs font-medium text-[#4a4f78]">Core competencies</p>
+              <p className="mt-5 text-xs font-medium text-[var(--card-muted)]">Core competencies</p>
               <ul className="mt-2 space-y-1.5 text-sm font-medium">
                 {competencies.map((c) => (
                   <li key={c.id} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#4338ca]" aria-hidden />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[var(--card-accent)]" aria-hidden />
                     {c.title}
                   </li>
                 ))}
               </ul>
-              <div className="mt-auto pt-5 [&_a]:border-[#d5d7ea] [&_a]:bg-white [&_a]:text-[#2c3160]">
+              <div className="mt-auto pt-5 [&_a]:border-[var(--card-line)] [&_a]:bg-white [&_a]:text-[var(--card-body)]">
                 <SocialLinks size="sm" />
               </div>
             </div>
