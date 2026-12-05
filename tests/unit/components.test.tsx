@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { SkillExplorer } from "@/components/skills/SkillExplorer";
-import { IdentityCard } from "@/components/identity/IdentityCard";
+import { ProfilePanel } from "@/components/identity/ProfilePanel";
 import { ArchitectureLab } from "@/components/architecture/ArchitectureLab";
 import { AskAboutYash } from "@/components/assistant/AskAboutYash";
 import { ExperienceTimeline } from "@/components/experience/Experience";
@@ -37,16 +37,17 @@ describe("SkillExplorer", () => {
   });
 });
 
-describe("IdentityCard", () => {
-  it("flips with an accessible toggle and hides the inactive face", async () => {
-    const user = userEvent.setup();
-    const { container } = render(<IdentityCard />);
-    const btn = screen.getByRole("button", { name: /flip card/i });
-    expect(btn).toHaveAttribute("aria-pressed", "false");
-    await user.click(btn);
-    expect(screen.getByRole("button", { name: /show front/i })).toHaveAttribute("aria-pressed", "true");
-    expect(container.querySelector(".flip-inner")).toHaveAttribute("data-flipped", "true");
-    expect(container.querySelector(".flip-back")).toHaveAttribute("aria-hidden", "false");
+describe("ProfilePanel", () => {
+  it("shows the exact title, the two employers and contact links", () => {
+    render(<ProfilePanel />);
+    expect(screen.getByText("Technical Lead | AI Engineer | Forward Deployed Engineer")).toBeInTheDocument();
+    expect(screen.getAllByText(/IBM ·/).length).toBeGreaterThan(0);
+    expect(screen.getByText(/Elevance Health/)).toBeInTheDocument();
+    expect(screen.getByText(/Developer Senior, 2021–2023/)).toBeInTheDocument();
+    expect(screen.getByText("Healthcare | Agentic AI | Finance")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Résumé/ })).toHaveAttribute("target", "_blank");
+    expect(screen.getByRole("link", { name: /LinkedIn/ })).toBeInTheDocument();
+    expect(screen.queryByText(/client/i)).toBeNull();
   });
 });
 
