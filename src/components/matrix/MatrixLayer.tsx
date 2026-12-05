@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MATRIX_EVENT, isMatrixOn, setMatrix } from "@/lib/matrix";
 import { MatrixRain } from "./MatrixRain";
+import { GATE_EVENT, isGateOpen } from "@/lib/gate";
 
 export const MATRIX_REQUEST = "matrix-request";
 
@@ -19,6 +20,7 @@ const LINES = ["Wake up, visitor…", "The Matrix has you…", "Follow the white
  */
 export function MatrixLayer() {
   const [on, setOn] = useState(false);
+  const [gated, setGated] = useState(true);
   const [intro, setIntro] = useState(false);
   const [typed, setTyped] = useState<string[]>([]);
   const timers = useRef<number[]>([]);
@@ -63,8 +65,12 @@ export function MatrixLayer() {
   );
 
   useEffect(() => {
-    const sync = () => setOn(isMatrixOn());
+    const sync = () => {
+      setOn(isMatrixOn());
+      setGated(isGateOpen());
+    };
     sync();
+    window.addEventListener(GATE_EVENT, sync);
     const onReq = (e: Event) => toggle((e as CustomEvent<boolean>).detail);
     window.addEventListener(MATRIX_EVENT, sync);
     window.addEventListener(MATRIX_REQUEST, onReq);
@@ -85,6 +91,7 @@ export function MatrixLayer() {
     window.addEventListener("keydown", onKey);
     return () => {
       window.removeEventListener(MATRIX_EVENT, sync);
+      window.removeEventListener(GATE_EVENT, sync);
       window.removeEventListener(MATRIX_REQUEST, onReq);
       window.removeEventListener("keydown", onKey);
     };
@@ -103,7 +110,7 @@ export function MatrixLayer() {
 
   return (
     <>
-      {on && (
+      {on && !gated && (
         <>
           <MatrixRain
             intensity={0.8}

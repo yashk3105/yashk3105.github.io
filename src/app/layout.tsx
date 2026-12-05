@@ -8,7 +8,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CommandPaletteLauncher } from "@/components/layout/CommandPaletteLauncher";
 import { RevealObserver } from "@/components/ui/RevealObserver";
-import { Intro } from "@/components/layout/Intro";
+import { PillGate } from "@/components/gate/PillGate";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { Spotlight } from "@/components/ui/Spotlight";
 
@@ -76,8 +76,13 @@ export const viewport: Viewport = {
   colorScheme: "dark light",
 };
 
-/** Runs before paint: applies the saved/system theme and marks JS as available. */
-const themeScript = `(function(){try{var d=document.documentElement;d.classList.add('js');var p=localStorage.getItem('theme')||'system';var t=p==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):p;d.dataset.theme=t;d.dataset.themePref=p;if(localStorage.getItem('matrix')!=='off'){d.dataset.matrix='on';d.dataset.theme='dark'}if(sessionStorage.getItem('intro')||location.hash)d.classList.add('intro-done');else{sessionStorage.setItem('intro','1');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.style.setProperty('--intro-delay','2.2s');setTimeout(function(){d.classList.add('intro-done')},2900)}}catch(e){document.documentElement.dataset.theme='dark'}})();`;
+/**
+ * Runs before paint: applies the saved/system theme and the Matrix look, marks JS as available,
+ * and opens the pill gate for a first visit to the home page this session (not for deep links
+ * or crawlers).
+ */
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const themeScript = `(function(){try{var d=document.documentElement;d.classList.add('js');var p=localStorage.getItem('theme')||'system';var t=p==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):p;d.dataset.theme=t;d.dataset.themePref=p;if(localStorage.getItem('matrix')!=='off'){d.dataset.matrix='on';d.dataset.theme='dark'}var home=location.pathname.replace(/\\/+$/,'')===${JSON.stringify(basePath)};if(home&&!location.hash&&!sessionStorage.getItem('pill')&&!/bot|crawl|spider|slurp|lighthouse|preview/i.test(navigator.userAgent))d.classList.add('gate-open')}catch(e){document.documentElement.dataset.theme='dark'}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -95,7 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body className="min-h-screen overflow-x-clip">
-        <Intro />
+        <PillGate />
         <Spotlight />
         <MatrixLayer />
         <SmoothScroll />

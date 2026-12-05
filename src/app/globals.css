@@ -120,10 +120,10 @@ html[data-matrix="on"] {
 }
 /* Full-strength rain in the hero; a quiet backdrop behind reading sections. */
 .matrix-ambient {
-  opacity: 0.6;
+  opacity: 0.4;
 }
 html.scrolled-past-hero .matrix-ambient {
-  opacity: 0.2;
+  opacity: 0.18;
 }
 html[data-matrix="on"] body {
   background: transparent;
@@ -487,58 +487,345 @@ html.lenis body {
   letter-spacing: -0.01em;
 }
 
-/* ---------- Intro (pure CSS timeline, so it can never get stuck) ---------- */
-.intro {
+/* ---------- Pill gate (first visit) ---------- */
+.pill-gate {
   display: none;
 }
-.js:not(.intro-done) .intro {
+html.gate-open,
+html.gate-open body {
+  overflow: hidden;
+}
+.js.gate-open .pill-gate {
+  --split: 0.5;
   display: grid;
+  place-items: center;
   position: fixed;
   inset: 0;
-  z-index: 200;
-  place-items: center;
-  background: var(--bg);
-  animation: intro-out 0.7s var(--ease-spring) 2.1s forwards;
+  z-index: 300;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s var(--ease-spring),
+    filter 0.65s ease;
 }
-@keyframes intro-out {
+.pill-gate[data-leaving] {
+  opacity: 0;
+  transform: scale(1.06);
+  filter: blur(6px);
+  pointer-events: none;
+}
+/* The landing page waits for the choice. */
+.gate-open .hero-anim {
+  animation-play-state: paused !important;
+}
+.gate-world {
+  position: absolute;
+  inset: 0;
+}
+.gate-world-red {
+  background: #000;
+  clip-path: inset(0 calc((1 - var(--split)) * 100%) 0 0);
+}
+.gate-world-blue {
+  background: radial-gradient(120% 90% at 85% 15%, #1d2670 0%, #0b1030 55%, #060920 100%);
+  clip-path: inset(0 0 0 calc(var(--split) * 100%));
+}
+.gate-seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--split) * 100%);
+  width: 1px;
+  background: linear-gradient(180deg, transparent, rgb(255 255 255 / 0.75) 30%, rgb(255 255 255 / 0.75) 70%, transparent);
+  box-shadow:
+    -6px 0 24px 1px rgb(0 255 102 / 0.35),
+    6px 0 24px 1px rgb(129 120 255 / 0.45);
+}
+.gate-orb {
+  position: absolute;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+}
+.gate-orb-a {
+  right: -22vmax;
+  top: -28vmax;
+  background: radial-gradient(circle, rgb(129 120 255 / 0.42), transparent 62%);
+  animation: orb-drift 14s ease-in-out infinite alternate;
+}
+.gate-orb-b {
+  right: 4vmax;
+  bottom: -40vmax;
+  background: radial-gradient(circle, rgb(103 232 249 / 0.2), transparent 62%);
+  animation: orb-drift 19s ease-in-out infinite alternate-reverse;
+}
+@keyframes orb-drift {
   to {
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-2%);
+    transform: translate3d(-8vmax, 5vmax, 0) scale(1.12);
   }
 }
-.intro .n {
-  opacity: 0.15;
-  animation: intro-node 0.5s ease forwards;
+.gate-grid {
+  background-image:
+    linear-gradient(rgb(165 172 230 / 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(165 172 230 / 0.08) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(60% 70% at 72% 50%, #000, transparent);
 }
-.intro .e {
-  stroke-dasharray: 120;
-  stroke-dashoffset: 120;
-  animation: intro-edge 0.6s ease forwards;
+.gate-content,
+.gate-ui,
+.gate-choice > span:not(.pill-float):not(.pill-shadow) {
+  transition:
+    opacity 0.45s ease,
+    transform 0.6s var(--ease-spring);
 }
-@keyframes intro-node {
-  to {
+.pill-gate:not([data-state="idle"]) .gate-ui,
+.pill-gate:not([data-state="idle"]) .gate-choice > span:not(.pill-float):not(.pill-shadow) {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+/* A flash of the chosen world. */
+.pill-gate[data-state="red"]::after,
+.pill-gate[data-state="blue"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: gate-flash 1s ease-out forwards;
+}
+.pill-gate[data-state="red"]::after {
+  background: radial-gradient(circle at 50% 55%, rgb(0 255 102 / 0.35), transparent 60%);
+}
+.pill-gate[data-state="blue"]::after {
+  background: radial-gradient(circle at 50% 55%, rgb(190 198 255 / 0.55), transparent 65%);
+}
+@keyframes gate-flash {
+  from {
     opacity: 1;
   }
-}
-@keyframes intro-edge {
   to {
-    stroke-dashoffset: 0;
+    opacity: 0;
   }
 }
-.intro-bar {
-  transform-origin: left;
-  transform: scaleX(0);
-  animation: intro-bar 1.9s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+
+/* Pills: glossy gel capsules that float, tilt toward the cursor and turn upright on hover. */
+.gate-choice {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 0.3s ease;
 }
-@keyframes intro-bar {
+.gate-choice:focus-visible {
+  box-shadow: 0 0 0 2px rgb(255 255 255 / 0.85);
+}
+.pill-float {
+  display: block;
+  perspective: 600px;
+  animation: pill-float 5s ease-in-out infinite;
+}
+@keyframes pill-float {
+  50% {
+    transform: translateY(-12px);
+  }
+}
+.pill-tilt {
+  display: block;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+}
+.pill-turn {
+  display: block;
+  transition:
+    transform 0.8s var(--ease-spring),
+    opacity 0.5s ease;
+}
+.pill-turn-red {
+  transform: rotate(-34deg);
+}
+.pill-turn-blue {
+  transform: rotate(34deg);
+}
+.gate-choice:hover .pill-turn,
+.gate-choice:focus-visible .pill-turn {
+  transform: rotate(0deg) scale(1.14);
+}
+.pill-gate[data-state="red"] [data-pill="red"] .pill-turn,
+.pill-gate[data-state="blue"] [data-pill="blue"] .pill-turn {
+  transform: rotate(0deg) scale(1.9);
+  opacity: 0;
+  filter: brightness(1.8);
+  transition:
+    transform 0.55s cubic-bezier(0.5, 0, 0.2, 1),
+    opacity 0.45s ease,
+    filter 0.3s ease;
+}
+html .pill-gate h2.t-h2 {
+  text-shadow: 0 2px 40px rgb(0 0 0 / 0.9);
+}
+.gate-choice > span:not(.pill-float):not(.pill-shadow) {
+  text-shadow: 0 1px 12px rgb(0 0 0 / 0.95);
+}
+.pill-gate[data-state="red"] [data-pill="blue"],
+.pill-gate[data-state="blue"] [data-pill="red"] {
+  opacity: 0;
+  transform: translateY(30px) scale(0.9);
+  transition:
+    opacity 0.4s ease,
+    transform 0.6s var(--ease-spring);
+}
+.pill {
+  display: block;
+  position: relative;
+  width: clamp(6.2rem, 21vw, 9.5rem);
+  height: clamp(2.5rem, 8.4vw, 3.75rem);
+  border-radius: 999px;
+  transition: box-shadow 0.4s ease;
+}
+.pill::before {
+  content: "";
+  position: absolute;
+  left: 13%;
+  right: 13%;
+  top: 9%;
+  height: 34%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0));
+}
+.pill::after {
+  content: "";
+  position: absolute;
+  top: 7%;
+  bottom: 7%;
+  left: 50%;
+  width: 1.5px;
+  background: rgb(0 0 0 / 0.22);
+  box-shadow: 1px 0 0 rgb(255 255 255 / 0.14);
+}
+.pill-red {
+  background: linear-gradient(180deg, #ff9a9a 0%, #f03434 34%, #b70f0f 68%, #5c0404 100%);
+  box-shadow:
+    inset 0 -9px 16px rgb(60 0 0 / 0.55),
+    inset 0 3px 6px rgb(255 255 255 / 0.35),
+    0 0 40px -6px rgb(255 40 40 / 0.65),
+    0 0 110px -24px rgb(255 40 40 / 0.6);
+}
+.pill-blue {
+  background: linear-gradient(180deg, #b6d0ff 0%, #4182ff 34%, #1d40d2 68%, #0a186a 100%);
+  box-shadow:
+    inset 0 -9px 16px rgb(0 10 70 / 0.55),
+    inset 0 3px 6px rgb(255 255 255 / 0.35),
+    0 0 40px -6px rgb(70 120 255 / 0.7),
+    0 0 110px -24px rgb(70 120 255 / 0.65);
+}
+.gate-choice:hover .pill-red,
+.gate-choice:focus-visible .pill-red {
+  box-shadow:
+    inset 0 -9px 16px rgb(60 0 0 / 0.55),
+    inset 0 3px 6px rgb(255 255 255 / 0.4),
+    0 0 60px 0 rgb(255 40 40 / 0.8),
+    0 0 160px -10px rgb(255 40 40 / 0.7);
+}
+.gate-choice:hover .pill-blue,
+.gate-choice:focus-visible .pill-blue {
+  box-shadow:
+    inset 0 -9px 16px rgb(0 10 70 / 0.55),
+    inset 0 3px 6px rgb(255 255 255 / 0.4),
+    0 0 60px 0 rgb(70 120 255 / 0.85),
+    0 0 160px -10px rgb(70 120 255 / 0.75);
+}
+.pill-shadow {
+  display: block;
+  width: clamp(4.5rem, 15vw, 7rem);
+  height: 12px;
+  margin-top: 22px;
+  border-radius: 50%;
+  animation: pill-shadow 5s ease-in-out infinite;
+}
+.pill-shadow-red {
+  background: radial-gradient(closest-side, rgb(255 50 50 / 0.45), transparent);
+}
+.pill-shadow-blue {
+  background: radial-gradient(closest-side, rgb(90 130 255 / 0.5), transparent);
+}
+@keyframes pill-shadow {
+  50% {
+    transform: scaleX(0.78);
+    opacity: 0.55;
+  }
+}
+.pill-gate:not([data-state="idle"]) .pill-shadow {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.gate-wake {
+  animation: fadeUp 0.3s ease both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pill-float,
+  .pill-shadow,
+  .gate-orb {
+    animation: none;
+  }
+  .pill-turn,
+  .js.gate-open .pill-gate {
+    transition: none;
+  }
+}
+
+/* ---------- Hero ---------- */
+.hero-name {
+  font-size: clamp(3.6rem, 10.4vw, 11rem);
+}
+/* Line masks reveal the name, then let go so the Matrix glow isn't clipped into boxes. */
+.hero-line {
+  overflow: hidden;
+  animation: unclip 0s linear forwards;
+  animation-delay: calc(var(--line-delay, 0ms) + 1.15s);
+}
+@keyframes unclip {
   to {
-    transform: scaleX(1);
+    overflow: visible;
+  }
+}
+.portrait-mask {
+  mask-image: radial-gradient(85% 80% at 50% 45%, #000 62%, transparent 100%);
+}
+.hud-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-color: color-mix(in oklab, var(--accent) 60%, transparent);
+}
+.magnetic {
+  transition: transform 0.45s var(--ease-spring);
+  will-change: transform;
+}
+.scroll-line {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 36px;
+  overflow: hidden;
+  background: var(--border);
+}
+.scroll-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  animation: scroll-line 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes scroll-line {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(100%);
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .js:not(.intro-done) .intro {
-    display: none;
+  .scroll-line::after {
+    animation: none;
   }
 }
 
@@ -549,11 +836,10 @@ html.lenis body {
   inset: 0;
   z-index: 1;
   background: radial-gradient(600px circle at var(--mx, -999px) var(--my, -999px), var(--glow), transparent 45%);
-  opacity: 0.55;
-  mix-blend-mode: screen;
+  /* Plain alpha (no blend mode): a full-screen blend over the animated rain is costly. */
+  opacity: 0.45;
 }
 [data-theme="light"] .spotlight {
-  mix-blend-mode: multiply;
   opacity: 0.35;
 }
 
