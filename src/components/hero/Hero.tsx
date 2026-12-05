@@ -45,7 +45,7 @@ export function Hero() {
 
         <div className="mt-auto pt-10">
           <div style={rise(380)}>
-            <p className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-xs uppercase tracking-[0.14em] text-subtle">
+            <p className="mb-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[11px] uppercase tracking-[0.06em] text-subtle sm:text-xs sm:tracking-[0.14em]">
               <span className="inline-flex items-center gap-2">
                 <span className="relative flex h-2 w-2">
                   <span className="pulse-ring absolute inline-flex h-full w-full rounded-full bg-ok" />
@@ -57,11 +57,11 @@ export function Hero() {
                 <MapPin className="h-3 w-3" aria-hidden />
                 {site.location}
               </span>
-              <span className="inline-flex items-center gap-2 text-fg/80">
+              <span className="inline-flex basis-full flex-wrap items-center gap-x-2 gap-y-1 whitespace-nowrap text-fg/80 sm:basis-auto">
                 <span>5+ yrs</span>
                 <span className="text-accent" aria-hidden>·</span>
                 {site.domains.map((d, i) => (
-                  <span key={d} className="inline-flex items-center gap-2">
+                  <span key={d} className="inline-flex items-center gap-2 whitespace-nowrap">
                     {i > 0 && <span className="text-accent" aria-hidden>|</span>}
                     {d}
                   </span>
