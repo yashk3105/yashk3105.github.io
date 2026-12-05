@@ -104,11 +104,14 @@ export function MatrixLayer() {
   return (
     <>
       {on && (
-        <MatrixRain
-          intensity={0.5}
-          interactive
-          className="matrix-ambient pointer-events-none fixed inset-0 -z-10 h-full w-full transition-opacity duration-700"
-        />
+        <>
+          <MatrixRain
+            intensity={0.8}
+            interactive
+            className="matrix-ambient pointer-events-none fixed inset-0 -z-10 h-full w-full transition-opacity duration-700"
+          />
+          <div aria-hidden className="crt pointer-events-none fixed inset-0 z-[70]" />
+        </>
       )}
       {intro && (
         <div
