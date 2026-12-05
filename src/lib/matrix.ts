@@ -1,4 +1,4 @@
-/** "Matrix mode": a green-on-black skin with digital rain. Toggled by the red pill, the command palette, or typing "neo". */
+/** "Matrix mode" (the default look): green-on-black with digital rain. The blue pill switches to the classic look; the red pill, the command palette or typing "neo" switch back. */
 export const MATRIX_EVENT = "matrixchange";
 
 export function isMatrixOn(): boolean {

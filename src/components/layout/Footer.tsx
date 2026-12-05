@@ -14,7 +14,7 @@ export function Footer() {
         </div>
         <SocialLinks size="sm" />
         <p className="font-mono text-[11px] text-subtle">
-          Built with Next.js, TypeScript & Tailwind. Psst: take the red pill, or type “neo”.{" "}
+          Built with Next.js, TypeScript & Tailwind. Prefer the classic look? Take the blue pill (or type “neo”).{" "}
           <Link href="/#top" className="underline-offset-4 hover:text-fg hover:underline">
             Back to top
           </Link>

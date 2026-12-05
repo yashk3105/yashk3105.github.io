@@ -46,7 +46,6 @@ export function ExperienceTimeline({ showPending = SHOW_PENDING }: { showPending
                   <span>
                     <span className="block font-display text-3xl font-bold tracking-tight sm:text-4xl">
                       {r.company}
-                      {r.client && <span className="ml-2 align-middle font-mono text-xs font-normal tracking-normal text-subtle">client: {r.client}</span>}
                     </span>
                     <span className="mt-1.5 block text-base font-medium text-accent">
                       {r.functionalTitle ?? (showPending ? "Title pending confirmation" : "Software development")}

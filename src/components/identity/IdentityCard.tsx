@@ -174,8 +174,8 @@ export function IdentityCard() {
             <div className={`${face} flip-back`} aria-hidden={!flipped} inert={!flipped}>
               <span className="text-xs font-medium text-[#4a4f78]">Summary</span>
               <p className="mt-3 text-[14.5px] leading-relaxed text-[#2c3160]">
-                Technical lead, AI engineer and forward deployed engineer at IBM, embedded with Fortune 500 healthcare and
-                life-sciences teams. I connect software architecture, data engineering and applied AI into systems that are
+                Technical lead, AI engineer and forward deployed engineer at IBM, with 5+ years across healthcare, agentic AI and
+                finance. I connect software architecture, data engineering and applied AI into systems that are
                 auditable and built for production.
               </p>
               <p className="mt-5 text-xs font-medium text-[#4a4f78]">Core competencies</p>

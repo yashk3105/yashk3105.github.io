@@ -3,7 +3,7 @@ import type { Competency, Education, Interest, Metric, Role, Verification } from
 export const philosophy = {
   lead: "I build systems where engineering decisions have real business consequences.",
   body: [
-    "For 5+ years I've built healthcare data and AI systems for Fortune 500 healthcare and life-sciences organisations, the last three at IBM. Today I architect a production agentic AI platform; before that I led two agile claims-automation teams.",
+    "For 5+ years I've built data and AI systems across healthcare, life sciences and healthcare finance, the last three at IBM. Today I architect a production agentic AI platform; before that I led two agile claims-automation teams.",
     "My work sits where software architecture, enterprise data, intelligent automation and applied AI meet. In healthcare, that intersection is unforgiving: data is fragmented, rules are complex, and every automated decision has to be explainable to someone accountable for it.",
     "So I design for the boring properties first: clear contracts between components, validation at every boundary, observable workflows, and a human in the loop wherever judgement matters. Then I make it fast.",
   ],
@@ -68,13 +68,12 @@ export const competencies: Competency[] = [
 
 /**
  * Employment history, from Yash's Master résumé. Yash asked for one IBM role under the
- * headline title, with no client names anywhere: engagements are described by industry.
+ * headline title; work is described by domain only.
  */
 export const roles: Role[] = [
   {
     id: "ibm",
     company: "IBM",
-    client: null,
     officialTitle: null,
     functionalTitle: "Technical Lead | AI Engineer | Forward Deployed Engineer",
     start: "2023-11",
@@ -83,11 +82,11 @@ export const roles: Role[] = [
     location: "Atlanta, GA",
     status: "verified",
     summary:
-      "Client-embedded with Fortune 500 healthcare and life-sciences organisations: architecting production agentic AI, leading engineering teams and delivering enterprise data platforms.",
+      "Architecting production agentic AI, leading engineering teams and delivering enterprise data platforms.",
     focus: ["Agentic AI", "Amazon Bedrock (Claude)", "LangChain", "Snowflake", "Salesforce Health Cloud", "Team leadership"],
     details: [
       {
-        label: "Clinical agentic AI · healthcare payer",
+        label: "Clinical agentic AI · Healthcare",
         items: [
           "Architected a production agentic AI platform (Claude on Amazon Bedrock) automating clinical data validation and discrepancy analysis for 10+ analysts: 80% higher productivity and $15M+ in annual budget reallocation.",
           "Designed LangChain agent orchestration for validation, exception handling and reporting, keeping PHI in the Snowflake processing layer and sending models only aggregated data.",
@@ -95,7 +94,7 @@ export const roles: Role[] = [
         ],
       },
       {
-        label: "Health-cloud data engineering · life sciences",
+        label: "Health-cloud data engineering · Life sciences",
         items: [
           "Delivered a cross-database integration for a patient and provider portal with 20,000+ daily visitors: ETL that merges, de-duplicates and ranks records.",
           "Audited 2,000+ Salesforce objects and removed redundant schema with zero downtime; redesigned drug master data (NDC) with an MDM model.",
@@ -103,7 +102,7 @@ export const roles: Role[] = [
         ],
       },
       {
-        label: "Claims systems · healthcare payer",
+        label: "Claims systems · Healthcare finance",
         items: [
           "Led two cross-functional agile teams (5+ engineers) delivering claims automation, eligibility and provider integration.",
           "Improved claims processing performance 40%; cut report generation time 80% and manual reporting effort 90%.",
@@ -115,8 +114,7 @@ export const roles: Role[] = [
   },
   {
     id: "previous",
-    company: "Fortune 500 health insurer",
-    client: null,
+    company: "Elevance Health",
     officialTitle: null,
     functionalTitle: "Developer Senior",
     start: "2021-06",
@@ -161,7 +159,7 @@ export const metrics: Metric[] = [
     suffix: "M+",
     label: "Annual budget reallocation enabled",
     kind: "budget-reallocation",
-    measures: "Annual budget the client could reallocate. This is reallocation, not savings or revenue.",
+    measures: "Annual budget the business could reallocate. This is reallocation, not savings or revenue.",
     context: "Clinical agentic AI platform, IBM.",
     projectId: "clinical-agentic-ai",
     status: "verified",

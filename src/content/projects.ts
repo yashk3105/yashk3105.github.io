@@ -18,7 +18,7 @@ export const projects: CaseStudy[] = [
     problem:
       "Clinical analysts validated data and investigated discrepancies largely by hand: reconciling fragmented healthcare data, checking it against complex rules, and writing up what they found. It was slow, hard to scale and easy to get inconsistent.",
     context:
-      "Built at IBM for a Fortune 500 healthcare payer. Clinical data feeds decisions that matter, so automation had to raise throughput without weakening governance or the ability to explain why a record was flagged, and protected health information could not be exposed to a model.",
+      "Built at IBM in healthcare. Clinical data feeds decisions that matter, so automation had to raise throughput without weakening governance or the ability to explain why a record was flagged, and protected health information could not be exposed to a model.",
     role:
       "At IBM, architected the platform end to end: agent orchestration, the data pipelines feeding it, the analyst dashboard, and the auditing and observability tooling.",
     solution:
@@ -66,20 +66,20 @@ export const projects: CaseStudy[] = [
     ],
     links: [],
     confidentiality:
-      "The diagram is illustrative. Nothing here reproduces client code, identifiers, endpoints or data.",
+      "The diagram is illustrative. Nothing here reproduces proprietary code, identifiers, endpoints or data.",
   },
   {
     id: "workflow-automation",
     slug: "claims-automation-analytics",
     index: "02",
     title: "Claims Automation & Analytics",
-    tagline: "Faster claims processing, automated reporting and fraud detection for a Fortune 500 healthcare payer.",
+    tagline: "Faster claims processing, automated reporting and fraud detection in healthcare finance.",
     label: "Production",
     status: "verified",
     problem:
       "Claims processing was held back by slow data retrieval and validation, reports took too long to generate and needed heavy manual effort, and improper payouts from upcoding were hard to catch.",
     context:
-      "Built at IBM for a Fortune 500 healthcare payer, as technical lead of two cross-functional agile teams (5+ engineers) delivering claims automation, eligibility and provider integration.",
+      "Built at IBM in healthcare finance, as technical lead of two cross-functional agile teams (5+ engineers) delivering claims automation, eligibility and provider integration.",
     role: "At IBM, led both teams and drove the performance, reporting, fraud-detection and microservices work.",
     solution:
       "Cut latency in data retrieval and validation; tuned SQL and indexing in the Teradata warehouse; replaced manual reports with Python automation; built upcoding-fraud detection with Pandas, NumPy and AutoML; and migrated legacy adjudication logic to microservices on AWS.",
@@ -118,7 +118,7 @@ export const projects: CaseStudy[] = [
       "Upcoding-fraud detection identified about $19M in suspected improper payouts.",
     ],
     links: [],
-    confidentiality: "No client process details, code or data are shown.",
+    confidentiality: "No proprietary process details, code or data are shown.",
   },
   {
     id: "enterprise-api",
@@ -131,7 +131,7 @@ export const projects: CaseStudy[] = [
     problem:
       "A life-sciences company's patient and provider portal needed data from disparate databases merged into one trustworthy view, while drug master data had quality defects affecting pharmacy systems.",
     context:
-      "Built at IBM for a Fortune 500 life-sciences company on Salesforce Health Cloud, for a portal with 20,000+ daily visitors.",
+      "Built at IBM in life sciences on Salesforce Health Cloud, for a portal with 20,000+ daily visitors.",
     role:
       "At IBM, led technical discovery with stakeholders, designed and delivered the integration, and mentored 3 junior developers.",
     solution:
@@ -163,7 +163,7 @@ export const projects: CaseStudy[] = [
     results: ["daily-visitors"],
     lessons: ["Data quality is a design problem first: the model you choose decides which defects are even possible."],
     links: [],
-    confidentiality: "No client endpoints, schemas or code are shown.",
+    confidentiality: "No proprietary endpoints, schemas or code are shown.",
   },
   {
     id: "fullstack",

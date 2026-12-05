@@ -32,7 +32,7 @@ const visuals: Record<string, V> = {
   },
   "enterprise-api": {
     nodes: [
-      { id: "cl", x: 40, y: 120, label: "Client" },
+      { id: "cl", x: 40, y: 120, label: "Consumer" },
       { id: "gw", x: 145, y: 120, label: "Gateway" },
       { id: "sv", x: 255, y: 120, label: "Service", hot: true },
       { id: "ca", x: 370, y: 50, label: "Cache" },
