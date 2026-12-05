@@ -57,35 +57,6 @@
   --shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 30px 60px -30px rgb(0 0 0 / 0.7);
 }
 
-/* ID card palette (a light badge by default; a phosphor terminal badge in Matrix mode). */
-:root {
-  --card-bg: #f6f6fc;
-  --card-fg: #0f1233;
-  --card-body: #2c3160;
-  --card-muted: #4a4f78;
-  --card-accent: #4338ca;
-  --card-line: #d5d7ea;
-}
-html[data-matrix="on"] {
-  --card-bg: #04150c;
-  --card-fg: #e6fff0;
-  --card-body: #b9f5cc;
-  --card-muted: #7fd89c;
-  --card-accent: #33ff85;
-  --card-line: rgb(0 255 102 / 0.35);
-}
-html[data-matrix="on"] .id-face {
-  border: 1px solid rgb(0 255 102 / 0.35);
-  box-shadow: 0 0 0 1px rgb(0 255 102 / 0.08), 0 0 50px -12px rgb(0 255 102 / 0.45), 0 40px 80px -30px rgb(0 0 0 / 0.8);
-  background-image: repeating-linear-gradient(0deg, rgb(0 255 102 / 0.035) 0 1px, transparent 1px 3px);
-}
-html[data-matrix="on"] .id-photo {
-  background: #00ff66;
-  box-shadow: 0 0 0 1px rgb(0 255 102 / 0.5), 0 0 24px -6px rgb(0 255 102 / 0.6);
-}
-html[data-matrix="on"] .id-face img {
-  filter: saturate(0.85) contrast(1.05);
-}
 /* Skill tiles and accents: one phosphor palette instead of per-domain colours. */
 html[data-matrix="on"] [data-domain-color] {
   --c: #33ff85 !important;
@@ -308,23 +279,64 @@ body {
   transform: none;
 }
 
-/* Identity card 3D flip */
-.flip-scene {
-  perspective: 1600px;
+/* Profile panel: a light tilt with a glare that follows the cursor. */
+.profile-stage {
+  perspective: 1200px;
 }
-.flip-inner {
-  transform-style: preserve-3d;
-  transition: transform 0.9s var(--ease-spring);
+.profile-card {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.5s var(--ease-spring),
+    border-color 0.3s ease;
 }
-.flip-inner[data-flipped="true"] {
-  transform: rotateY(180deg);
+.profile-card:hover {
+  border-color: var(--border-strong);
 }
-.flip-face {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+.profile-glare {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--gx, 50%) var(--gy, 30%), rgb(255 255 255 / 0.1), transparent 45%);
+  transition: opacity 0.4s ease;
 }
-.flip-back {
-  transform: rotateY(180deg);
+.profile-card:hover .profile-glare {
+  opacity: 1;
+}
+.profile-photo {
+  isolation: isolate;
+}
+.profile-tint {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+/* Matrix: the photo is graded phosphor green and comes back to colour on hover. */
+html[data-matrix="on"] .profile-photo img {
+  filter: grayscale(1) contrast(1.08) brightness(0.95);
+  transition:
+    filter 0.6s ease,
+    transform 0.7s var(--ease-spring);
+}
+html[data-matrix="on"] .profile-tint {
+  opacity: 1;
+  background:
+    repeating-linear-gradient(0deg, rgb(0 0 0 / 0.16) 0 1px, transparent 1px 3px),
+    rgb(0 255 102 / 0.5);
+  mix-blend-mode: multiply;
+}
+html[data-matrix="on"] .profile-card:hover .profile-photo img {
+  filter: none;
+}
+html[data-matrix="on"] .profile-card:hover .profile-tint {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .profile-card {
+    transition: none;
+  }
 }
 
 /* Marquee for hero keywords */

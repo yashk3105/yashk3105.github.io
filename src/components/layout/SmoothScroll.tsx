@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { whenGateDone } from "@/lib/gate";
+import { isGateOpen, whenGateDone } from "@/lib/gate";
 
 /** Lenis inertial scrolling (desktop, motion allowed). Anchor links glide too. */
 export function SmoothScroll() {
@@ -13,12 +13,15 @@ export function SmoothScroll() {
     import("lenis").then(({ default: Lenis }) => {
       if (destroyed) return;
       const lenis = new Lenis({ duration: 1.15, anchors: { offset: -80 }, autoRaf: true });
-      // Hold still while the pill gate is up.
-      lenis.stop();
-      const stopGate = whenGateDone(() => {
-        lenis.scrollTo(0, { immediate: true, force: true });
-        lenis.start();
-      });
+      // Hold still while the pill gate is up, then start from the top.
+      let stopGate = () => {};
+      if (isGateOpen()) {
+        lenis.stop();
+        stopGate = whenGateDone(() => {
+          lenis.scrollTo(0, { immediate: true, force: true });
+          lenis.start();
+        });
+      }
       cleanup = () => {
         stopGate();
         lenis.destroy();

@@ -1,13 +1,13 @@
-import { IdentityCard } from "./IdentityCard";
+import { ProfilePanel } from "./ProfilePanel";
 import { competencies, philosophy } from "@/content/profile";
 
-/** "About": the hanging ID badge beside the engineering philosophy. */
+/** "About": the profile panel beside the engineering philosophy. */
 export function Overview() {
   return (
     <section id="about" aria-labelledby="about-title" className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 md:py-28">
       <div className="grid items-start gap-16 lg:grid-cols-[380px_1fr] lg:gap-24">
-        <div className="lg:sticky lg:top-16" data-reveal>
-          <IdentityCard />
+        <div className="lg:sticky lg:top-24" data-reveal>
+          <ProfilePanel />
         </div>
         <div>
           <p className="section-eyebrow t-eyebrow mb-6 flex items-center gap-3" data-reveal>

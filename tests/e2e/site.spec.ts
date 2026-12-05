@@ -47,12 +47,12 @@ test.describe("home", () => {
     await expect(html).toHaveAttribute("data-theme", "light");
   });
 
-  test("identity card flips", async ({ page }) => {
-    await page.goto("/");
-    const flip = page.getByRole("button", { name: /flip card/i });
-    await flip.scrollIntoViewIfNeeded();
-    await flip.click();
-    await expect(page.locator(".flip-inner")).toHaveAttribute("data-flipped", "true");
+  test("profile panel shows the essentials beside About", async ({ page }) => {
+    await page.goto("/#about");
+    const about = page.locator("#about");
+    await expect(about.getByText("Technical Lead | AI Engineer | Forward Deployed Engineer")).toBeVisible();
+    await expect(about.getByText(/Developer Senior, 2021–2023/)).toBeVisible();
+    await expect(about.getByRole("link", { name: /Résumé/ })).toBeVisible();
   });
 
   test("architecture lab runs a failure scenario", async ({ page }) => {
