@@ -1,12 +1,19 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { isMatrixOn, setMatrix } from "@/lib/matrix";
 
 export type ThemePref = "light" | "dark" | "system";
 
 function resolve(pref: ThemePref): "light" | "dark" {
   if (pref !== "system") return pref;
   return window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+}
+
+/** An explicit theme choice also leaves Matrix mode (the blue pill is implied). */
+export function chooseTheme(pref: ThemePref) {
+  if (isMatrixOn()) setMatrix(false);
+  applyTheme(pref);
 }
 
 export function applyTheme(pref: ThemePref) {
@@ -41,7 +48,7 @@ export function useTheme() {
   }, []);
 
   const set = useCallback((p: ThemePref) => {
-    applyTheme(p);
+    chooseTheme(p);
     setPref(p);
   }, []);
 

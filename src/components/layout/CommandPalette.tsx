@@ -20,7 +20,7 @@ import { Github, Linkedin } from "@/components/ui/BrandIcons";
 import { getLink, nav } from "@/data/site";
 import { projects } from "@/content/projects";
 import { visible } from "@/lib/visibility";
-import { applyTheme } from "@/hooks/useTheme";
+import { chooseTheme } from "@/hooks/useTheme";
 import { asset, cn } from "@/lib/utils";
 
 export interface PaletteCommand {
@@ -79,10 +79,10 @@ export function buildCommands(): PaletteCommand[] {
   const em = getLink("email");
   if (em) cmds.push({ id: "em", label: "Email", group: "Links", icon: Mail, run: () => (window.location.href = em.href!) });
   cmds.push(
-    { id: "t-dark", label: "Dark theme", group: "Theme", icon: Moon, run: () => applyTheme("dark") },
-    { id: "t-light", label: "Light theme", group: "Theme", icon: Sun, run: () => applyTheme("light") },
-    { id: "t-system", label: "System theme", group: "Theme", icon: Monitor, run: () => applyTheme("system") },
-    { id: "t-matrix", label: "Take the red pill (Matrix mode)", group: "Theme", icon: Binary, keywords: "matrix neo red blue pill", run: () => requestMatrix(!isMatrixOn()) },
+    { id: "t-dark", label: "Dark theme", group: "Theme", icon: Moon, run: () => chooseTheme("dark") },
+    { id: "t-light", label: "Light theme", group: "Theme", icon: Sun, run: () => chooseTheme("light") },
+    { id: "t-system", label: "System theme", group: "Theme", icon: Monitor, run: () => chooseTheme("system") },
+    { id: "t-matrix", label: "Toggle Matrix look (red / blue pill)", group: "Theme", icon: Binary, keywords: "matrix neo red blue pill", run: () => requestMatrix(!isMatrixOn()) },
   );
   return cmds;
 }

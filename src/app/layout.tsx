@@ -77,7 +77,7 @@ export const viewport: Viewport = {
 };
 
 /** Runs before paint: applies the saved/system theme and marks JS as available. */
-const themeScript = `(function(){try{var d=document.documentElement;d.classList.add('js');var p=localStorage.getItem('theme')||'system';var t=p==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):p;d.dataset.theme=t;d.dataset.themePref=p;if(localStorage.getItem('matrix')==='on'){d.dataset.matrix='on';d.dataset.theme='dark'}if(sessionStorage.getItem('intro')||location.hash)d.classList.add('intro-done');else{sessionStorage.setItem('intro','1');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.style.setProperty('--intro-delay','2.2s');setTimeout(function(){d.classList.add('intro-done')},2900)}}catch(e){document.documentElement.dataset.theme='dark'}})();`;
+const themeScript = `(function(){try{var d=document.documentElement;d.classList.add('js');var p=localStorage.getItem('theme')||'system';var t=p==='system'?(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):p;d.dataset.theme=t;d.dataset.themePref=p;if(localStorage.getItem('matrix')!=='off'){d.dataset.matrix='on';d.dataset.theme='dark'}if(sessionStorage.getItem('intro')||location.hash)d.classList.add('intro-done');else{sessionStorage.setItem('intro','1');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.style.setProperty('--intro-delay','2.2s');setTimeout(function(){d.classList.add('intro-done')},2900)}}catch(e){document.documentElement.dataset.theme='dark'}})();`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

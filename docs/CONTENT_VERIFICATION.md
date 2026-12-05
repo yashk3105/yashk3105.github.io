@@ -25,23 +25,23 @@ This file is the source of truth for every fact on the site. Each fact has a sta
 | LinkedIn | https://www.linkedin.com/in/yashkhairnar | Résumé header | verified |
 | GitHub | not shown | Yash asked to remove it | removed |
 | Phone | not shown | Never published | n/a |
-| Résumé PDF | `/resume/Yash_Khairnar_Resume.pdf` | Generated from the Master résumé: no phone number, Gmail address, headline title, no client names | verified |
+| Résumé PDF | `/resume/Yash_Khairnar_Resume.pdf` | Generated from the updated Master résumé: no phone number, Gmail address, headline title | verified |
 | Headshot | `/images/yash-*.webp` on the ID card | Uploaded by Yash in the thread | verified |
 
 ## 2. Employment (`src/content/profile.ts → roles`)
 
-Yash's rules: one IBM role under the headline title, and **no client names anywhere** (site, résumé PDF, this file). Engagements are described by industry ("Fortune 500 healthcare payer", "Fortune 500 life-sciences company").
+Yash's rules: show two roles only (IBM under the headline title, and Elevance Health as Developer Senior). IBM work is described by domain only.
 
 | Role | Dates | Status |
 | --- | --- | --- |
-| IBM, Technical Lead \| AI Engineer \| Forward Deployed Engineer (three client engagements: clinical agentic AI, health-cloud data engineering, claims systems) | Nov 2023 – Present | verified |
-| Fortune 500 health insurer, Developer Senior | Jun 2021 – Oct 2023 | verified |
+| IBM, Technical Lead \| AI Engineer \| Forward Deployed Engineer (clinical agentic AI, health-cloud data engineering, claims systems) | Nov 2023 – Present | verified |
+| Elevance Health, Developer Senior | Jun 2021 – Oct 2023 | verified |
 
 Bullets are condensed from the Master résumé without adding claims. The ID card shows total experience (5+ years, from Jun 2021) and the domains Healthcare | Agentic AI | Finance. "Finance" reflects the claims payment, payment-integrity and fraud-detection work.
 
 ## 3. Metrics (`src/content/profile.ts → metrics`)
 
-| Metric | Engagement | Source | Status |
+| Metric | Work | Source | Status |
 | --- | --- | --- | --- |
 | 80% analyst productivity | Clinical agentic AI | Résumé | verified |
 | $15M+ annual budget reallocation | Clinical agentic AI | Résumé | verified |
@@ -82,7 +82,6 @@ Bullets are condensed from the Master résumé without adding claims. The ID car
 
 ## 8. Confidentiality checks
 
-- No client code, endpoints, identifiers, schemas or patient data appear anywhere.
-- No client names appear anywhere; engagements are described by industry.
+- No proprietary code, endpoints, identifiers, schemas or patient data appear anywhere.
 - The phone number and the outlook.com email are never published.
 - Architecture Lab simulations are generic and synthetic.

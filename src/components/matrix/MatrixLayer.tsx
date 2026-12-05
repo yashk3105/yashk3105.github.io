@@ -94,7 +94,7 @@ export function MatrixLayer() {
 
   return (
     <>
-      {on && <MatrixRain intensity={0.35} className="pointer-events-none fixed inset-0 -z-10 h-full w-full opacity-[0.22]" />}
+      {on && <MatrixRain intensity={0.4} interactive className="pointer-events-none fixed inset-0 -z-10 h-full w-full opacity-[0.3]" />}
       {intro && (
         <div
           className="fixed inset-0 z-[200] cursor-pointer bg-black"

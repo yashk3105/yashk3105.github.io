@@ -174,7 +174,7 @@ export const labSystems: LabSystem[] = [
     label: "Backend API",
     tagline: "A request path with caching, circuit breaking and graceful degradation.",
     nodes: [
-      { id: "client", label: "Client", kind: "client", x: 8, y: 50, purpose: "Web or service consumer.", scaling: "—", errors: "Retries only idempotent requests.", security: "Authenticates with short-lived tokens.", observability: "Real-user latency." },
+      { id: "client", label: "Consumer", kind: "client", x: 8, y: 50, purpose: "Web or service consumer.", scaling: "—", errors: "Retries only idempotent requests.", security: "Authenticates with short-lived tokens.", observability: "Real-user latency." },
       { id: "gateway", label: "API gateway", kind: "service", x: 27, y: 50, purpose: "Auth, rate limiting and routing.", scaling: "Managed, autoscaling.", errors: "429 with Retry-After on overload.", security: "Token validation, request size limits.", observability: "Request id assigned here." },
       { id: "service", label: "Service", kind: "service", x: 48, y: 50, purpose: "Business logic behind a versioned contract.", scaling: "Stateless replicas.", errors: "Timeouts on every dependency; circuit breaker.", security: "Input validation at the boundary.", observability: "RED metrics and traces." },
       { id: "cache", label: "Cache", kind: "data", x: 68, y: 22, purpose: "Hot reads with bounded staleness.", scaling: "Clustered.", errors: "Cache miss falls through to the database.", security: "No sensitive payloads cached.", observability: "Hit ratio." },

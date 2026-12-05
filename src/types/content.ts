@@ -59,8 +59,6 @@ export interface ExperienceDetail {
 export interface Role extends Verifiable {
   id: string;
   company: string;
-  /** Client the engagement was for (client engagements; unused on the site). */
-  client: string | null;
   /** Official HR title, if known. */
   officialTitle: string | null;
   /** Functional / project title, if different from the HR title. */

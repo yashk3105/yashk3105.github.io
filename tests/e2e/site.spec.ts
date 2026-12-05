@@ -116,6 +116,7 @@ test.describe("accessibility (axe, WCAG 2.2 AA)", () => {
     for (const path of ["/", "/projects/clinical-agentic-ai-platform/"]) {
       test(`${path} in ${theme} mode has no violations`, async ({ page }) => {
         await page.emulateMedia({ colorScheme: theme, reducedMotion: "reduce" });
+        await page.addInitScript(() => localStorage.setItem("matrix", "off"));
         await page.goto(path);
         await page.waitForTimeout(300);
         const results = await new AxeBuilder({ page })
@@ -127,9 +128,8 @@ test.describe("accessibility (axe, WCAG 2.2 AA)", () => {
     }
   }
 
-  test("/ in Matrix mode has no violations", async ({ page }) => {
+  test("/ in Matrix mode (default) has no violations", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.addInitScript(() => localStorage.setItem("matrix", "on"));
     await page.goto("/");
     await expect(page.locator("html")).toHaveAttribute("data-matrix", "on");
     const results = await new AxeBuilder({ page })
@@ -139,14 +139,15 @@ test.describe("accessibility (axe, WCAG 2.2 AA)", () => {
   });
 });
 
-test("typing neo toggles Matrix mode and the blue pill turns it off", async ({ page }) => {
+test("Matrix is the default; the blue pill leaves it, typing neo brings it back", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
+  await expect(page.locator("html")).toHaveAttribute("data-matrix", "on");
+  await page.getByRole("radio", { name: /blue pill/i }).first().click();
+  await expect(page.locator("html")).not.toHaveAttribute("data-matrix", "on");
   await page.locator("body").click({ position: { x: 5, y: 300 } });
   await page.keyboard.type("neo");
   await expect(page.locator("html")).toHaveAttribute("data-matrix", "on");
-  await page.getByRole("button", { name: /blue pill/i }).first().click();
-  await expect(page.locator("html")).not.toHaveAttribute("data-matrix", "on");
 });
 
 test.describe("SEO", () => {

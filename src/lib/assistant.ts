@@ -52,7 +52,7 @@ export function buildKnowledgeBase(showPending = SHOW_PENDING): KbEntry[] {
       question: "What is his AI engineering experience?",
       keywords: ["ai", "llm", "agentic", "agents", "genai", "generative", "machine", "ml", "artificial", "intelligence", "prompt"],
       answer:
-        "At IBM, for a Fortune 500 healthcare payer, Yash architected a production agentic AI platform (Claude on Amazon Bedrock, orchestrated with LangChain) that automates clinical data validation and discrepancy analysis for 10+ analysts. Snowflake SQL and Python pipelines flag inconsistencies for the agents, PHI never reaches the model, and agent auditing and observability tooling traces every run.",
+        "At IBM, Yash architected a production agentic AI platform (Claude on Amazon Bedrock, orchestrated with LangChain) that automates clinical data validation and discrepancy analysis for 10+ analysts. Snowflake SQL and Python pipelines flag inconsistencies for the agents, PHI never reaches the model, and agent auditing and observability tooling traces every run.",
       links: vp.some((p) => p.id === "clinical-agentic-ai")
         ? [link("clinical-agentic-ai-platform", "Clinical Agentic AI Platform")]
         : [],
@@ -89,7 +89,7 @@ export function buildKnowledgeBase(showPending = SHOW_PENDING): KbEntry[] {
       question: "Where has he worked?",
       keywords: ["worked", "work", "experience", "employer", "company", "companies", "ibm", "career", "job", "role"],
       answer: vr
-        .map((r) => `${r.company}${r.client ? ` (for ${r.client})` : ""}: ${r.functionalTitle ?? "software development"}${r.start ? `, ${r.start.slice(0, 4)}–${r.current ? "present" : (r.end ?? "").slice(0, 4)}` : ""}`)
+        .map((r) => `${r.company}: ${r.functionalTitle ?? "software development"}${r.start ? `, ${r.start.slice(0, 4)}–${r.current ? "present" : (r.end ?? "").slice(0, 4)}` : ""}`)
         .join(". ") + ".",
       links: [{ label: "Career journey", href: "/#experience" }],
     },
