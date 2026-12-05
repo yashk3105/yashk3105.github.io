@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./fixtures";
 import AxeBuilder from "@axe-core/playwright";
 
 test.describe("home", () => {
@@ -76,6 +76,7 @@ test.describe("navigation", () => {
   test("command palette opens with keyboard and navigates", async ({ page, isMobile }) => {
     test.skip(isMobile, "Keyboard shortcut is a desktop affordance");
     await page.goto("/");
+    await page.locator("html[data-hydrated]").waitFor({ state: "attached" });
     await page.keyboard.press("Control+k");
     const dialog = page.getByRole("dialog", { name: /command palette/i });
     await expect(dialog).toBeVisible();
@@ -148,6 +149,51 @@ test("Matrix is the default; the blue pill leaves it, typing neo brings it back"
   await page.locator("body").click({ position: { x: 5, y: 300 } });
   await page.keyboard.type("neo");
   await expect(page.locator("html")).toHaveAttribute("data-matrix", "on");
+});
+
+test.describe("pill gate", () => {
+  test("a first visit chooses a pill before the landing page; red keeps the Matrix look", async ({ gated: page }) => {
+    await page.goto("/");
+    const gate = page.getByRole("dialog", { name: "Choose your pill." });
+    await expect(gate).toBeVisible();
+    await expect(page.locator("main")).toHaveAttribute("inert", "");
+    await gate.getByRole("button", { name: /red pill/i }).click();
+    await expect(gate).toBeHidden({ timeout: 5_000 });
+    await expect(page.locator("html")).toHaveAttribute("data-matrix", "on");
+    await expect(page.locator("main")).not.toHaveAttribute("inert", "");
+    await expect(page.getByRole("link", { name: /explore my work/i })).toBeVisible();
+    // Same session: no gate on reload.
+    await page.reload();
+    await expect(page.getByRole("dialog", { name: "Choose your pill." })).toHaveCount(0);
+  });
+
+  test("the blue pill opens the classic look (keyboard)", async ({ gated: page, isMobile }) => {
+    test.skip(isMobile, "Keyboard path is a desktop affordance");
+    await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "light" });
+    await page.goto("/");
+    await expect(page.getByRole("dialog", { name: "Choose your pill." })).toBeVisible();
+    await page.locator("html[data-hydrated]").waitFor({ state: "attached" });
+    await page.keyboard.press("b");
+    await expect(page.getByRole("dialog", { name: "Choose your pill." })).toHaveCount(0);
+    await expect(page.locator("html")).not.toHaveAttribute("data-matrix", "on");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  });
+
+  test("deep links skip the gate", async ({ gated: page }) => {
+    await page.goto("/#contact");
+    await expect(page.getByRole("dialog", { name: "Choose your pill." })).toHaveCount(0);
+  });
+
+  test("the gate has no accessibility violations", async ({ gated: page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto("/");
+    await expect(page.getByRole("dialog", { name: "Choose your pill." })).toBeVisible();
+    const results = await new AxeBuilder({ page })
+      .include(".pill-gate")
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(results.violations.map((v) => `${v.id}: ${v.nodes.length} × ${v.nodes[0]?.target.join(" ")}`)).toEqual([]);
+  });
 });
 
 test.describe("SEO", () => {
