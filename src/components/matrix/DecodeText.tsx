@@ -32,10 +32,17 @@ export function DecodeText({ text, className }: { text: string; className?: stri
       raf = requestAnimationFrame(tick);
     };
     const onMatrix = () => isMatrixOn() && run();
+    // In the Matrix look, decode once as the name rises in.
+    let first = 0;
+    if (isMatrixOn()) {
+      const delay = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--intro-delay")) || 0;
+      first = window.setTimeout(run, delay * 1000 + 250);
+    }
     el.addEventListener("pointerenter", run);
     window.addEventListener(MATRIX_EVENT, onMatrix);
     return () => {
       cancelAnimationFrame(raf);
+      window.clearTimeout(first);
       el.removeEventListener("pointerenter", run);
       window.removeEventListener(MATRIX_EVENT, onMatrix);
     };

@@ -10,7 +10,7 @@ export function Overview() {
           <IdentityCard />
         </div>
         <div>
-          <p className="t-eyebrow mb-6 flex items-center gap-3" data-reveal>
+          <p className="section-eyebrow t-eyebrow mb-6 flex items-center gap-3" data-reveal>
             <span className="h-2 w-2 rounded-full bg-warm" aria-hidden />
             About
           </p>

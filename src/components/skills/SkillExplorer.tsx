@@ -75,7 +75,7 @@ export function SkillExplorer({ showPending = SHOW_PENDING }: { showPending?: bo
                 )}
               >
                 {f !== "all" && (
-                  <span className="mr-1.5 inline-block h-2 w-2 rounded-full" style={{ background: domainColor[f] }} aria-hidden />
+                  <span className="mr-1.5 inline-block h-2 w-2 rounded-full" data-domain-bar style={{ background: domainColor[f] }} aria-hidden />
                 )}
                 {f === "all" ? "All" : domainOf(f).label}
                 <span className="ml-1.5 font-mono text-[10px] opacity-60">{count}</span>

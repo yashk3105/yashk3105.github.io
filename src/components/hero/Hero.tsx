@@ -6,6 +6,8 @@ import { asset } from "@/lib/utils";
 import { HeroScene } from "./HeroScene";
 import { TypingBubble } from "./TypingBubble";
 import { SocialLinks } from "@/components/layout/SocialLinks";
+import { metrics } from "@/content/profile";
+import { visible } from "@/lib/visibility";
 
 const rise = (ms: number, name = "heroIn") => ({
   animation: `${name} 1.1s var(--ease-spring) both`,
@@ -14,6 +16,8 @@ const rise = (ms: number, name = "heroIn") => ({
 
 export function Hero() {
   const resume = getLink("resume");
+  const pick = ["analyst-efficiency", "budget-reallocation", "daily-visitors"];
+  const stats = visible(metrics).filter((m) => pick.includes(m.id)).sort((a, b) => pick.indexOf(a.id) - pick.indexOf(b.id));
   return (
     <section id="top" aria-labelledby="hero-title" className="relative isolate min-h-[100svh] overflow-hidden">
       <div
@@ -105,6 +109,25 @@ export function Hero() {
               )}
               <SocialLinks ids={["linkedin", "email"]} />
             </div>
+            {stats.length > 0 && (
+              <dl className="mt-9 hidden max-w-2xl grid-cols-3 gap-6 border-t border-line pt-6 md:grid">
+                {stats.map((m) => (
+                  <div key={m.id}>
+                    <dt className="sr-only">{m.label}</dt>
+                    <dd>
+                      <span className="condensed block text-4xl leading-none text-fg matrix:[text-shadow:0_0_14px_rgb(0_255_102/0.45)]">
+                        {m.prefix}
+                        {m.value.toLocaleString("en-US")}
+                        {m.suffix}
+                      </span>
+                      <span aria-hidden className="mt-1.5 block font-mono text-[11px] uppercase tracking-[0.08em] text-subtle">
+                        {m.label}
+                      </span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </div>
         </div>
       </div>

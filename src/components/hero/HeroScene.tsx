@@ -44,6 +44,7 @@ export function HeroScene({ className }: { className?: string }) {
           star: new THREE.Color(get("--fg", "#eef0ff")),
           base: new THREE.Color(get("--surface", "#121a42")),
           dark: document.documentElement.dataset.theme !== "light",
+          matrix: document.documentElement.dataset.matrix === "on",
         };
       };
       let c = css();
@@ -131,8 +132,12 @@ export function HeroScene({ className }: { className?: string }) {
       const base = new THREE.Group();
       base.position.y = -2.35;
       const discMat = new THREE.MeshStandardMaterial({ color: c.base, metalness: c.dark ? 0.6 : 0.05, roughness: c.dark ? 0.35 : 0.7, transparent: true, opacity: c.dark ? 1 : 0.28, depthWrite: c.dark });
+      if (c.matrix) {
+        discMat.opacity = 0.35;
+        discMat.depthWrite = false;
+      }
       const disc = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.2, 0.16, 96), discMat);
-      const edgeMat = new THREE.MeshBasicMaterial({ color: c.accent });
+      const edgeMat = new THREE.MeshBasicMaterial({ color: c.accent, transparent: true, opacity: c.matrix ? 0.35 : 1 });
       const edge = new THREE.Mesh(new THREE.TorusGeometry(2.12, 0.035, 12, 128), edgeMat);
       edge.rotation.x = Math.PI / 2;
       edge.position.y = 0.08;
@@ -192,6 +197,12 @@ export function HeroScene({ className }: { className?: string }) {
         discMat.depthWrite = c.dark;
         beamMat.opacity = c.dark ? 0.035 : 0.02;
         edgeMat.color = c.accent;
+        edgeMat.opacity = c.matrix ? 0.35 : 1;
+        if (c.matrix) {
+          discMat.opacity = 0.35;
+          discMat.depthWrite = false;
+          beamMat.opacity = 0.022;
+        }
         innerMat.color = c.warm;
         beamMat.color = c.accent;
         starMat.color = c.star;
