@@ -1,5 +1,7 @@
 # Yash Khairnar: engineering portfolio
 
+**[See the live site](https://yashk3105.github.io)**
+
 The personal portfolio of Yash Khairnar, Technical Lead, AI Engineer and Forward Deployed Engineer at IBM. It is a statically exported Next.js site built to show clear technical thinking and verified impact.
 
 **Signature features**
