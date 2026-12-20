@@ -20,7 +20,7 @@ export function Timeline() {
             <span aria-hidden className="absolute -left-8 top-2.5 size-[11px] rounded-full border-2 border-accent bg-canvas sm:-left-[43px]" />
             <h3 className="text-2xl">
               <button type="button" aria-expanded={on} aria-controls={`role-${r.id}`} onClick={() => setOpen(on ? open.filter((x) => x !== r.id) : [...open, r.id])} className="flex w-full items-start justify-between gap-4 text-left">
-                <span>{r.company}<span className="mt-1 block text-base font-medium tracking-normal text-body">{r.title}</span></span>
+                <span>{r.company}<span className="mt-1 block text-base font-medium tracking-normal text-body">{r.title.replaceAll(" |", "\u00a0|")}</span></span>
                 <ChevronDown aria-hidden className={`mt-1.5 size-5 shrink-0 text-meta transition-transform duration-300 ${on ? "rotate-180" : ""}`} />
               </button>
             </h3>
@@ -41,7 +41,8 @@ export function Timeline() {
                           <div className="pb-7 md:grid md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)_auto] md:gap-x-6">
                             <span aria-hidden className="max-md:hidden" />
                             <ol className="relative ml-1 grid gap-4 border-l border-line-strong pl-5 text-sm leading-relaxed">
-                              {([["Context", o.context], ["Action", o.action]] as const).map(([k, v]) => <li key={k} className="relative"><span aria-hidden className="absolute -left-[23.5px] top-2 size-1.5 rounded-full bg-accent" /><span className="font-medium text-ink">{k}.</span> {v}</li>)}
+                              <li>{o.context}</li>
+                              <li className="relative text-[15px] text-ink"><span aria-hidden className="absolute -left-[23.5px] top-2 size-1.5 rounded-full bg-accent" />I {o.action[0].toLowerCase() + o.action.slice(1)}</li>
                               {o.project && <li><button type="button" onClick={() => openProject(o.project!)} className="inline-flex min-h-11 items-center gap-1.5 font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-accent">See how it was built<ArrowUpRight className="size-4" aria-hidden /></button></li>}
                             </ol>
                             <span aria-hidden className="size-4 max-md:hidden" />

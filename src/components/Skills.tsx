@@ -8,6 +8,13 @@ import { useApp } from "./Provider";
 export function Skills() {
   const { lens, openProject } = useApp(), view = getLens(lens), [id, setId] = useState("postgresql");
   const skill = skills.find((s) => s.id === id)!;
+  const evidence = projects.filter((p) => skill.projects.includes(p.id)).map((p) => (
+    <li key={p.id} className="border-b border-line last:border-0">
+      <button type="button" onClick={() => openProject(p.id)} className="flex min-h-12 w-full items-center justify-between gap-3 py-2.5 text-left text-sm text-ink transition-colors hover:text-accent">
+        <span>{p.title}</span><ArrowUpRight className="size-4 shrink-0" aria-hidden />
+      </button>
+    </li>
+  ));
   return (
     <section id="systems" className="wrap pt-28" aria-labelledby="systems-title">
       <h2 id="systems-title" className="text-3xl sm:text-4xl">Systems and tools</h2>
@@ -25,21 +32,20 @@ export function Skills() {
                   </li>
                 ); })}
               </ul>
-              {skill.domain === d.id && <p className="mt-4 border-l-2 border-accent pl-3 text-sm leading-relaxed lg:hidden"><span className="font-medium text-ink">{skill.name}.</span> {skill.context}</p>}
+              {skill.domain === d.id && (
+                <div className="mt-4 border-l-2 border-accent pl-3 text-sm leading-relaxed lg:hidden">
+                  <p><span className="font-medium text-ink">{skill.name}.</span> {skill.context}</p>
+                  {skill.projects.length > 0 && <ul className="mt-1">{evidence}</ul>}
+                </div>
+              )}
             </div>
           ))}
         </div>
-        <div className="panel flex flex-col p-6 lg:sticky lg:top-40 lg:self-start">
-          <div className="min-h-32 max-lg:hidden" aria-live="polite"><h3 className="text-xl">{skill.name}</h3><p className="mt-2 leading-relaxed">{skill.context}</p></div>
-          <p className="text-sm font-medium text-ink lg:mt-6">Case studies<span className="lg:hidden"> with {skill.name}</span></p>
+        <div className="panel hidden flex-col p-6 lg:flex lg:sticky lg:top-40 lg:self-start">
+          <div className="min-h-32" aria-live="polite"><h3 className="text-xl">{skill.name}</h3><p className="mt-2 leading-relaxed">{skill.context}</p></div>
+          <p className="mt-6 text-sm font-medium text-ink">Case studies</p>
           <ul className="mt-2 border-t border-line">
-            {projects.filter((p) => skill.projects.includes(p.id)).map((p) => (
-              <li key={p.id} className="border-b border-line last:border-0">
-                <button type="button" onClick={() => openProject(p.id)} className="flex min-h-12 w-full items-center justify-between gap-3 py-2.5 text-left text-sm text-ink transition-colors hover:text-accent">
-                  <span>{p.title}</span><ArrowUpRight className="size-4 shrink-0" aria-hidden />
-                </button>
-              </li>
-            ))}
+            {evidence}
             {!skill.projects.length && <li className="py-3 text-sm">Used in my work, though not in these four.</li>}
           </ul>
         </div>

@@ -21,7 +21,7 @@ export function Work() {
       <p className="mt-3 max-w-[60ch]">Four systems. Open one, test its key decision yourself, and see what I traded away.</p>
       <div className="mt-10 grid gap-4 lg:grid-cols-12 lg:gap-5">
         {list.map((p, i) => { const wide = i === 0 || i === 3; return (
-          <motion.article layout="position" key={p.id} className={`spot group panel flex flex-col gap-8 p-6 transition-colors duration-300 hover:border-line-strong hover:bg-hover sm:p-8 ${SPAN[i]} ${wide ? "lg:flex-row lg:items-center lg:gap-14" : ""} ${i === 3 ? "lg:flex-row-reverse" : ""}`}>
+          <motion.article layout="position" key={p.id} className={`spot group panel flex flex-col gap-5 p-5 transition-colors sm:gap-8 duration-300 hover:border-line-strong hover:bg-hover sm:p-8 ${SPAN[i]} ${wide ? "lg:flex-row lg:items-center lg:gap-14" : ""} ${i === 3 ? "lg:flex-row-reverse" : ""}`}>
             <div className={`flex flex-col ${wide ? "lg:w-[52%]" : "flex-1"}`}>
               <p className="label">{[p.domain, p.timeframe].filter(Boolean).join(" · ")}</p>
               <h3 className={`mt-3 leading-tight ${i === 0 ? "text-2xl sm:text-[2rem]" : "text-2xl"}`}>
@@ -29,7 +29,7 @@ export function Work() {
                 <a href={asset(`/projects/${p.slug}/`)} aria-haspopup="dialog" className="after:absolute after:inset-0 after:z-10 after:rounded-2xl" onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return; e.preventDefault(); openProject(p.id); }}>{p.title}</a>
               </h3>
               <p className="mt-3 max-w-[52ch] leading-relaxed">{p.outcome}</p>
-              <div className="mt-auto flex items-end justify-between gap-3 pt-6"><ul className="flex flex-wrap gap-1.5 sm:gap-2" aria-label="Technologies">{p.tags.map((t) => <li key={t} className="chip">{t}</li>)}</ul><ArrowUpRight className="size-5 shrink-0 text-meta transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" aria-hidden /></div>
+              <div className="mt-auto flex items-end justify-between gap-3 pt-5 sm:pt-6"><ul className="flex flex-wrap gap-1.5 sm:gap-2" aria-label="Technologies">{p.tags.map((t) => <li key={t} className="chip">{t}</li>)}</ul><ArrowUpRight className="size-5 shrink-0 text-meta transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" aria-hidden /></div>
             </div>
             <div className={`${wide ? "order-first lg:order-none lg:h-60 lg:flex-1" : "order-first lg:h-52"}`}><Scene id={p.id} /></div>
           </motion.article>

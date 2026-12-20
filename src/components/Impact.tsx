@@ -36,20 +36,6 @@ export function LensBar() {
   );
 }
 
-/** Where those years were spent, drawn to scale in months. */
-function CareerLine() {
-  return (
-    <motion.div aria-hidden initial="off" whileInView="on" viewport={{ once: true, amount: 0.5 }} className="mt-8 flex gap-1.5 font-mono text-xs text-meta">
-      {[["Elevance Health", "2021", 29], ["IBM", "2023 to now", 38]].map(([name, when, months], i) => (
-        <div key={name} style={{ flexGrow: Number(months), flexBasis: 0 }} className="min-w-0">
-          <span className="block h-1.5 overflow-hidden rounded-full bg-line-strong"><motion.span variants={{ off: { scaleX: 0 }, on: { scaleX: 1 } }} transition={{ duration: 0.7, delay: i * 0.6, ease: "easeInOut" }} className={`block h-full origin-left rounded-full ${i ? "bg-accent" : "bg-meta"}`} /></span>
-          <span className="mt-2.5 block text-ink">{name}</span><span>{when}</span>
-        </div>
-      ))}
-    </motion.div>
-  );
-}
-
 export function Impact() {
   const { lens } = useApp(), view = getLens(lens), shown = view.metrics.map((id) => metrics.find((m) => m.id === id)!);
   // The first metric decides which group leads: the leading group is larger, the other supports it.
@@ -71,7 +57,6 @@ export function Impact() {
                 </div>
               ))}
             </dl>
-            {source === "Career" && !g && <CareerLine />}
           </motion.div>
         ))}
       </div>

@@ -29,7 +29,7 @@ export interface CaseStudy {
   title: string;
   outcome: string;
   tags: [string, string, string];
-  summary: { problem: string; constraints: string; impact: string[] };
+  summary: { problem: string; constraints: string; impact: string[]; /** Which impact line is shown first. */ lead: number; };
   nodes: ArchNode[];
   edges: Array<[string, string]>;
   deepDive: Array<{ topic: "Scalability" | "Reliability" | "Observability"; title: string; body: string }>;
@@ -105,6 +105,7 @@ export const projects: CaseStudy[] = [
     summary: {
       problem: "An agent can reach a wrong answer through a wrong tool call, missing context or a bad plan. Scoring only the final answer shows that it failed, not why.",
       constraints: "Runs had to be comparable from one version to the next, cost and latency had to be visible beside quality, and people needed a say where an automatic score wasn't enough.",
+      lead: 1,
       impact: [
         "Agent accuracy rose across the benchmark, version by version.",
         "The benchmark replays against each change, so a regression shows up before release.",
@@ -139,6 +140,7 @@ export const projects: CaseStudy[] = [
     summary: {
       problem: "Each AI model has its own limits, strengths and failure modes. Long workflows break when one runs out, and a confident answer isn't always a correct one.",
       constraints: "It runs on one machine that may sleep or restart, with a tight token budget. Nothing may be accepted without a check, and sensitive steps wait for a person.",
+      lead: 0,
       impact: [
         "Work moves to another model when one reaches its limit, and the log shows which model did it.",
         "Crashed jobs are recovered, and finished steps are never paid for twice.",
@@ -173,6 +175,7 @@ export const projects: CaseStudy[] = [
     summary: {
       problem: "Clinical analysts validated data and investigated discrepancies largely by hand. It was slow, hard to scale and easy to get inconsistent.",
       constraints: "Protected health information could not be exposed to a model, and every flag had to be explainable to the person accountable for it.",
+      lead: 1,
       impact: [
         "Validation, exception handling and reporting run as a production agent workflow.",
         "Analysts get summaries and issue reports in one click, and stay responsible for decisions.",
@@ -207,6 +210,7 @@ export const projects: CaseStudy[] = [
     summary: {
       problem: "Claims processing was held back by slow data retrieval, reports needed heavy manual work, and improper payouts were hard to catch.",
       constraints: "Healthcare claims fall under HIPAA, and the legacy adjudication logic had to keep running while it was being replaced.",
+      lead: 2,
       impact: [
         "Claims processing and report generation became faster, with far less manual reporting.",
         "Automated detection now surfaces suspected upcoding for people to confirm.",

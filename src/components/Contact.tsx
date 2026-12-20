@@ -17,7 +17,7 @@ export function Contact() {
       <section className="wrap pt-28" aria-labelledby="beyond-title">
         <h2 id="beyond-title" className="text-3xl sm:text-4xl">Beyond the terminal</h2>
         <ul className="mt-10 grid border-y border-line sm:grid-cols-3">
-          {beyond.map((b, i) => <li key={b.id} className={`group py-6 ${i ? "border-t border-line sm:border-l sm:border-t-0 sm:pl-6" : ""}`}><Motif id={b.id} /><p className="mt-4 font-medium text-ink">{b.title}</p><p className="mt-0.5 text-sm">{b.detail}</p></li>)}
+          {beyond.map((b, i) => <li key={b.id} className={`group flex items-center gap-5 py-5 sm:block sm:py-6 ${i ? "border-t border-line sm:border-l sm:border-t-0 sm:pl-6" : ""}`}><Motif id={b.id} /><div><p className="font-medium text-ink sm:mt-4">{b.title}</p><p className="mt-0.5 text-sm">{b.detail}</p></div></li>)}
         </ul>
       </section>
       <footer id="contact" className="wrap pb-10 pt-28" aria-labelledby="contact-title">

@@ -9,13 +9,15 @@ const ICON = { Scalability: Layers, Reliability: ShieldCheck, Observability: Act
 /** Used in the drawer and on the project's own page. */
 export function CaseStudy({ project: p, page = false }: { project: Project; page?: boolean }) {
   const Title = page ? "h1" : "h2", Head = page ? "h2" : "h3";
+  const payoff = p.summary.impact[p.summary.lead], rest = p.summary.impact.filter((i) => i !== payoff);
   const links = [{ href: p.links.github, label: "Source on GitHub" }, { href: p.links.demo, label: "Live demo" }, { href: p.links.writeup, label: "Technical write-up" }].filter((l) => l.href);
   return (
     <article className={page ? "" : "px-5 pb-12 pt-8 sm:px-10 sm:pt-10"}>
       <p className="label pr-14">{[p.domain, p.timeframe].filter(Boolean).join(" · ")}</p>
       <Title className="mt-3 pr-10 text-3xl leading-tight sm:text-4xl">{p.title}</Title>
       <p className="mt-4 max-w-[60ch] text-lg leading-relaxed">{p.outcome}</p>
-      <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies">{p.tags.map((t) => <li key={t} className="chip">{t}</li>)}</ul>
+      <p className="mt-5 max-w-[60ch] border-l-2 border-accent pl-4 text-lg leading-relaxed text-ink"><span className="sr-only">Main result: </span>{payoff}</p>
+      <ul className="mt-6 flex flex-wrap gap-2" aria-label="Technologies">{p.tags.map((t) => <li key={t} className="chip">{t}</li>)}</ul>
       <Lab id={p.id} heading={Head} />
 
       <Head className="mt-12 text-xl">Executive summary</Head>
@@ -23,8 +25,8 @@ export function CaseStudy({ project: p, page = false }: { project: Project; page
         <div><p className="text-sm font-medium text-ink">Problem</p><p className="mt-1.5 leading-relaxed">{p.summary.problem}</p></div>
         <div><p className="text-sm font-medium text-ink">Constraints</p><p className="mt-1.5 leading-relaxed">{p.summary.constraints}</p></div>
       </div>
-      <p className="mt-6 text-sm font-medium text-ink">Impact</p>
-      <ul className="mt-2 divide-y divide-line border-y border-line">{p.summary.impact.map((i) => <li key={i} className="py-3 text-ink">{i}</li>)}</ul>
+      <p className="mt-6 text-sm font-medium text-ink">Also changed</p>
+      <ul className="mt-2 divide-y divide-line border-y border-line">{rest.map((i) => <li key={i} className="py-3 text-ink">{i}</li>)}</ul>
 
       <Head className="mt-12 text-xl">System architecture</Head>
       <p className="mb-4 mt-2 text-sm">Choose a part to see why it was built that way.</p>

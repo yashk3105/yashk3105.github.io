@@ -16,7 +16,8 @@ export function Hero() {
         <div className="mt-9 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap sm:[&>*]:px-[18px] max-sm:[&>*]:px-3 max-sm:[&>:first-child]:col-span-2">
           <a href="#architecture" className="btn-go">Explore case studies<ArrowDown className="size-4" aria-hidden /></a>
           <button type="button" onClick={() => setOverlay("brief")} className="btn"><Timer className="size-4" aria-hidden />30-second brief</button>
-          <a href={asset(profile.resumePdf)} download className="btn"><Download className="size-4" aria-hidden /><span><span className="max-sm:sr-only">Download </span><span className="max-sm:capitalize">resume</span></span></a>
+          <a href="#experience" className="btn sm:hidden">Experience<ArrowDown className="size-4" aria-hidden /></a>
+          <a href={asset(profile.resumePdf)} download className="btn max-sm:hidden"><Download className="size-4" aria-hidden />Download resume</a>
         </div>
       </div>
       <Topology />

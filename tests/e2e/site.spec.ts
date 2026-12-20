@@ -36,7 +36,7 @@ test("the command palette runs by keyboard", async ({ page, context, browserName
 });
 test("experience and skills respond", async ({ page }) => {
   await page.goto("/"); await page.getByRole("button", { name: /Elevance Health/ }).click(); await expect(page.getByText("Claims data engineering")).toBeVisible();
-  await page.getByRole("button", { name: "Snowflake", exact: true }).click(); await expect(page.locator("#systems").getByText("Snowflake", { exact: false }).filter({ visible: true }).nth(1)).toBeVisible(); await expect(page.locator("#systems ul").last().getByRole("button")).toHaveText(["Clinical Agentic AI Platform"]);
+  await page.getByRole("button", { name: "Snowflake", exact: true }).click(); await expect(page.locator("#systems").getByText("Snowflake", { exact: false }).filter({ visible: true }).nth(1)).toBeVisible(); await expect(page.locator("#systems").getByRole("button", { name: /Platform|Pipeline|Modernization/ }).filter({ visible: true })).toHaveText(["Clinical Agentic AI Platform"]);
 });
 test("the content is there without JavaScript", async ({ browser }) => { const c = await browser.newContext({ javaScriptEnabled: false }); const p = await c.newPage(); await p.goto("http://localhost:4173/"); await expect(p.getByText("2,438").last()).toBeVisible(); await p.getByRole("link", { name: /Clinical Agentic/ }).click(); await expect(p.getByRole("heading", { level: 1 })).toContainText("Clinical"); await c.close(); });
 test("résumé PDF downloads", async ({ request }) => { const r = await request.get("/resume/Yash_Khairnar_Resume.pdf"); expect(r.status()).toBe(200); expect(r.headers()["content-type"]).toContain("pdf"); });
@@ -55,8 +55,8 @@ test("the hero network reroutes, gives up honestly, and recovers", async ({ page
   await page.locator('[data-node="11"]').click(); await expect(page.getByText("1 down.")).toBeVisible();
 });
 test("an outcome opens, and leads to its case study", async ({ page }) => {
-  await page.goto("/"); const row = page.locator("#experience details").filter({ hasText: "Clinical agentic AI" }); await expect(row.getByText("Context.")).toBeHidden();
-  await row.locator("summary").click(); await expect(row.getByText("Context.")).toBeVisible(); await row.getByRole("button", { name: "See how it was built" }).click();
+  await page.goto("/"); const row = page.locator("#experience details").filter({ hasText: "Clinical agentic AI" }); await expect(row.getByText(/^I architected an agentic platform/)).toBeHidden();
+  await row.locator("summary").click(); await expect(row.getByText(/^I architected an agentic platform/)).toBeVisible(); await row.getByRole("button", { name: "See how it was built" }).click();
   await expect(page.getByRole("dialog").getByRole("heading", { level: 2, name: /Clinical Agentic/ }).or(page.getByRole("dialog").getByText("Clinical Agentic AI Platform")).first()).toBeVisible();
 });
 test("the pursuit drawings finish, rest complete, and replay", async ({ page }) => {
@@ -81,4 +81,9 @@ for (const theme of ["dark", "light"]) test(`experiments are accessible in ${the
 test("the depth gauge reaches 18 m at the bottom of the page", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 }); await page.goto("/"); await page.waitForLoadState("networkidle");
   await expect(page.getByText("0 m", { exact: true })).toBeVisible(); await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" })); await expect(page.getByText("18 m", { exact: true })).toBeVisible();
+});
+test("on a phone, the hero leads to experience and a skill keeps its evidence beside it", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 }); await page.goto("/"); await page.waitForLoadState("networkidle");
+  await expect(page.locator("#top").getByRole("link", { name: "Experience" })).toHaveAttribute("href", "#experience"); await expect(page.locator("#top").getByRole("link", { name: "Download resume" })).toBeHidden();
+  await page.locator("#systems").getByRole("button", { name: "Snowflake" }).click(); await expect(page.locator("#systems").getByRole("button", { name: "Clinical Agentic AI Platform" }).first()).toBeVisible();
 });
