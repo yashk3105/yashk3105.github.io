@@ -5,7 +5,7 @@
   --line: rgb(255 255 255 / 0.08); --line-strong: rgb(255 255 255 / 0.18);
   --ink: #f8fafc; --body: #94a3b8;
   --meta: #8391a7; /* the brief's #64748B is 4.1:1 here; small text needs 4.5:1 */
-  --accent: #93c5fd; --on-accent: #0a1020; --live: #34d399;
+  --accent: #93c5fd; --on-accent: #0a1020; --disc: #1d2431; --live: #34d399;
   --glass: rgb(9 10 15 / 0.76); --spot: rgb(147 197 253 / 0.09); --spot-line: rgb(147 197 253 / 0.5); --shade: rgb(3 4 7 / 0.66);
   color-scheme: dark;
 }
@@ -13,15 +13,18 @@
   --canvas: #f7f7f4; --card: #ffffff; --hover: #f1f1ed;
   --line: rgb(15 23 42 / 0.1); --line-strong: rgb(15 23 42 / 0.24);
   --ink: #0f172a; --body: #475569; --meta: #5b677a;
-  --accent: #0b5f9c; --on-accent: #ffffff; --live: #047857;
+  --accent: #0b5f9c; --on-accent: #ffffff; --disc: #e4e9ee; --live: #047857;
   --glass: rgb(247 247 244 / 0.82); --spot: rgb(11 95 156 / 0.05); --spot-line: rgb(11 95 156 / 0.4); --shade: rgb(15 23 42 / 0.32);
   color-scheme: light;
 }
+/* --reveal: how far the photo has resolved. --lens: radius of the signal shown under the pointer. */
+@property --reveal { syntax: "<percentage>"; inherits: true; initial-value: 110%; }
+@property --lens { syntax: "<length>"; inherits: true; initial-value: 0px; }
 @theme inline {
   --color-canvas: var(--canvas); --color-card: var(--card); --color-hover: var(--hover);
   --color-line: var(--line); --color-line-strong: var(--line-strong);
   --color-ink: var(--ink); --color-body: var(--body); --color-meta: var(--meta);
-  --color-accent: var(--accent); --color-on-accent: var(--on-accent); --color-live: var(--live);
+  --color-accent: var(--accent); --color-on-accent: var(--on-accent); --color-live: var(--live); --color-disc: var(--disc);
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, Menlo, monospace;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -65,10 +68,17 @@
   @starting-style { dialog[open] { opacity: 0; } .sheet[open] { transform: translateX(48px); } .modal[open] { transform: translateY(10px) scale(0.985); } dialog[open]::backdrop { background: rgb(0 0 0 / 0); } }
   html:has(dialog[open]) { overflow: hidden; }
 
+  .portrait { --reveal: 110%; --lens: 0px; transition: --reveal 2200ms cubic-bezier(0.5, 0, 0.3, 1), --lens 280ms var(--ease-out); }
+  .portrait[data-state="signal"] { --reveal: -25%; transition: none; }
+  .portrait[data-lens] { --lens: 92px; }
+  .portrait-photo { mask: radial-gradient(circle at 50% 45%, #000 var(--reveal), transparent calc(var(--reveal) + 25%)) intersect, radial-gradient(circle at var(--x, 50%) var(--y, 50%), transparent calc(var(--lens) * 0.7), #000 var(--lens)); }
+  .portrait-signal { mask: radial-gradient(circle at 50% 45%, transparent var(--reveal), #000 calc(var(--reveal) + 25%)) add, radial-gradient(circle at var(--x, 50%) var(--y, 50%), #000 calc(var(--lens) * 0.7), transparent var(--lens)); }
+  .brief-ring { stroke-dasharray: 100; animation: fill 30s linear both; }
   .pulse { stroke-dasharray: 5 120; animation: flow 4.5s linear infinite; }
   .live { animation: live 2.4s ease-in-out infinite; }
 }
 @keyframes flow { from { stroke-dashoffset: 125; } to { stroke-dashoffset: 0; } }
+@keyframes fill { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 @keyframes live { 50% { opacity: 0.35; } }
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after, ::backdrop { animation: none !important; transition-duration: 0.01ms !important; }

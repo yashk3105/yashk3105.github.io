@@ -4,6 +4,7 @@ import { useState } from "react";
 import { brief, profile } from "@/data/portfolio";
 import { asset } from "@/lib/site";
 import { Dialog } from "./Dialog";
+import { BriefPhoto } from "./Portrait";
 import { useApp } from "./Provider";
 import { ResumeDoc } from "./ResumeDoc";
 
@@ -18,8 +19,8 @@ export function Modals() {
     <>
       <Dialog open={overlay === "brief"} onClose={shut("brief")} label="30-second executive brief">
         <div className="p-6 sm:p-9">
-          <h2 className="pr-14 text-2xl">{profile.name} in 30 seconds</h2>
-          <p className="mt-3 leading-relaxed">{brief.who}</p>
+          <div className="flex items-center gap-4 pr-14"><BriefPhoto /><h2 className="text-2xl">{profile.name} in 30 seconds</h2></div>
+          <p className="mt-5 leading-relaxed">{brief.who}</p>
           <h3 className="mt-7 text-base">What I do best</h3>
           <ul className="mt-2 divide-y divide-line border-y border-line">{brief.strengths.map((s) => <li key={s} className="py-3 text-[15px] leading-relaxed">{s}</li>)}</ul>
           <h3 className="mt-7 text-base">Proof</h3>

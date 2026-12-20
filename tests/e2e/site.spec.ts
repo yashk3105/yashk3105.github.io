@@ -40,3 +40,9 @@ test("experience and skills respond", async ({ page }) => {
 });
 test("the content is there without JavaScript", async ({ browser }) => { const c = await browser.newContext({ javaScriptEnabled: false }); const p = await c.newPage(); await p.goto("http://localhost:4173/"); await expect(p.getByText("2,438").last()).toBeVisible(); await p.getByRole("link", { name: /Clinical Agentic/ }).click(); await expect(p.getByRole("heading", { level: 1 })).toContainText("Clinical"); await c.close(); });
 test("résumé PDF downloads", async ({ request }) => { const r = await request.get("/resume/Yash_Khairnar_Resume.pdf"); expect(r.status()).toBe(200); expect(r.headers()["content-type"]).toContain("pdf"); });
+test("the portrait resolves from signal to photo, and shows the signal under the pointer", async ({ page }) => {
+  await page.goto("/"); const box = page.locator(".portrait"), reveal = () => box.evaluate((n) => parseFloat(getComputedStyle(n).getPropertyValue("--reveal")));
+  await page.locator("#systems").scrollIntoViewIfNeeded(); await box.scrollIntoViewIfNeeded(); await expect(box).toHaveAttribute("data-seen", "1"); await expect.poll(reveal).toBe(110);
+  await expect(page.getByRole("img", { name: "Portrait of Yash Khairnar" })).toBeVisible(); expect(await box.locator("canvas").evaluate((c: HTMLCanvasElement) => c.width)).toBe(1280);
+  await box.hover(); await expect(box).toHaveAttribute("data-lens", "1"); await page.mouse.move(2, 2); await expect(box).not.toHaveAttribute("data-lens", "1");
+});

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { beyond, profile } from "@/data/portfolio";
 import { build } from "@/lib/site";
 import { Github, Linkedin } from "./BrandIcons";
+import { Portrait } from "./Portrait";
 import { useApp } from "./Provider";
 
 export function Contact() {
@@ -19,6 +20,7 @@ export function Contact() {
         </ul>
       </section>
       <footer id="contact" className="wrap pb-10 pt-28" aria-labelledby="contact-title">
+        <div className="grid items-end gap-14 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-24 lg:pr-10"><div className="lg:pb-16">
         <h2 id="contact-title" className="max-w-[18ch] text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.05]">Let’s build something that holds up.</h2>
         <p className="mt-5 max-w-[52ch] text-lg leading-relaxed">Working on a hard problem in AI, data or software? Email is the fastest way to reach me.</p>
         <div className="mt-9 flex flex-wrap items-center gap-3">
@@ -28,7 +30,8 @@ export function Contact() {
           {profile.calendar && <a href={profile.calendar} target="_blank" rel="noopener" className="btn min-h-12"><CalendarDays className="size-4" aria-hidden />Book a call</a>}
         </div>
         <p className="mt-4"><a href={`mailto:${profile.email}`} className="inline-flex min-h-11 items-center text-ink underline decoration-line-strong underline-offset-4 hover:decoration-accent">{profile.email}</a></p>
-        <div className="mt-20 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line pt-5">
+        </div><Portrait className="mx-auto w-[min(66vw,340px)] lg:w-full" /></div>
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line pt-5">
           <p className="label">{profile.signoff}</p>
           <div className="flex items-center gap-5"><p className="label">Build {build.id}{build.date && ` · ${build.date}`}</p>
             <button type="button" onClick={toggleTheme} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} className="grid size-11 place-items-center rounded-full border border-line text-body transition-colors hover:text-ink">{theme === "dark" ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}</button></div>
