@@ -1,0 +1,25 @@
+"use client";
+import { ArrowDown, Download, Timer } from "lucide-react";
+import { profile } from "@/data/portfolio";
+import { asset } from "@/lib/site";
+import { useApp } from "./Provider";
+import { Topology } from "./Topology";
+
+export function Hero() {
+  const { setOverlay } = useApp();
+  return (
+    <section id="top" className="wrap grid items-center gap-14 pb-20 pt-32 lg:min-h-[min(100svh,860px)] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16 lg:pb-24">
+      <div>
+        <p className="inline-flex items-center gap-2.5 rounded-full border border-line px-3.5 py-2 text-[13px] text-body">{profile.location}</p>
+        <h1 className="mt-7 text-[clamp(2.4rem,4.4vw,3.5rem)] leading-[1.06]">{profile.headline}</h1>
+        <p className="mt-6 max-w-[56ch] text-lg leading-relaxed">{profile.subheadline}</p>
+        <div className="mt-9 flex flex-wrap gap-2.5 [&>*]:px-[18px]">
+          <a href="#architecture" className="btn-main">Explore case studies<ArrowDown className="size-4" aria-hidden /></a>
+          <button type="button" onClick={() => setOverlay("brief")} className="btn"><Timer className="size-4" aria-hidden />30-second brief</button>
+          <a href={asset(profile.resumePdf)} download className="btn"><Download className="size-4" aria-hidden />Download resume</a>
+        </div>
+      </div>
+      <Topology />
+    </section>
+  );
+}
