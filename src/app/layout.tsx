@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }] },
   formatDetection: { email: false, telephone: false, address: false },
 };
-export const viewport: Viewport = { themeColor: "#090a0f", colorScheme: "dark light" };
+export const viewport: Viewport = { themeColor: "#0e282e", colorScheme: "dark light" };
 
 /** Runs before the first paint, so a saved light theme never flashes dark. */
 const themeScript = `try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}`;

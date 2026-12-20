@@ -1,20 +1,21 @@
 @import "tailwindcss";
 
+/* Deep Water. The page starts in the shallows and darkens on the way down (canvas to deep).
+   Two colours carry meaning: accent is the signal, the path that works; fault is what broke. */
 :root {
-  --canvas: #090a0f; --card: #11131a; --hover: #171a24;
-  --line: rgb(255 255 255 / 0.08); --line-strong: rgb(255 255 255 / 0.18); --trace: rgb(255 255 255 / 0.3);
-  --ink: #f8fafc; --body: #94a3b8;
-  --meta: #8391a7; /* the brief's #64748B is 4.1:1 here; small text needs 4.5:1 */
-  --accent: #93c5fd; --on-accent: #0a1020; --disc: #1d2431; --live: #34d399;
-  --glass: rgb(9 10 15 / 0.76); --spot: rgb(147 197 253 / 0.09); --spot-line: rgb(147 197 253 / 0.5); --shade: rgb(3 4 7 / 0.66);
+  --canvas: #0e282e; --deep: #06151a; --card: #143239; --hover: #1b3f47;
+  --line: rgb(214 240 235 / 0.12); --line-strong: rgb(214 240 235 / 0.25); --trace: rgb(214 240 235 / 0.36);
+  --ink: #f3f6ef; --body: #afc4c1; --meta: #98b0ae;
+  --accent: #f2b45c; --fill: #f2b45c; --on-fill: #1f1503; --fault: #ff9079; --disc: #27535a; --disc-deep: #12343d; --live: #7fd6b4;
+  --glass: rgb(12 35 41 / 0.78); --spot: rgb(242 180 92 / 0.08); --spot-line: rgb(242 180 92 / 0.5); --shade: rgb(2 10 13 / 0.68);
   color-scheme: dark;
 }
 [data-theme="light"] {
-  --canvas: #f7f7f4; --card: #ffffff; --hover: #f1f1ed;
-  --line: rgb(15 23 42 / 0.1); --line-strong: rgb(15 23 42 / 0.24); --trace: rgb(15 23 42 / 0.36);
-  --ink: #0f172a; --body: #475569; --meta: #5b677a;
-  --accent: #0b5f9c; --on-accent: #ffffff; --disc: #e4e9ee; --live: #047857;
-  --glass: rgb(247 247 244 / 0.82); --spot: rgb(11 95 156 / 0.05); --spot-line: rgb(11 95 156 / 0.4); --shade: rgb(15 23 42 / 0.32);
+  --canvas: #eff5f0; --deep: #d0e3e2; --card: #fbfdfa; --hover: #e1ece7;
+  --line: rgb(9 45 50 / 0.13); --line-strong: rgb(9 45 50 / 0.27); --trace: rgb(9 45 50 / 0.4);
+  --ink: #0a2b30; --body: #36545a; --meta: #435f63;
+  --accent: #984a00; --fill: #f2ac4b; --on-fill: #1f1503; --fault: #b3321b; --disc: #c8e2dc; --disc-deep: #a3c6c8; --live: #04694e;
+  --glass: rgb(240 246 241 / 0.84); --spot: rgb(242 172 75 / 0.12); --spot-line: rgb(152 74 0 / 0.4); --shade: rgb(9 45 50 / 0.36);
   color-scheme: light;
 }
 /* --reveal: how far the photo has resolved. --lens: radius of the signal shown under the pointer. */
@@ -24,29 +25,32 @@
   --color-canvas: var(--canvas); --color-card: var(--card); --color-hover: var(--hover);
   --color-line: var(--line); --color-line-strong: var(--line-strong);
   --color-ink: var(--ink); --color-body: var(--body); --color-meta: var(--meta);
-  --color-accent: var(--accent); --color-on-accent: var(--on-accent); --color-live: var(--live); --color-disc: var(--disc);
+  --color-accent: var(--accent); --color-fill: var(--fill); --color-on-fill: var(--on-fill); --color-fault: var(--fault); --color-live: var(--live); --color-disc: var(--disc);
   --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, Menlo, monospace;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 @layer base {
-  html { scroll-padding-top: 6rem; scrollbar-gutter: stable; background: var(--canvas); }
+  html { scroll-padding-top: 6rem; scrollbar-gutter: stable; min-height: 100%; background: linear-gradient(var(--canvas), var(--deep)) var(--canvas); animation: descend linear both; animation-timeline: scroll(); }
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
-  body { background: var(--canvas); color: var(--body); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  body { color: var(--body); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
   h1, h2, h3, h4 { color: var(--ink); letter-spacing: -0.03em; font-weight: 600; text-wrap: balance; }
   h3, h4 { letter-spacing: -0.02em; }
   p { text-wrap: pretty; }
   button, a, [role="option"] { -webkit-tap-highlight-color: transparent; }
   button { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-  ::selection { background: var(--accent); color: var(--on-accent); }
+  ::selection { background: var(--fill); color: var(--on-fill); }
 }
 @layer components {
+  /* Further down, surfaces get darker with the water. */
+  [data-theme="dark"] #systems { --card: #0d2930; --hover: #173942; }
   .wrap { @apply mx-auto w-full max-w-[1180px] px-5 sm:px-8; }
   .label { @apply font-mono text-xs text-meta tabular-nums; }
   .panel { @apply rounded-2xl border border-line bg-card; }
   .glass { @apply backdrop-blur-[16px]; background: var(--glass); }
   .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-5 text-sm font-medium text-ink transition-colors duration-200 hover:bg-hover; }
+  .btn-go { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-fill px-5 text-sm font-medium text-on-fill transition-[filter] duration-200 hover:brightness-110; }
   .btn-main { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-ink px-5 text-sm font-medium text-canvas transition-opacity duration-200 hover:opacity-85; }
   .chip { @apply inline-flex items-center rounded-full border border-line px-2.5 py-1 font-mono text-xs text-body; }
 
@@ -97,6 +101,7 @@
   .pulse { stroke-dasharray: 5 120; animation: flow 4.5s linear infinite; }
   .live { animation: live 2.4s ease-in-out infinite; }
 }
+@keyframes descend { to { background-color: var(--deep); } } /* only the strip beside the scrollbar shows this */
 @keyframes flow { from { stroke-dashoffset: 125; } to { stroke-dashoffset: 0; } }
 @keyframes fill { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 @keyframes draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }

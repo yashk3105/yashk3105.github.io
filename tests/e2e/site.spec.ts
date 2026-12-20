@@ -78,3 +78,7 @@ for (const theme of ["dark", "light"]) test(`experiments are accessible in ${the
   await page.emulateMedia({ reducedMotion: "reduce" }); await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
   for (const s of ["agentic-ai-evaluation-observability", "black-swan-multi-model-ai-platform", "claims-automation-analytics"]) { await page.goto(`/projects/${s}/`); await clean(page); }
 });
+test("the depth gauge reaches 18 m at the bottom of the page", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 }); await page.goto("/"); await page.waitForLoadState("networkidle");
+  await expect(page.getByText("0 m", { exact: true })).toBeVisible(); await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" })); await expect(page.getByText("18 m", { exact: true })).toBeVisible();
+});

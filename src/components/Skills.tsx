@@ -21,7 +21,7 @@ export function Skills() {
                 {prioritize(skills.filter((s) => s.domain === d.id), view.skills).map((s) => { const key = view.skills.includes(s.id); return (
                   <li key={s.id}>
                     <button type="button" aria-pressed={s.id === id} onClick={() => setId(s.id)} onPointerEnter={(e) => { if (e.pointerType === "mouse") setId(s.id); }} onFocus={() => setId(s.id)}
-                      className={`min-h-11 rounded-full border px-3.5 text-[13px] transition-colors aria-pressed:border-accent aria-pressed:bg-hover aria-pressed:text-ink sm:min-h-9 ${key ? "border-line-strong text-ink" : "border-line text-body"}`}>{s.name}</button>
+                      className={`min-h-11 rounded-full border px-3.5 text-[13px] transition-colors aria-pressed:border-ink/70 aria-pressed:bg-hover aria-pressed:text-ink sm:min-h-9 ${key ? "border-line-strong text-ink" : "border-line text-body"}`}>{s.name}</button>
                   </li>
                 ); })}
               </ul>

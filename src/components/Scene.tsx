@@ -16,12 +16,12 @@ function Trace() {
       {steps.map(([name, x, w], i) => { const y = 30 + i * 40, bad = i === 2; return (
         <g key={name}>
           <T x={4} y={y + 4} ink={bad}>{name}</T><path d={bad ? `M84 ${y}H112M270 ${y}H352` : `M84 ${y}H352`} stroke="var(--line)" />
-          <rect x={x} y={y - 8} width={w} height={16} rx={4} className="s-grow" style={late(i * 0.22)} fill={bad ? "var(--accent)" : "var(--line-strong)"} />
+          <rect x={x} y={y - 8} width={w} height={16} rx={4} className="s-grow" style={late(i * 0.22)} fill={bad ? "var(--fault)" : "var(--line-strong)"} />
         </g>
       ); })}
-      <g className="s-pop text-ink" style={late(1)}><Cross x={339} y={150} /></g>
-      <path d="M326 136V120Q326 110 316 110H264" stroke="var(--accent)" strokeWidth={1.6} pathLength={100} className="s-draw" style={late(1.2)} /><path d="M270 105L263 110L270 115" stroke="var(--accent)" strokeWidth={1.6} className="s-pop" style={late(1.9)} />
-      <g className="s-pop" style={late(2)}><rect x={205} y={95} width={58} height={30} rx={8} stroke="var(--accent)" /><T x={200} y={114} end ink>Failed here</T></g>
+      <g className="s-pop text-fault" style={late(1)}><Cross x={339} y={150} /></g>
+      <path d="M326 136V120Q326 110 316 110H264" stroke="var(--ink)" strokeOpacity={0.75} strokeWidth={1.6} pathLength={100} className="s-draw" style={late(1.2)} /><path d="M270 105L263 110L270 115" stroke="var(--ink)" strokeOpacity={0.75} strokeWidth={1.6} className="s-pop" style={late(1.9)} />
+      <g className="s-pop" style={late(2)}><rect x={205} y={95} width={58} height={30} rx={8} stroke="var(--fault)" /><T x={200} y={114} end ink>Failed here</T></g>
     </>
   );
 }
@@ -33,7 +33,7 @@ function Failover() {
     <>
       {names.map((n, i) => <g key={n}><T x={4} y={36 + i * 44} ink={i === 1}>{n}</T><path d={d(i)} stroke="var(--trace)" strokeDasharray={i ? undefined : "3 5"} /></g>)}
       <path d={d(0)} stroke="var(--accent)" strokeWidth={2} pathLength={100} className="s-out" />
-      <g className="s-pop text-ink" style={late(0.9)}><circle cx={82} cy={32} r={9} fill="var(--card)" stroke="var(--line-strong)" /><Cross x={82} y={32} /></g>
+      <g className="s-pop text-fault" style={late(0.9)}><circle cx={82} cy={32} r={9} fill="var(--card)" stroke="currentColor" /><Cross x={82} y={32} /></g>
       <path d={d(1)} stroke="var(--accent)" strokeWidth={2} pathLength={100} className="s-draw" style={late(1.1)} />
       <path d="M214 98H318" stroke="var(--accent)" strokeWidth={2} /><path d="M214 98H318" stroke="var(--ink)" strokeWidth={3} strokeLinecap="round" pathLength={100} className="s-run" />
       <circle cx={214} cy={98} r={7} fill="var(--card)" stroke="var(--accent)" strokeWidth={1.6} />
@@ -49,7 +49,7 @@ function Boundary() {
   return (
     <>
       <rect x={6} y={26} width={206} height={146} rx={12} stroke="var(--ink)" strokeOpacity={0.5} strokeWidth={1.4} /><T x={8} y={15}>Patient records</T>
-      {Array.from({ length: 15 }, (_, i) => { const x = 24 + (i % 5) * 36, y = 44 + Math.floor(i / 5) * 40, hit = flagged.includes(i); return <g key={i} stroke={hit ? "var(--accent)" : "var(--trace)"}><rect x={x} y={y} width={24} height={30} rx={4} /><path d={`M${x + 6} ${y + 10}h12M${x + 6} ${y + 16}h12M${x + 6} ${y + 22}h7`} /></g>; })}
+      {Array.from({ length: 15 }, (_, i) => { const x = 24 + (i % 5) * 36, y = 44 + Math.floor(i / 5) * 40, hit = flagged.includes(i); return <g key={i} stroke={hit ? "var(--fault)" : "var(--trace)"}><rect x={x} y={y} width={24} height={30} rx={4} /><path d={`M${x + 6} ${y + 10}h12M${x + 6} ${y + 16}h12M${x + 6} ${y + 22}h7`} /></g>; })}
       <rect x={18} y={36} width={36} height={126} rx={8} stroke="var(--accent)" strokeWidth={1.6} fill="var(--spot)" className="s-scan" />
       <path d="M212 99H296" stroke="var(--accent)" strokeWidth={1.6} pathLength={100} className="s-draw" style={late(1.3)} /><circle cx={212} cy={99} r={4} fill="var(--accent)" />
       <T x={252} y={88} mid ink>Summary</T><T x={252} y={118} mid>only</T>

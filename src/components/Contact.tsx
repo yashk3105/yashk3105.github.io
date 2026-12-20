@@ -25,7 +25,7 @@ export function Contact() {
         <h2 id="contact-title" className="max-w-[18ch] text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.05]">Let’s build something that holds up.</h2>
         <p className="mt-5 max-w-[52ch] text-lg leading-relaxed">Working on a hard problem in AI, data or software? Email is the fastest way to reach me.</p>
         <div className="mt-9 flex flex-wrap items-center gap-3">
-          <button type="button" onClick={async () => setDone(await copyEmail())} className="btn-main min-h-12 px-6">{done ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}{done ? "Copied" : "Copy email"}</button>
+          <button type="button" onClick={async () => setDone(await copyEmail())} className="btn-go min-h-12 px-6">{done ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}{done ? "Copied" : "Copy email"}</button>
           <a href={profile.linkedin} target="_blank" rel="noopener" aria-label="LinkedIn" className={icon}><Linkedin className="size-[18px]" aria-hidden /></a>
           <a href={profile.github} target="_blank" rel="noopener" aria-label="GitHub" className={icon}><Github className="size-[18px]" aria-hidden /></a>
           {profile.calendar && <a href={profile.calendar} target="_blank" rel="noopener" className="btn min-h-12"><CalendarDays className="size-4" aria-hidden />Book a call</a>}
@@ -33,7 +33,7 @@ export function Contact() {
         <p className="mt-4"><a href={`mailto:${profile.email}`} className="inline-flex min-h-11 items-center text-ink underline decoration-line-strong underline-offset-4 hover:decoration-accent">{profile.email}</a></p>
         </div><Portrait className="mx-auto w-[min(66vw,340px)] lg:w-full" /></div>
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-t border-line pt-5">
-          <p className="label">{profile.signoff}</p>
+          <p className="label">{profile.signoff}<span className="hidden min-[1380px]:inline"> · You’re at 18 m, as deep as my dive certification goes</span></p>
           <div className="flex items-center gap-5"><p className="label">Build {build.id}{build.date && ` · ${build.date}`}</p>
             <button type="button" onClick={toggleTheme} aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"} className="grid size-11 place-items-center rounded-full border border-line text-body transition-colors hover:text-ink">{theme === "dark" ? <Sun className="size-4" aria-hidden /> : <Moon className="size-4" aria-hidden />}</button></div>
         </div>

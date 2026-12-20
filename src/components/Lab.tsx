@@ -5,7 +5,7 @@ import { useState } from "react";
 
 /* One small experiment per case study. Each lets the visitor test the decision the project turns on.
    The rules are the project's own; the examples are illustrations. */
-const pill = "min-h-11 rounded-full border border-line-strong px-4 text-sm text-body transition-colors hover:text-ink aria-pressed:border-accent aria-pressed:bg-hover aria-pressed:text-ink";
+const pill = "min-h-11 rounded-full border border-line-strong px-4 text-sm text-body transition-colors hover:text-ink aria-pressed:border-ink/70 aria-pressed:bg-hover aria-pressed:text-ink";
 const Say = ({ children }: { children: React.ReactNode }) => <p aria-live="polite" className="mt-6 min-h-[4.75rem] border-t border-line pt-4 text-[15px] leading-relaxed text-ink sm:min-h-[3.25rem]">{children}</p>;
 
 /** Evaluation: the answer alone says that it failed. The trace says where, and what kind of failure it is. */
@@ -25,8 +25,8 @@ function FindTheFailure() {
       </div>
       <ol className="mt-5 grid gap-2.5 sm:grid-cols-4">
         {steps.map(([name, did], i) => { const shown = full || i === 3, bad = full && pick === 2 && i === 2; return (
-          <li key={name}><button type="button" disabled={!full} aria-pressed={pick === i} onClick={() => setPick(i)} className={`flex h-full min-h-16 w-full flex-col rounded-xl border p-3.5 text-left transition-colors sm:min-h-32 ${shown ? "border-line-strong bg-canvas" : "border-dashed border-line-strong"} enabled:hover:bg-hover aria-pressed:border-accent`}>
-            <span className={`flex w-full items-center justify-between text-sm font-medium ${shown ? "text-ink" : "text-meta"}`}>{name}{(bad || (!full && i === 3)) && <X className="size-4" aria-label="failed" />}{full && pick === i && i !== 2 && <Check className="size-4 text-accent" aria-label="fine" />}</span>
+          <li key={name}><button type="button" disabled={!full} aria-pressed={pick === i} onClick={() => setPick(i)} className={`flex h-full min-h-16 w-full flex-col rounded-xl border p-3.5 text-left transition-colors sm:min-h-32 ${shown ? "border-line-strong bg-canvas" : "border-dashed border-line-strong"} enabled:hover:bg-hover ${bad ? "border-fault! bg-fault/10!" : "aria-pressed:border-ink/70"}`}>
+            <span className={`flex w-full items-center justify-between text-sm font-medium ${shown ? "text-ink" : "text-meta"}`}>{name}{(bad || (!full && i === 3)) && <X className="size-4 text-fault" aria-label="failed" />}{full && pick === i && i !== 2 && <Check className="size-4 text-accent" aria-label="fine" />}</span>
             <span className="mt-1.5 text-[13px] leading-snug text-body">{shown ? did : "Not recorded"}</span>
           </button></li>
         ); })}
@@ -52,7 +52,7 @@ function CrossTheLine() {
       <div aria-hidden className="relative mt-6 grid h-36 grid-cols-[3fr_2fr] overflow-hidden rounded-xl border border-line-strong font-mono text-xs text-meta">
         <span className="border-r-2 border-ink/60 bg-canvas p-3.5">Snowflake layer</span><span className="p-3.5 text-right">Claude on Bedrock</span>
         {pick !== null && <motion.span key={pick} initial={{ left: "4%", x: "0%", opacity: 0 }} animate={ok ? { left: "96%", x: "-100%", opacity: 1 } : { left: ["4%", "60%", "57%"], x: ["0%", "-100%", "-100%"], opacity: 1 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-          className={`absolute top-[4.25rem] flex items-center gap-2 whitespace-nowrap rounded-2xl max-sm:top-14 max-sm:w-[35%] max-sm:flex-col max-sm:items-start max-sm:gap-1 max-sm:whitespace-normal max-sm:px-2 max-sm:leading-tight [&>svg]:shrink-0 sm:rounded-full border bg-card px-3.5 py-2 text-ink max-sm:text-[11px] ${ok ? "border-accent" : "border-line-strong"}`}>{ok ? <Check className="size-3.5 text-accent" /> : <X className="size-3.5" />}{items[pick][0]}</motion.span>}
+          className={`absolute top-[4.25rem] flex items-center gap-2 whitespace-nowrap rounded-2xl max-sm:top-14 max-sm:w-[35%] max-sm:flex-col max-sm:items-start max-sm:gap-1 max-sm:whitespace-normal max-sm:px-2 max-sm:leading-tight [&>svg]:shrink-0 sm:rounded-full border bg-card px-3.5 py-2 text-ink max-sm:text-[11px] ${ok ? "border-accent" : "border-fault"}`}>{ok ? <Check className="size-3.5 text-accent" /> : <X className="size-3.5 text-fault" />}{items[pick][0]}</motion.span>}
       </div>
       <Say>{pick === null ? "Two of these get through. The line isn’t a prompt asking the model to behave. It is where the data is allowed to go." : items[pick][2]}</Say>
     </>

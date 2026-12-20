@@ -58,7 +58,9 @@ export function Portrait({ className = "" }: { className?: string }) {
           <g key={d}><path d={d} stroke="var(--line-strong)" /><path d={d} className="pulse" stroke="var(--accent)" strokeWidth={2.5} strokeLinecap="round" pathLength={100} style={{ animationDelay: `${-i * 0.8}s` }} />
             <circle cx={x} cy={y} r={17} fill="var(--card)" stroke="var(--line-strong)" /><circle cx={x} cy={y} r={4.5} fill="var(--meta)" /></g>
         ))}
-        <circle cx={320} cy={300} r={240} fill="var(--disc)" stroke="var(--accent)" strokeOpacity={0.55} strokeWidth={1.5} />
+        {/* A thermocline: the water turns colder in one soft step. */}
+        <defs><linearGradient id="thermocline" x1="0" y1="0" x2="0" y2="1"><stop offset="0.1" stopColor="var(--disc)" /><stop offset="0.47" stopColor="color-mix(in srgb, var(--disc) 70%, var(--disc-deep))" /><stop offset="0.53" stopColor="color-mix(in srgb, var(--disc) 35%, var(--disc-deep))" /><stop offset="1" stopColor="var(--disc-deep)" /></linearGradient></defs>
+        <circle cx={320} cy={300} r={240} fill="url(#thermocline)" stroke="var(--accent)" strokeOpacity={0.55} strokeWidth={1.5} />
       </svg>
       {/* eslint-disable-next-line @next/next/no-img-element -- static export, already sized */}
       <img ref={img} src={asset("/images/yash.webp")} width={W} height={H} loading="lazy" decoding="async" alt={`Portrait of ${profile.name}`} className="portrait-photo absolute inset-0 size-full select-none" draggable={false} />

@@ -39,8 +39,8 @@ export function Topology() {
             return (
               <g key={id} data-node={id} onClick={() => toggle(id)} className="group/node cursor-pointer">
                 <circle cx={cx} cy={cy} r={34} fill="transparent" />
-                <circle cx={cx} cy={cy} r={used ? 20 : on ? 18 : 15} fill="var(--card)" stroke={off ? "var(--meta)" : used ? "var(--accent)" : on ? "var(--meta)" : "var(--line-strong)"} strokeDasharray={off ? "3 4" : undefined} className="transition-[r,stroke] duration-300 group-hover/node:stroke-ink" />
-                {off ? <path d={`M${cx - 5} ${cy - 5}l10 10m0 -10l-10 10`} stroke="var(--ink)" strokeWidth={2} strokeLinecap="round" /> : <circle cx={cx} cy={cy} r={used ? 6 : 4} fill={used ? "var(--accent)" : "var(--meta)"} className="transition-[r,fill] duration-300" />}
+                <circle cx={cx} cy={cy} r={used ? 20 : on ? 18 : 15} fill="var(--card)" stroke={off ? "var(--fault)" : used ? "var(--accent)" : on ? "var(--meta)" : "var(--line-strong)"} strokeDasharray={off ? "3 4" : undefined} className="transition-[r,stroke] duration-300 group-hover/node:stroke-ink" />
+                {off ? <path d={`M${cx - 5} ${cy - 5}l10 10m0 -10l-10 10`} stroke="var(--fault)" strokeWidth={2} strokeLinecap="round" /> : <circle cx={cx} cy={cy} r={used ? 6 : 4} fill={used ? "var(--accent)" : "var(--meta)"} className="transition-[r,fill] duration-300" />}
               </g>
             );
           }))}
