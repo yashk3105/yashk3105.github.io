@@ -2,7 +2,7 @@
 
 :root {
   --canvas: #090a0f; --card: #11131a; --hover: #171a24;
-  --line: rgb(255 255 255 / 0.08); --line-strong: rgb(255 255 255 / 0.18);
+  --line: rgb(255 255 255 / 0.08); --line-strong: rgb(255 255 255 / 0.18); --trace: rgb(255 255 255 / 0.3);
   --ink: #f8fafc; --body: #94a3b8;
   --meta: #8391a7; /* the brief's #64748B is 4.1:1 here; small text needs 4.5:1 */
   --accent: #93c5fd; --on-accent: #0a1020; --disc: #1d2431; --live: #34d399;
@@ -11,7 +11,7 @@
 }
 [data-theme="light"] {
   --canvas: #f7f7f4; --card: #ffffff; --hover: #f1f1ed;
-  --line: rgb(15 23 42 / 0.1); --line-strong: rgb(15 23 42 / 0.24);
+  --line: rgb(15 23 42 / 0.1); --line-strong: rgb(15 23 42 / 0.24); --trace: rgb(15 23 42 / 0.36);
   --ink: #0f172a; --body: #475569; --meta: #5b677a;
   --accent: #0b5f9c; --on-accent: #ffffff; --disc: #e4e9ee; --live: #047857;
   --glass: rgb(247 247 244 / 0.82); --spot: rgb(11 95 156 / 0.05); --spot-line: rgb(11 95 156 / 0.4); --shade: rgb(15 23 42 / 0.32);
@@ -86,7 +86,7 @@
   .scene .s-scan { opacity: 0; transform: translateX(144px); }
   .scene .s-grow { transform-box: fill-box; transform-origin: left; }
   .scene .s-draw { stroke-dasharray: 100; }
-  .group:is(:hover, :focus-within) .scene, .scene.auto[data-seen] {
+  .group:is(:hover, :focus-within) .scene {
     .s-grow { animation: grow 450ms var(--ease-out) backwards; } .s-draw { animation: draw 700ms var(--ease-out) backwards; } .s-pop { animation: pop 300ms var(--ease-out) backwards; }
     .s-out { animation: out 1100ms ease-in both; } .s-run { animation: packet 1.5s linear infinite; opacity: 1; } .s-scan { animation: scan 1.4s cubic-bezier(0.5, 0, 0.3, 1) backwards; } .s-move { animation: move 900ms cubic-bezier(0.5, 0, 0.2, 1) backwards; }
   }

@@ -28,8 +28,6 @@ export interface CaseStudy {
   timeframe: string | null;
   title: string;
   outcome: string;
-  /** What the drawing shows, in words. */
-  picture: string;
   tags: [string, string, string];
   summary: { problem: string; constraints: string; impact: string[] };
   nodes: ArchNode[];
@@ -63,7 +61,7 @@ export const profile = {
   siteUrl: "https://yashk3105.github.io",
   headline: "Building production AI systems and high‑scale enterprise architecture.",
   subheadline:
-    "Technical lead with 5+ years across healthcare, life sciences and finance. I design distributed software, agentic AI people can audit, and the evaluation that proves it works.",
+    "Technical lead at IBM, with 5+ years across healthcare, life sciences and finance. I build distributed systems and AI agents people can audit, and the evaluation that proves they work.",
   description:
     "Yash Khairnar is a technical lead and AI engineer in Atlanta building production agentic AI, evaluation pipelines and enterprise data systems.",
   email: "yashk3105@gmail.com",
@@ -78,16 +76,14 @@ export const profile = {
 export const brief = {
   who: "Technical lead at IBM. 5+ years building data and AI systems in regulated healthcare, with earlier work at Elevance Health.",
   strengths: [
-    "Architects agentic AI for production: clear data boundaries, traced agents, and people who approve what matters.",
-    "Leads cross-functional delivery teams and works directly with stakeholders to turn vague needs into shippable systems.",
-    "Moves between layers: Python and SQL pipelines, backend services, React and Next.js front ends, AWS.",
+    "Agentic AI for production, with clear data boundaries and people who approve what matters.",
+    "Leading delivery teams and turning vague needs into systems that ship.",
   ],
   proof: [
     "Built the evaluation pipeline that raised agent accuracy and catches regressions before release.",
     "Built Black Swan, a multi-model AI platform covered by 2,400+ automated tests.",
     "M.S. in Information Systems, Georgia State University.",
   ],
-  focus: "Software engineering, AI and agentic systems, forward deployed work and data engineering.",
 };
 
 export const metrics: Metric[] = [
@@ -105,7 +101,6 @@ export const projects: CaseStudy[] = [
     timeframe: "IBM",
     title: "Agentic AI Evaluation & Observability Pipeline",
     outcome: "Raised agent accuracy by measuring every step, not just the final answer.",
-    picture: "A wrong answer, traced back to the step that caused it.",
     tags: ["Agent tracing", "Python", "PostgreSQL"],
     summary: {
       problem: "An agent can reach a wrong answer through a wrong tool call, missing context or a bad plan. Scoring only the final answer shows that it failed, not why.",
@@ -140,7 +135,6 @@ export const projects: CaseStudy[] = [
     timeframe: "2026",
     title: "Black Swan: Multi-Model AI Workflow Platform",
     outcome: "Runs Claude, ChatGPT, Gemini and a local Qwen model as one system that keeps working when a model runs out.",
-    picture: "Claude runs out, ChatGPT takes over, and the job carries on.",
     tags: ["FastAPI", "Next.js", "Playwright"],
     summary: {
       problem: "Each AI model has its own limits, strengths and failure modes. Long workflows break when one runs out, and a confident answer isn't always a correct one.",
@@ -175,7 +169,6 @@ export const projects: CaseStudy[] = [
     timeframe: "IBM",
     title: "Clinical Agentic AI Platform",
     outcome: "Automates clinical data validation and discrepancy analysis, without patient data ever reaching a model.",
-    picture: "Patient records stay inside the box. Only a summary reaches the model.",
     tags: ["Claude on Bedrock", "LangChain", "Snowflake"],
     summary: {
       problem: "Clinical analysts validated data and investigated discrepancies largely by hand. It was slow, hard to scale and easy to get inconsistent.",
@@ -210,7 +203,6 @@ export const projects: CaseStudy[] = [
     timeframe: "IBM",
     title: "Enterprise Analytics & Application Modernization",
     outcome: "Led the teams that moved a Fortune 500 healthcare enterprise's claims systems toward automated, cloud-based services.",
-    picture: "Rules move to services one piece at a time, while the old system keeps running.",
     tags: ["AWS", "Teradata", "Microservices"],
     summary: {
       problem: "Claims processing was held back by slow data retrieval, reports needed heavy manual work, and improper payouts were hard to catch.",

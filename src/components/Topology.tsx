@@ -32,7 +32,7 @@ export function Topology() {
     <div>
       <div className="grid grid-cols-[minmax(0,1fr)_auto] items-stretch gap-3 sm:gap-6">
         <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full touch-manipulation overflow-visible" fill="none" aria-hidden>
-          {links.map((d) => <path key={d} d={d} stroke="var(--line-strong)" />)}
+          {links.map((d) => <path key={d} d={d} stroke="var(--trace)" />)}
           {route && <g key={route.join()}><path d={pathOf(route)} stroke="var(--accent)" strokeWidth={2} pathLength={100} className="route" /><path d={pathOf(route)} stroke="var(--ink)" strokeWidth={4} strokeLinecap="round" pathLength={100} className="packet" /></g>}
           {rows.map((row, r) => row.map(([cx, cy], i) => {
             const id = `${r}${i}`, off = down.includes(id), used = route?.[r] === i, on = r === layer && !n;

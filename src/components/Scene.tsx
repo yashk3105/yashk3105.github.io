@@ -31,7 +31,7 @@ function Failover() {
   const names = ["Claude", "ChatGPT", "Gemini", "Qwen"], d = (i: number) => `M82 ${32 + i * 44}C150 ${32 + i * 44} 150 98 214 98`;
   return (
     <>
-      {names.map((n, i) => <g key={n}><T x={4} y={36 + i * 44} ink={i === 1}>{n}</T><path d={d(i)} stroke="var(--line-strong)" strokeDasharray={i ? undefined : "3 5"} /></g>)}
+      {names.map((n, i) => <g key={n}><T x={4} y={36 + i * 44} ink={i === 1}>{n}</T><path d={d(i)} stroke="var(--trace)" strokeDasharray={i ? undefined : "3 5"} /></g>)}
       <path d={d(0)} stroke="var(--accent)" strokeWidth={2} pathLength={100} className="s-out" />
       <g className="s-pop text-ink" style={late(0.9)}><circle cx={82} cy={32} r={9} fill="var(--card)" stroke="var(--line-strong)" /><Cross x={82} y={32} /></g>
       <path d={d(1)} stroke="var(--accent)" strokeWidth={2} pathLength={100} className="s-draw" style={late(1.1)} />
@@ -49,7 +49,7 @@ function Boundary() {
   return (
     <>
       <rect x={6} y={26} width={206} height={146} rx={12} stroke="var(--ink)" strokeOpacity={0.5} strokeWidth={1.4} /><T x={8} y={15}>Patient records</T>
-      {Array.from({ length: 15 }, (_, i) => { const x = 24 + (i % 5) * 36, y = 44 + Math.floor(i / 5) * 40, hit = flagged.includes(i); return <g key={i} stroke={hit ? "var(--accent)" : "var(--line-strong)"}><rect x={x} y={y} width={24} height={30} rx={4} /><path d={`M${x + 6} ${y + 10}h12M${x + 6} ${y + 16}h12M${x + 6} ${y + 22}h7`} /></g>; })}
+      {Array.from({ length: 15 }, (_, i) => { const x = 24 + (i % 5) * 36, y = 44 + Math.floor(i / 5) * 40, hit = flagged.includes(i); return <g key={i} stroke={hit ? "var(--accent)" : "var(--trace)"}><rect x={x} y={y} width={24} height={30} rx={4} /><path d={`M${x + 6} ${y + 10}h12M${x + 6} ${y + 16}h12M${x + 6} ${y + 22}h7`} /></g>; })}
       <rect x={18} y={36} width={36} height={126} rx={8} stroke="var(--accent)" strokeWidth={1.6} fill="var(--spot)" className="s-scan" />
       <path d="M212 99H296" stroke="var(--accent)" strokeWidth={1.6} pathLength={100} className="s-draw" style={late(1.3)} /><circle cx={212} cy={99} r={4} fill="var(--accent)" />
       <T x={252} y={88} mid ink>Summary</T><T x={252} y={118} mid>only</T>
@@ -75,7 +75,7 @@ function Migration() {
 }
 
 const SCENES: Record<string, () => React.ReactNode> = { evaluation: Trace, "black-swan": Failover, clinical: Boundary, modernization: Migration };
-export function Scene({ id, className = "", auto = false }: { id: string; className?: string; auto?: boolean }) {
+export function Scene({ id, className = "" }: { id: string; className?: string }) {
   const Art = SCENES[id], ref = useRef<SVGSVGElement>(null), seen = useInView(ref, { amount: 0.6 });
-  return <svg ref={ref} data-seen={seen || undefined} viewBox="0 0 360 196" fill="none" aria-hidden className={`scene ${auto ? "auto " : ""}size-full font-mono text-[11.5px] ${className}`}><Art /></svg>;
+  return <svg ref={ref} data-seen={seen || undefined} viewBox="0 0 360 196" fill="none" aria-hidden className={`scene size-full font-mono text-[11.5px] ${className}`}><Art /></svg>;
 }

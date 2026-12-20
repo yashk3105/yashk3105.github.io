@@ -18,7 +18,7 @@ export function Work() {
   return (
     <section id="architecture" className="wrap pt-28" aria-labelledby="work-title">
       <h2 id="work-title" className="text-3xl sm:text-4xl">Architecture, and the decisions behind it</h2>
-      <p className="mt-3 max-w-[60ch]">Four systems. Open one to see the problem, the diagram and what I traded away.</p>
+      <p className="mt-3 max-w-[60ch]">Four systems. Open one, test its key decision yourself, and see what I traded away.</p>
       <div className="mt-10 grid gap-4 lg:grid-cols-12 lg:gap-5">
         {list.map((p, i) => { const wide = i === 0 || i === 3; return (
           <motion.article layout="position" key={p.id} className={`spot group panel flex flex-col gap-8 p-6 transition-colors duration-300 hover:border-line-strong hover:bg-hover sm:p-8 ${SPAN[i]} ${wide ? "lg:flex-row lg:items-center lg:gap-14" : ""} ${i === 3 ? "lg:flex-row-reverse" : ""}`}>

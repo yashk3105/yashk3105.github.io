@@ -13,7 +13,7 @@ function Edges({ project, active }: { project: CaseStudy; active?: string }) {
     <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden className="absolute inset-0 size-full">
       {project.edges.map(([a, b], i) => {
         const [x1, y1] = find(a), [x2, y2] = find(b), lit = a === active || b === active, d = `M${x1} ${y1} L${x2} ${y2}`;
-        return <g key={a + b} fill="none"><path d={d} vectorEffect="non-scaling-stroke" stroke={lit ? "var(--accent)" : "var(--line-strong)"} /><path d={d} pathLength={100} vectorEffect="non-scaling-stroke" className={active ? "pulse" : "hidden"} stroke="var(--accent)" strokeWidth={2} style={{ animationDelay: `${-i * 0.7}s` }} /></g>;
+        return <g key={a + b} fill="none"><path d={d} vectorEffect="non-scaling-stroke" stroke={lit ? "var(--accent)" : "var(--trace)"} /><path d={d} pathLength={100} vectorEffect="non-scaling-stroke" className={active ? "pulse" : "hidden"} stroke="var(--accent)" strokeWidth={2} style={{ animationDelay: `${-i * 0.7}s` }} /></g>;
       })}
     </svg>
   );

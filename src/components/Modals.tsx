@@ -8,7 +8,7 @@ import { BriefPhoto } from "./Portrait";
 import { useApp } from "./Provider";
 import { ResumeDoc } from "./ResumeDoc";
 
-const text = [`${profile.name}, ${profile.title} (${profile.location})`, brief.who, "Strengths:", ...brief.strengths.map((s) => `- ${s}`), "Proof:", ...brief.proof.map((s) => `- ${s}`), `Focus: ${brief.focus}`, `${profile.email} | ${profile.linkedin} | ${profile.siteUrl}`].join("\n");
+const text = [`${profile.name}, ${profile.title} (${profile.location})`, brief.who, "Proof:", ...brief.proof.map((s) => `- ${s}`), "Strengths:", ...brief.strengths.map((s) => `- ${s}`), `${profile.email} | ${profile.linkedin} | ${profile.siteUrl}`].join("\n");
 
 export function Modals() {
   const { overlay, setOverlay, copyEmail, toast } = useApp(), [copied, setCopied] = useState(false);
@@ -21,11 +21,10 @@ export function Modals() {
         <div className="p-6 sm:p-9">
           <div className="flex items-center gap-4 pr-14"><BriefPhoto /><h2 className="text-2xl">{profile.name} in 30 seconds</h2></div>
           <p className="mt-5 leading-relaxed">{brief.who}</p>
-          <h3 className="mt-7 text-base">What I do best</h3>
-          <ul className="mt-2 divide-y divide-line border-y border-line">{brief.strengths.map((s) => <li key={s} className="py-3 text-[15px] leading-relaxed">{s}</li>)}</ul>
           <h3 className="mt-7 text-base">Proof</h3>
           <ul className="mt-2 grid gap-2">{brief.proof.map((s) => <li key={s} className="flex gap-3 text-[15px] leading-relaxed text-ink"><Check className="mt-1 size-4 shrink-0 text-accent" aria-hidden />{s}</li>)}</ul>
-          <h3 className="mt-7 text-base">Focus</h3><p className="mt-1.5 text-[15px] leading-relaxed">{brief.focus}</p>
+          <h3 className="mt-7 text-base">What I do best</h3>
+          <ul className="mt-2 divide-y divide-line border-y border-line">{brief.strengths.map((s) => <li key={s} className="py-3 text-[15px] leading-relaxed">{s}</li>)}</ul>
           <div className="mt-8 flex flex-wrap gap-3">
             <button type="button" onClick={() => void copyEmail()} className="btn-main"><Copy className="size-4" aria-hidden />Copy email</button>
             <button type="button" className="btn" onClick={async () => { try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 2200); } catch { toast("Your browser blocked copying"); } }}>{copied ? <Check className="size-4" aria-hidden /> : <Copy className="size-4" aria-hidden />}<span aria-live="polite">{copied ? "Copied" : "Copy brief"}</span></button>

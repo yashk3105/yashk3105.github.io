@@ -2,7 +2,7 @@ import { Activity, ArrowUpRight, Layers, ShieldCheck } from "lucide-react";
 import type { CaseStudy as Project } from "@/data/portfolio";
 import { Github } from "./BrandIcons";
 import { Diagram } from "./Diagram";
-import { Scene } from "./Scene";
+import { Lab } from "./Lab";
 
 const ICON = { Scalability: Layers, Reliability: ShieldCheck, Observability: Activity } as const;
 
@@ -16,7 +16,7 @@ export function CaseStudy({ project: p, page = false }: { project: Project; page
       <Title className="mt-3 pr-10 text-3xl leading-tight sm:text-4xl">{p.title}</Title>
       <p className="mt-4 max-w-[60ch] text-lg leading-relaxed">{p.outcome}</p>
       <ul className="mt-5 flex flex-wrap gap-2" aria-label="Technologies">{p.tags.map((t) => <li key={t} className="chip">{t}</li>)}</ul>
-      <figure className="panel mt-8 p-6 sm:p-8"><Scene id={p.id} auto className="mx-auto max-h-64" /><figcaption className="mt-6 border-t border-line pt-4 text-sm text-ink">{p.picture}</figcaption></figure>
+      <Lab id={p.id} heading={Head} />
 
       <Head className="mt-12 text-xl">Executive summary</Head>
       <div className="mt-4 grid gap-x-10 gap-y-6 sm:grid-cols-2">

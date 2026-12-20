@@ -33,13 +33,14 @@ export function Skills() {
           <div className="min-h-32 max-lg:hidden" aria-live="polite"><h3 className="text-xl">{skill.name}</h3><p className="mt-2 leading-relaxed">{skill.context}</p></div>
           <p className="text-sm font-medium text-ink lg:mt-6">Case studies<span className="lg:hidden"> with {skill.name}</span></p>
           <ul className="mt-2 border-t border-line">
-            {projects.map((p) => { const used = skill.projects.includes(p.id); return (
+            {projects.filter((p) => skill.projects.includes(p.id)).map((p) => (
               <li key={p.id} className="border-b border-line last:border-0">
-                <button type="button" onClick={() => openProject(p.id)} className={`flex min-h-12 w-full items-center justify-between gap-3 py-2.5 text-left text-sm transition-colors hover:text-ink ${used ? "text-ink" : "text-meta"}`}>
-                  <span className="flex items-center gap-3"><span aria-hidden className={`size-1.5 shrink-0 rounded-full transition-colors ${used ? "bg-accent" : "bg-line-strong"}`} />{p.title}{used && <span className="sr-only">, uses {skill.name}</span>}</span><ArrowUpRight className="size-4 shrink-0" aria-hidden />
+                <button type="button" onClick={() => openProject(p.id)} className="flex min-h-12 w-full items-center justify-between gap-3 py-2.5 text-left text-sm text-ink transition-colors hover:text-accent">
+                  <span>{p.title}</span><ArrowUpRight className="size-4 shrink-0" aria-hidden />
                 </button>
               </li>
-            ); })}
+            ))}
+            {!skill.projects.length && <li className="py-3 text-sm">Used in my work, though not in these four.</li>}
           </ul>
         </div>
       </div>

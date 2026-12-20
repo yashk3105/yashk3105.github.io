@@ -36,7 +36,7 @@ test("the command palette runs by keyboard", async ({ page, context, browserName
 });
 test("experience and skills respond", async ({ page }) => {
   await page.goto("/"); await page.getByRole("button", { name: /Elevance Health/ }).click(); await expect(page.getByText("Claims data engineering")).toBeVisible();
-  await page.getByRole("button", { name: "Snowflake", exact: true }).click(); await expect(page.locator("#systems").getByText("Snowflake", { exact: false }).filter({ visible: true }).nth(1)).toBeVisible(); await expect(page.locator("#systems").getByText(", uses Snowflake")).toHaveCount(1);
+  await page.getByRole("button", { name: "Snowflake", exact: true }).click(); await expect(page.locator("#systems").getByText("Snowflake", { exact: false }).filter({ visible: true }).nth(1)).toBeVisible(); await expect(page.locator("#systems ul").last().getByRole("button")).toHaveText(["Clinical Agentic AI Platform"]);
 });
 test("the content is there without JavaScript", async ({ browser }) => { const c = await browser.newContext({ javaScriptEnabled: false }); const p = await c.newPage(); await p.goto("http://localhost:4173/"); await expect(p.getByText("2,438").last()).toBeVisible(); await p.getByRole("link", { name: /Clinical Agentic/ }).click(); await expect(p.getByRole("heading", { level: 1 })).toContainText("Clinical"); await c.close(); });
 test("résumé PDF downloads", async ({ request }) => { const r = await request.get("/resume/Yash_Khairnar_Resume.pdf"); expect(r.status()).toBe(200); expect(r.headers()["content-type"]).toContain("pdf"); });
@@ -66,4 +66,15 @@ test("the pursuit drawings finish, rest complete, and replay", async ({ page }) 
 test("the next case study opens at the top, and Back returns", async ({ page }) => {
   await page.goto("/?work=agentic-ai-evaluation-observability"); const d = page.getByRole("dialog"); await d.getByRole("button", { name: /Next case study/ }).click();
   await expect(d.getByRole("heading", { level: 2 })).toContainText("Black Swan"); expect(await d.evaluate((n) => n.scrollTop)).toBe(0); await page.goBack(); await expect(d.getByRole("heading", { level: 2 })).toContainText("Evaluation");
+});
+test("each case study has an experiment that answers", async ({ page }) => {
+  const open = async (slug: string) => { await page.goto(`/projects/${slug}/`); return page.locator(".lab"); };
+  let lab = await open("agentic-ai-evaluation-observability"); await expect(lab.getByRole("button", { name: /Tool call/ })).toBeDisabled(); await lab.getByRole("button", { name: "Full trace" }).click(); await lab.getByRole("button", { name: /Plan/ }).click(); await expect(lab.getByText("This step is fine. The plan")).toBeVisible(); await lab.getByRole("button", { name: /Tool call/ }).click(); await expect(lab.getByText(/^Found it/)).toBeVisible();
+  lab = await open("clinical-agentic-ai-platform"); await lab.getByRole("button", { name: "A patient record" }).click(); await expect(lab.getByText(/^Stopped/)).toBeVisible(); await lab.getByRole("button", { name: "An aggregated summary" }).click(); await expect(lab.getByText(/^It passes/)).toBeVisible();
+  lab = await open("black-swan-multi-model-ai-platform"); await lab.getByRole("switch", { name: "Claude" }).click(); await expect(lab.getByText(/ChatGPT writes, Gemini reviews/)).toBeVisible(); await lab.getByRole("switch", { name: "Gemini" }).click(); await expect(lab.getByText(/stays blocked/)).toBeVisible(); await lab.getByRole("switch", { name: "ChatGPT" }).click(); await expect(lab.getByText(/^Writing waits/)).toBeVisible(); await lab.getByRole("switch", { name: "Qwen" }).click(); await expect(lab.getByText(/^All four are out/)).toBeVisible();
+  lab = await open("claims-automation-analytics"); for (let i = 0; i < 3; i++) await lab.getByRole("button", { name: "Move one" }).click(); await expect(lab.getByRole("button", { name: "Move one" })).toBeDisabled(); for (let i = 0; i < 5; i++) await lab.getByRole("button", { name: "Roll one back" }).click(); await expect(lab.getByText(/never stopped/)).toBeVisible();
+});
+for (const theme of ["dark", "light"]) test(`experiments are accessible in ${theme}`, async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" }); await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
+  for (const s of ["agentic-ai-evaluation-observability", "black-swan-multi-model-ai-platform", "claims-automation-analytics"]) { await page.goto(`/projects/${s}/`); await clean(page); }
 });
