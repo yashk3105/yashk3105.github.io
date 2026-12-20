@@ -28,6 +28,8 @@ export interface CaseStudy {
   timeframe: string | null;
   title: string;
   outcome: string;
+  /** What the drawing shows, in words. */
+  picture: string;
   tags: [string, string, string];
   summary: { problem: string; constraints: string; impact: string[] };
   nodes: ArchNode[];
@@ -36,9 +38,9 @@ export interface CaseStudy {
   links: { github: string | null; demo: string | null; writeup: string | null };
   note: string;
 }
-export interface Metric { id: string; value: string; label: string; detail: string }
+export interface Metric { id: string; value: string; label: string; source: "Career" | "Personal project"; detail: string }
 export interface Skill { id: string; name: string; domain: DomainId; context: string; projects: string[] }
-export interface Outcome { title: string; context: string; action: string; result: string }
+export interface Outcome { title: string; project?: string; context: string; action: string; result: string }
 export interface Role { id: string; company: string; title: string; period: string; location: string | null; summary: string; outcomes: Outcome[] }
 export interface Lens {
   id: LensId;
@@ -89,10 +91,10 @@ export const brief = {
 };
 
 export const metrics: Metric[] = [
-  { id: "leadership", value: "5+ yrs", label: "Leadership & delivery", detail: "Enterprise software, data and AI, now as a technical lead of cross-functional teams." },
-  { id: "domains", value: "3", label: "Regulated domains", detail: "Production systems in healthcare, life sciences and healthcare finance." },
-  { id: "tests", value: "2,438", label: "Automated tests", detail: "Covering Black Swan, a personal multi-model AI platform. Counted December 19, 2026." },
-  { id: "latency", value: "9–37 ms", label: "Median API response", detail: "Black Swan's 8 metrics endpoints, one request at a time. Measured December 18, 2026." },
+  { id: "leadership", source: "Career", value: "5+ yrs", label: "Leadership & delivery", detail: "Enterprise software, data and AI, now as a technical lead of cross-functional teams." },
+  { id: "domains", source: "Career", value: "3", label: "Regulated domains", detail: "Production systems in healthcare, life sciences and healthcare finance." },
+  { id: "tests", source: "Personal project", value: "2,438", label: "Automated tests", detail: "Covering a multi-model AI workflow system. Counted December 19, 2026." },
+  { id: "latency", source: "Personal project", value: "9–37 ms", label: "Median API response", detail: "Across 8 metrics endpoints, one request at a time. Measured December 18, 2026." },
 ];
 
 export const projects: CaseStudy[] = [
@@ -103,6 +105,7 @@ export const projects: CaseStudy[] = [
     timeframe: "IBM",
     title: "Agentic AI Evaluation & Observability Pipeline",
     outcome: "Raised agent accuracy by measuring every step, not just the final answer.",
+    picture: "A wrong answer, traced back to the step that caused it.",
     tags: ["Agent tracing", "Python", "PostgreSQL"],
     summary: {
       problem: "An agent can reach a wrong answer through a wrong tool call, missing context or a bad plan. Scoring only the final answer shows that it failed, not why.",
@@ -137,6 +140,7 @@ export const projects: CaseStudy[] = [
     timeframe: "2026",
     title: "Black Swan: Multi-Model AI Workflow Platform",
     outcome: "Runs Claude, ChatGPT, Gemini and a local Qwen model as one system that keeps working when a model runs out.",
+    picture: "Claude runs out, ChatGPT takes over, and the job carries on.",
     tags: ["FastAPI", "Next.js", "Playwright"],
     summary: {
       problem: "Each AI model has its own limits, strengths and failure modes. Long workflows break when one runs out, and a confident answer isn't always a correct one.",
@@ -171,6 +175,7 @@ export const projects: CaseStudy[] = [
     timeframe: "IBM",
     title: "Clinical Agentic AI Platform",
     outcome: "Automates clinical data validation and discrepancy analysis, without patient data ever reaching a model.",
+    picture: "Patient records stay inside the box. Only a summary reaches the model.",
     tags: ["Claude on Bedrock", "LangChain", "Snowflake"],
     summary: {
       problem: "Clinical analysts validated data and investigated discrepancies largely by hand. It was slow, hard to scale and easy to get inconsistent.",
@@ -205,6 +210,7 @@ export const projects: CaseStudy[] = [
     timeframe: "IBM",
     title: "Enterprise Analytics & Application Modernization",
     outcome: "Led the teams that moved a Fortune 500 healthcare enterprise's claims systems toward automated, cloud-based services.",
+    picture: "Rules move to services one piece at a time, while the old system keeps running.",
     tags: ["AWS", "Teradata", "Microservices"],
     summary: {
       problem: "Claims processing was held back by slow data retrieval, reports needed heavy manual work, and improper payouts were hard to catch.",
@@ -243,9 +249,9 @@ export const roles: Role[] = [
     location: "Atlanta, GA",
     summary: "Architecting production agentic AI, leading engineering teams and delivering enterprise data platforms for healthcare.",
     outcomes: [
-      { title: "Agent evaluation", context: "Scoring only an agent's final answer showed that it failed, not why.", action: "Built an evaluation pipeline that traces every step, scores it with code checks and a rubric, and sends unclear cases to people.", result: "Higher agent accuracy, with regressions caught before release." },
-      { title: "Clinical agentic AI", context: "Clinical analysts validated data and chased discrepancies by hand.", action: "Architected an agentic platform with Claude on Amazon Bedrock and LangChain, keeping patient data inside Snowflake.", result: "Validation and reporting run as a traced production workflow, with analysts in control." },
-      { title: "Claims automation", context: "Slow retrieval and manual reports held back healthcare claims.", action: "Led two cross-functional agile teams through warehouse tuning, Python automation, fraud detection and a move to microservices on AWS.", result: "Faster processing and reporting, far less manual work, and automated detection of suspected upcoding." },
+      { title: "Agent evaluation", project: "evaluation", context: "Scoring only an agent's final answer showed that it failed, not why.", action: "Built an evaluation pipeline that traces every step, scores it with code checks and a rubric, and sends unclear cases to people.", result: "Higher agent accuracy, with regressions caught before release." },
+      { title: "Clinical agentic AI", project: "clinical", context: "Clinical analysts validated data and chased discrepancies by hand.", action: "Architected an agentic platform with Claude on Amazon Bedrock and LangChain, keeping patient data inside Snowflake.", result: "Validation and reporting run as a traced production workflow, with analysts in control." },
+      { title: "Claims automation", project: "modernization", context: "Slow retrieval and manual reports held back healthcare claims.", action: "Led two cross-functional agile teams through warehouse tuning, Python automation, fraud detection and a move to microservices on AWS.", result: "Faster processing and reporting, far less manual work, and automated detection of suspected upcoding." },
       { title: "Patient and provider portal", context: "A life-sciences portal relied on records spread across several databases.", action: "Led discovery with stakeholders, built the matching and de-duplication logic on Salesforce Health Cloud, and redesigned the drug master data.", result: "One consistent view for visitors, and redundant schema removed with zero downtime." },
     ],
   },
@@ -317,16 +323,16 @@ export const skills: Skill[] = [
 
 /** Order matters: the first items are what that reader sees first. Anything not listed still shows, after. */
 export const lenses: Lens[] = [
-  { id: "all", label: "All Focus Areas", short: "All", line: "The full picture, across AI, software and data.",
-    metrics: ["leadership", "tests", "latency", "domains"], projects: ["evaluation", "black-swan", "clinical", "modernization"], skills: [] },
+  { id: "all", label: "All Focus Areas", short: "All", line: "Where I've delivered, and what I've measured on my own platform.",
+    metrics: ["leadership", "domains", "tests", "latency"], projects: ["evaluation", "black-swan", "clinical", "modernization"], skills: [] },
   { id: "ai", label: "AI & Agentic Systems", short: "AI", line: "Agents that can be measured, traced and trusted in production.",
-    metrics: ["tests", "domains", "latency", "leadership"], projects: ["evaluation", "clinical", "black-swan", "modernization"], skills: ["agents", "evals", "tracing", "orchestration", "langchain", "bedrock", "hitl", "python", "mcp"] },
+    metrics: ["leadership", "domains", "tests", "latency"], projects: ["evaluation", "clinical", "black-swan", "modernization"], skills: ["agents", "evals", "tracing", "orchestration", "langchain", "bedrock", "hitl", "python", "mcp"] },
   { id: "sde", label: "Senior SDE", short: "SDE", line: "Services, queues and interfaces built to survive failure.",
     metrics: ["tests", "latency", "leadership", "domains"], projects: ["black-swan", "modernization", "evaluation", "clinical"], skills: ["python", "typescript", "fastapi", "microservices", "distributed", "react", "java", "postgresql", "testing", "cicd", "aws"] },
   { id: "fde", label: "Forward Deployed (FDE)", short: "FDE", line: "From a stakeholder's problem to a system they rely on.",
     metrics: ["leadership", "domains", "tests", "latency"], projects: ["clinical", "modernization", "evaluation", "black-swan"], skills: ["agents", "hitl", "bedrock", "langchain", "python", "react", "etl", "salesforce", "aws"] },
   { id: "data", label: "Data Engineering", short: "Data", line: "Pipelines where quality problems show up early.",
-    metrics: ["domains", "latency", "leadership", "tests"], projects: ["modernization", "clinical", "evaluation", "black-swan"], skills: ["sql", "postgresql", "snowflake", "teradata", "etl", "databricks", "bi", "python", "aws"] },
+    metrics: ["domains", "leadership", "latency", "tests"], projects: ["modernization", "clinical", "evaluation", "black-swan"], skills: ["sql", "postgresql", "snowflake", "teradata", "etl", "databricks", "bi", "python", "aws"] },
 ];
 
 /** The layers in the hero diagram. */

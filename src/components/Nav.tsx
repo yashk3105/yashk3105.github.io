@@ -25,7 +25,7 @@ export function Nav() {
       <nav aria-label="Main" className="glass mx-auto flex h-14 max-w-[1180px] items-center justify-between gap-3 rounded-full border border-line pl-2 pr-1.5">
         <a href="#top" className="flex min-h-11 items-center gap-3 rounded-full pr-2 text-sm font-medium text-ink">
           <span aria-hidden className="grid size-10 place-items-center rounded-full border border-line-strong font-mono text-xs">{profile.monogram}</span>
-          <span className="max-[420px]:sr-only">{profile.name}</span>
+          <span className="whitespace-nowrap max-[359px]:sr-only">{profile.name}</span>
         </a>
         <ul className="hidden items-center lg:flex">
           {sections.map((s) => (
@@ -33,8 +33,8 @@ export function Nav() {
           ))}
         </ul>
         <div className="flex items-center gap-1.5">
-          <button type="button" onClick={() => setOverlay("palette")} aria-label="Open the command palette" aria-keyshortcuts="Meta+K Control+K" className="flex h-11 items-center gap-1 rounded-full border border-line px-3.5 font-mono text-xs text-body transition-colors hover:border-line-strong hover:text-ink"><Command className="size-3.5" aria-hidden />K</button>
-          <button type="button" onClick={() => setOverlay("resume")} className="btn-main px-4"><FileText className="size-4" aria-hidden />Resume</button>
+          <button type="button" onClick={() => setOverlay("palette")} aria-label="Open the command palette" aria-keyshortcuts="Meta+K Control+K" className="flex h-11 items-center gap-1 rounded-full border border-line px-3.5 font-mono text-xs text-body transition-colors hover:border-line-strong hover:text-ink"><Command className="size-3.5" aria-hidden /><span className="max-sm:hidden">K</span></button>
+          <button type="button" onClick={() => setOverlay("resume")} className="btn-main px-4"><FileText className="size-4 max-sm:hidden" aria-hidden />Resume</button>
         </div>
       </nav>
     </header>

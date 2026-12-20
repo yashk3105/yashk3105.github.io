@@ -1,5 +1,5 @@
 "use client";
-import { animate, AnimatePresence, motion, useInView, useReducedMotion } from "motion/react";
+import { animate, motion, useInView, useReducedMotion } from "motion/react";
 import { useEffect, useRef } from "react";
 import { lenses, metrics } from "@/data/portfolio";
 import { getLens } from "@/lib/lens";
@@ -19,7 +19,7 @@ function Count({ text }: { text: string }) {
 export function LensBar() {
   const { lens, setLens } = useApp();
   return (
-    <div className="sticky top-[4.75rem] z-20 -mx-5 flex justify-center px-3 sm:top-[5.25rem] sm:mx-0 sm:px-0">
+    <div className="z-20 flex justify-center px-3 sm:sticky sm:top-[5.25rem] sm:px-0">
       <div role="radiogroup" aria-label="Show what matters for" className="glass flex max-w-full gap-0.5 rounded-full border border-line p-1"
         onKeyDown={(e) => {
           const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (!step) return; e.preventDefault();
@@ -36,25 +36,45 @@ export function LensBar() {
   );
 }
 
+/** Where those years were spent, drawn to scale in months. */
+function CareerLine() {
+  return (
+    <motion.div aria-hidden initial="off" whileInView="on" viewport={{ once: true, amount: 0.5 }} className="mt-8 flex gap-1.5 font-mono text-xs text-meta">
+      {[["Elevance Health", "2021", 29], ["IBM", "2023 to now", 38]].map(([name, when, months], i) => (
+        <div key={name} style={{ flexGrow: Number(months), flexBasis: 0 }} className="min-w-0">
+          <span className="block h-1.5 overflow-hidden rounded-full bg-line-strong"><motion.span variants={{ off: { scaleX: 0 }, on: { scaleX: 1 } }} transition={{ duration: 0.7, delay: i * 0.6, ease: "easeInOut" }} className={`block h-full origin-left rounded-full ${i ? "bg-accent" : "bg-meta"}`} /></span>
+          <span className="mt-2.5 block text-ink">{name}</span><span>{when}</span>
+        </div>
+      ))}
+    </motion.div>
+  );
+}
+
 export function Impact() {
-  const { lens } = useApp(), view = getLens(lens);
-  const shown = view.metrics.map((id) => metrics.find((m) => m.id === id)!);
+  const { lens } = useApp(), view = getLens(lens), shown = view.metrics.map((id) => metrics.find((m) => m.id === id)!);
+  // The first metric decides which group leads: the leading group is larger, the other supports it.
+  const groups = [shown[0].source, ...(["Career", "Personal project"] as const).filter((s) => s !== shown[0].source)];
   return (
     <section id="impact" className="wrap scroll-mt-10 pt-10" aria-labelledby="impact-title">
       <h2 id="impact-title" className="text-3xl sm:text-4xl">Impact</h2>
       <p className="mt-3" aria-live="polite">{view.line}</p>
-      <dl className="mt-10 grid grid-cols-1 border-y border-line sm:grid-cols-2 lg:grid-cols-4">
-        <AnimatePresence mode="popLayout" initial={false}>
-          {shown.map((m, i) => (
-            <motion.div key={m.id} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className={`flex flex-col py-7 sm:px-6 ${i ? "border-t border-line" : ""} ${i === 1 ? "sm:border-t-0" : ""} ${i % 2 ? "sm:border-l" : "sm:pl-0"} lg:border-t-0 ${i ? "lg:border-l lg:pl-6" : ""}`}>
-              <dt className="order-2 mt-3 text-sm font-medium text-ink">{m.label}</dt>
-              <dd className="order-1 whitespace-nowrap font-mono text-[1.75rem] tracking-tight text-ink tabular-nums"><Count text={m.value} /></dd>
-              <dd className="order-3 mt-1.5 text-sm leading-relaxed">{m.detail}</dd>
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </dl>
+      <div className="mt-10 grid border-y border-line lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        {groups.map((source, g) => (
+          <motion.div layout="position" key={source} data-group={source} className={g ? "border-t border-line py-8 lg:border-l lg:border-t-0 lg:pl-10" : "py-8 lg:pr-12"}>
+            <h3 className="text-base">{source === "Career" ? "Career" : "Black Swan, my own platform"}</h3>
+            <dl className={`mt-5 grid gap-x-10 gap-y-7 ${g ? "sm:grid-cols-2 lg:grid-cols-1" : "sm:grid-cols-2"}`}>
+              {shown.filter((m) => m.source === source).map((m) => (
+                <div key={m.id} className="flex flex-col">
+                  <dt className={`order-2 text-sm font-medium text-ink ${g ? "mt-1" : "mt-3"}`}>{m.label}</dt>
+                  <dd className={`order-1 whitespace-nowrap text-ink tabular-nums ${g ? "font-mono text-2xl tracking-tight" : "text-6xl font-semibold tracking-[-0.045em] sm:text-7xl"}`}><Count text={m.value} /></dd>
+                  <dd className="order-3 mt-1.5 text-sm leading-relaxed">{m.detail}</dd>
+                </div>
+              ))}
+            </dl>
+            {source === "Career" && !g && <CareerLine />}
+          </motion.div>
+        ))}
+      </div>
     </section>
   );
 }

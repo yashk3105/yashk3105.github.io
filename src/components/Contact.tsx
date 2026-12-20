@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { beyond, profile } from "@/data/portfolio";
 import { build } from "@/lib/site";
 import { Github, Linkedin } from "./BrandIcons";
+import { Motif } from "./Motif";
 import { Portrait } from "./Portrait";
 import { useApp } from "./Provider";
 
@@ -14,9 +15,9 @@ export function Contact() {
   return (
     <>
       <section className="wrap pt-28" aria-labelledby="beyond-title">
-        <h2 id="beyond-title" className="text-xl">Beyond the terminal</h2>
-        <ul className="mt-4 grid border-y border-line sm:grid-cols-3">
-          {beyond.map((b, i) => <li key={b.id} className={`py-5 ${i ? "border-t border-line sm:border-l sm:border-t-0 sm:pl-6" : ""}`}><p className="font-medium text-ink">{b.title}</p><p className="mt-0.5 text-sm">{b.detail}</p></li>)}
+        <h2 id="beyond-title" className="text-3xl sm:text-4xl">Beyond the terminal</h2>
+        <ul className="mt-10 grid border-y border-line sm:grid-cols-3">
+          {beyond.map((b, i) => <li key={b.id} className={`group py-6 ${i ? "border-t border-line sm:border-l sm:border-t-0 sm:pl-6" : ""}`}><Motif id={b.id} /><p className="mt-4 font-medium text-ink">{b.title}</p><p className="mt-0.5 text-sm">{b.detail}</p></li>)}
         </ul>
       </section>
       <footer id="contact" className="wrap pb-10 pt-28" aria-labelledby="contact-title">

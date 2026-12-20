@@ -25,12 +25,13 @@ export function Skills() {
                   </li>
                 ); })}
               </ul>
+              {skill.domain === d.id && <p className="mt-4 border-l-2 border-accent pl-3 text-sm leading-relaxed lg:hidden"><span className="font-medium text-ink">{skill.name}.</span> {skill.context}</p>}
             </div>
           ))}
         </div>
         <div className="panel flex flex-col p-6 lg:sticky lg:top-40 lg:self-start">
-          <div className="min-h-32" aria-live="polite"><h3 className="text-xl">{skill.name}</h3><p className="mt-2 leading-relaxed">{skill.context}</p></div>
-          <p className="mt-6 text-sm font-medium text-ink">Case studies</p>
+          <div className="min-h-32 max-lg:hidden" aria-live="polite"><h3 className="text-xl">{skill.name}</h3><p className="mt-2 leading-relaxed">{skill.context}</p></div>
+          <p className="text-sm font-medium text-ink lg:mt-6">Case studies<span className="lg:hidden"> with {skill.name}</span></p>
           <ul className="mt-2 border-t border-line">
             {projects.map((p) => { const used = skill.projects.includes(p.id); return (
               <li key={p.id} className="border-b border-line last:border-0">

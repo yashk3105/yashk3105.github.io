@@ -17,7 +17,7 @@ test("the nav is frosted", async ({ page }) => { await page.goto("/"); expect(aw
 test("nothing scrolls sideways", async ({ page }) => { for (const u of ["/", "/projects/claims-automation-analytics/", "/nope/"]) { await page.goto(u); if (u === "/nope/") errors.length = 0; expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0); } });
 test("the role lens reorders the work, works by keyboard and survives a reload", async ({ page }) => {
   await page.goto("/"); const first = page.locator("#architecture article h3").first(); await expect(first).toContainText("Evaluation");
-  await page.getByRole("radio", { name: "Senior SDE" }).click(); await expect(first).toContainText("Black Swan"); await expect(page.locator("#impact dd").first()).toContainText("2,438"); await expect(page.locator("#architecture article")).toHaveCount(4);
+  await page.getByRole("radio", { name: "Senior SDE" }).click(); await expect(first).toContainText("Black Swan"); await expect(page.locator("#impact [data-group]").first()).toContainText("2,438"); await expect(page.locator("#architecture article")).toHaveCount(4);
   await page.keyboard.press("ArrowRight"); await expect(page.getByRole("radio", { name: "Forward Deployed (FDE)" })).toBeFocused(); await expect(first).toContainText("Clinical");
   expect(page.url()).toContain("lens=fde"); await page.reload(); await expect(first).toContainText("Clinical");
 });
@@ -28,7 +28,7 @@ test("a case study opens in a drawer, explains each part, and Back closes it", a
 });
 test("the command palette runs by keyboard", async ({ page, context, browserName }) => {
   test.skip(browserName !== "chromium"); await context.grantPermissions(["clipboard-read", "clipboard-write"]);
-  await page.goto("/"); await page.keyboard.press("ControlOrMeta+k"); const box = page.getByRole("combobox"); await expect(box).toBeFocused();
+  await page.goto("/"); await page.waitForLoadState("networkidle"); await page.keyboard.press("ControlOrMeta+k"); const box = page.getByRole("combobox"); await expect(box).toBeFocused();
   await box.fill("copy"); await page.keyboard.press("Enter"); await expect(page.getByRole("status").filter({ hasText: "Email copied" })).toBeVisible(); expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("@");
   await page.keyboard.press("ControlOrMeta+k"); await box.fill("light theme"); await page.keyboard.press("Enter"); await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.keyboard.press("ControlOrMeta+k"); await box.fill("experience"); await page.keyboard.press("Enter"); await expect(page.locator("#experience-title")).toBeInViewport();
@@ -36,7 +36,7 @@ test("the command palette runs by keyboard", async ({ page, context, browserName
 });
 test("experience and skills respond", async ({ page }) => {
   await page.goto("/"); await page.getByRole("button", { name: /Elevance Health/ }).click(); await expect(page.getByText("Claims data engineering")).toBeVisible();
-  await page.getByRole("button", { name: "Snowflake", exact: true }).click(); await expect(page.locator("#systems").getByRole("heading", { name: "Snowflake" })).toBeVisible(); await expect(page.locator("#systems").getByText(", uses Snowflake")).toHaveCount(1);
+  await page.getByRole("button", { name: "Snowflake", exact: true }).click(); await expect(page.locator("#systems").getByText("Snowflake", { exact: false }).filter({ visible: true }).nth(1)).toBeVisible(); await expect(page.locator("#systems").getByText(", uses Snowflake")).toHaveCount(1);
 });
 test("the content is there without JavaScript", async ({ browser }) => { const c = await browser.newContext({ javaScriptEnabled: false }); const p = await c.newPage(); await p.goto("http://localhost:4173/"); await expect(p.getByText("2,438").last()).toBeVisible(); await p.getByRole("link", { name: /Clinical Agentic/ }).click(); await expect(p.getByRole("heading", { level: 1 })).toContainText("Clinical"); await c.close(); });
 test("résumé PDF downloads", async ({ request }) => { const r = await request.get("/resume/Yash_Khairnar_Resume.pdf"); expect(r.status()).toBe(200); expect(r.headers()["content-type"]).toContain("pdf"); });
@@ -45,4 +45,25 @@ test("the portrait resolves from signal to photo, and shows the signal under the
   await page.locator("#systems").scrollIntoViewIfNeeded(); await box.scrollIntoViewIfNeeded(); await expect(box).toHaveAttribute("data-seen", "1"); await expect.poll(reveal).toBe(110);
   await expect(page.getByRole("img", { name: "Portrait of Yash Khairnar" })).toBeVisible(); expect(await box.locator("canvas").evaluate((c: HTMLCanvasElement) => c.width)).toBe(1280);
   await box.hover(); await expect(box).toHaveAttribute("data-lens", "1"); await page.mouse.move(2, 2); await expect(box).not.toHaveAttribute("data-lens", "1");
+});
+test("the hero network reroutes, gives up honestly, and recovers", async ({ page }) => {
+  await page.goto("/"); const hit = page.getByRole("button", { name: "Break a node" }), route = page.locator("#top .route"), before = await route.getAttribute("d");
+  await hit.click(); await expect(page.getByText("1 down. The request found another way.")).toBeVisible(); expect(await route.getAttribute("d")).not.toBe(before);
+  for (let i = 0; i < 9 && await hit.count(); i++) await hit.click();
+  await expect(page.getByText(/failures to stop it/)).toBeVisible(); await expect(route).toHaveCount(0);
+  await page.getByRole("button", { name: "Bring it back" }).click(); await expect(route).toHaveAttribute("d", before!);
+  await page.locator('[data-node="11"]').click(); await expect(page.getByText("1 down.")).toBeVisible();
+});
+test("an outcome opens, and leads to its case study", async ({ page }) => {
+  await page.goto("/"); const row = page.locator("#experience details").filter({ hasText: "Clinical agentic AI" }); await expect(row.getByText("Context.")).toBeHidden();
+  await row.locator("summary").click(); await expect(row.getByText("Context.")).toBeVisible(); await row.getByRole("button", { name: "See how it was built" }).click();
+  await expect(page.getByRole("dialog").getByRole("heading", { level: 2, name: /Clinical Agentic/ }).or(page.getByRole("dialog").getByText("Clinical Agentic AI Platform")).first()).toBeVisible();
+});
+test("the pursuit drawings finish, rest complete, and replay", async ({ page }) => {
+  await page.goto("/"); const art = page.locator(".motif").first(); await art.scrollIntoViewIfNeeded(); await expect(art).toHaveAttribute("data-play", "true"); await expect(art).not.toHaveAttribute("data-play", "true");
+  expect(await art.locator("path").last().evaluate((n) => getComputedStyle(n).strokeDashoffset)).toBe("0px"); await page.mouse.move(1, 1); await art.hover(); await expect(art).toHaveAttribute("data-play", "true");
+});
+test("the next case study opens at the top, and Back returns", async ({ page }) => {
+  await page.goto("/?work=agentic-ai-evaluation-observability"); const d = page.getByRole("dialog"); await d.getByRole("button", { name: /Next case study/ }).click();
+  await expect(d.getByRole("heading", { level: 2 })).toContainText("Black Swan"); expect(await d.evaluate((n) => n.scrollTop)).toBe(0); await page.goBack(); await expect(d.getByRole("heading", { level: 2 })).toContainText("Evaluation");
 });

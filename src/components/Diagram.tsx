@@ -19,19 +19,6 @@ function Edges({ project, active }: { project: CaseStudy; active?: string }) {
   );
 }
 
-/** The small schematic on a card. */
-export function Preview({ project }: { project: CaseStudy }) {
-  const rows = size(project.nodes);
-  return (
-    <div aria-hidden className="relative grid h-full min-h-32 grid-cols-3" style={{ gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))` }}>
-      <Edges project={project} />
-      {project.nodes.map((n) => { const Icon = ICON[n.kind]; return (
-        <span key={n.id} className="relative flex flex-col items-center justify-center" style={{ gridColumn: n.col + 1, gridRow: n.row + 1 }}><span className="grid size-10 place-items-center rounded-xl border border-line-strong bg-card text-body transition-colors duration-300 group-hover:text-accent"><Icon className="size-4" /></span></span>
-      ); })}
-    </div>
-  );
-}
-
 /** The clickable diagram with its inspector. */
 export function Diagram({ project }: { project: CaseStudy }) {
   const [id, setId] = useState(project.nodes[0].id), node = project.nodes.find((n) => n.id === id)!, rows = size(project.nodes);

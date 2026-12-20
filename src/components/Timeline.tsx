@@ -1,10 +1,12 @@
 "use client";
-import { ChevronDown, GraduationCap } from "lucide-react";
+import { ArrowUpRight, ChevronDown, GraduationCap, Plus } from "lucide-react";
 import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { useRef, useState } from "react";
 import { education, roles } from "@/data/portfolio";
+import { useApp } from "./Provider";
 
 export function Timeline() {
+  const { openProject } = useApp();
   const rail = useRef<HTMLOListElement>(null), [open, setOpen] = useState<string[]>([roles[0].id]);
   const { scrollYProgress } = useScroll({ target: rail, offset: ["start 70%", "end 55%"] }), progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30 });
   return (
@@ -28,16 +30,25 @@ export function Timeline() {
               <AnimatePresence initial={false}>
                 {on && (
                   <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-                    <ul className="grid gap-4 pt-6">
-                      {r.outcomes.map((o) => (
-                        <li key={o.title} className="panel p-5 sm:p-6">
-                          <h4 className="text-lg">{o.title}</h4>
-                          <dl className="mt-4 grid gap-4 md:grid-cols-3 md:gap-8">
-                            {([["Context", o.context], ["Action", o.action], ["Result", o.result]] as const).map(([k, v]) => <div key={k}><dt className="text-sm font-medium text-ink">{k}</dt><dd className="mt-1 text-sm leading-relaxed">{v}</dd></div>)}
-                          </dl>
-                        </li>
+                    <div className="mt-6 border-t border-line">
+                      {r.outcomes.map((o, i) => (
+                        <details key={o.title} open={i === 0} className="group/row border-b border-line">
+                          <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] gap-x-6 gap-y-1 py-5 transition-colors hover:bg-hover/50 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)_auto] [&::-webkit-details-marker]:hidden">
+                            <h4 className="text-[17px]">{o.title}</h4>
+                            <p className="order-last col-span-2 leading-relaxed md:order-none md:col-span-1">{o.result}</p>
+                            <Plus aria-hidden className="mt-1 size-4 text-meta transition-transform duration-300 group-open/row:rotate-45" />
+                          </summary>
+                          <div className="pb-7 md:grid md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.5fr)_auto] md:gap-x-6">
+                            <span aria-hidden className="max-md:hidden" />
+                            <ol className="relative ml-1 grid gap-4 border-l border-line-strong pl-5 text-sm leading-relaxed">
+                              {([["Context", o.context], ["Action", o.action]] as const).map(([k, v]) => <li key={k} className="relative"><span aria-hidden className="absolute -left-[23.5px] top-2 size-1.5 rounded-full bg-accent" /><span className="font-medium text-ink">{k}.</span> {v}</li>)}
+                              {o.project && <li><button type="button" onClick={() => openProject(o.project!)} className="inline-flex min-h-11 items-center gap-1.5 font-medium text-ink underline decoration-line-strong underline-offset-4 hover:decoration-accent">See how it was built<ArrowUpRight className="size-4" aria-hidden /></button></li>}
+                            </ol>
+                            <span aria-hidden className="size-4 max-md:hidden" />
+                          </div>
+                        </details>
                       ))}
-                    </ul>
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
