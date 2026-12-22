@@ -81,7 +81,7 @@ export const brief = {
   ],
   proof: [
     "Built the evaluation pipeline that raised agent accuracy and catches regressions before release.",
-    "Built Black Swan, a multi-model AI platform covered by 2,400+ automated tests.",
+    "Built Black Swan, a multi-model AI platform covered by 2,600+ automated tests.",
     "M.S. in Information Systems, Georgia State University.",
   ],
 };
@@ -89,7 +89,7 @@ export const brief = {
 export const metrics: Metric[] = [
   { id: "leadership", source: "Career", value: "5+ yrs", label: "Leadership & delivery", detail: "Enterprise software, data and AI, now as a technical lead of cross-functional teams." },
   { id: "domains", source: "Career", value: "3", label: "Regulated domains", detail: "Production systems in healthcare, life sciences and healthcare finance." },
-  { id: "tests", source: "Personal project", value: "2,438", label: "Automated tests", detail: "Covering a multi-model AI workflow system. Counted December 19, 2026." },
+  { id: "tests", source: "Personal project", value: "2,613", label: "Automated tests", detail: "Covering a multi-model AI workflow system. Counted December 21, 2026." },
   { id: "latency", source: "Personal project", value: "9–37 ms", label: "Median API response", detail: "Across 8 metrics endpoints, one request at a time. Measured December 18, 2026." },
 ];
 
@@ -138,13 +138,13 @@ export const projects: CaseStudy[] = [
     outcome: "Runs Claude, ChatGPT, Gemini and a local Qwen model as one system that keeps working when a model runs out.",
     tags: ["FastAPI", "Next.js", "Playwright"],
     summary: {
-      problem: "Each AI model has its own limits, strengths and failure modes. Long workflows break when one runs out, and a confident answer isn't always a correct one.",
+      problem: "Teams want AI to take over repetitive work, but one model on its own is hard to build a process on. Work stops when a provider runs out, and a confident answer isn't always a correct one.",
       constraints: "It runs on one machine that may sleep or restart, with a tight token budget. Nothing may be accepted without a check, and sensitive steps wait for a person.",
       lead: 0,
       impact: [
         "Work moves to another model when one reaches its limit, and the log shows which model did it.",
         "Crashed jobs are recovered, and finished steps are never paid for twice.",
-        "2,438 automated tests, and a 9 to 37 ms median response on its metrics endpoints.",
+        "2,613 automated tests, and a 9 to 37 ms median response on its metrics endpoints.",
       ],
     },
     nodes: [
@@ -283,6 +283,23 @@ export const domains: Array<{ id: DomainId; label: string }> = [
   { id: "infra", label: "Infrastructure & Tooling" },
 ];
 
+/** Projects with a live demo. Each leads with the business problem, and has a small version on the page (Projects.tsx). */
+export interface Build { id: "ai-team" | "mastery" | "rate-limiter"; name: string; kind: string; problem: string; does: string; demo: { label: string; href: string }; source: { label: string; href: string } }
+export const builds: Build[] = [
+  { id: "ai-team", name: "AI Team", kind: "AI agents",
+    problem: "AI writes code faster than people can check it, and says it's done when it isn't.",
+    does: "Six agents plan, build, review and test, each with its own permissions. Every step needs proof on record, and nothing is merged without me.",
+    demo: { label: "Play all six agents", href: "https://yashk3105.github.io/ai-team/" }, source: { label: "How it works", href: "https://github.com/yashk3105/ai-team" } },
+  { id: "rate-limiter", name: "Rate limiter", kind: "Python and Java",
+    problem: "One client can slow a service down for everyone, or run up its bill.",
+    does: "Decides who may go on and says when to come back. Two algorithms in two languages, held to the same answers by shared tests.",
+    demo: { label: "See every request", href: "https://yashk3105.github.io/rate-limiter/" }, source: { label: "Read the code", href: "https://github.com/yashk3105/rate-limiter" } },
+  { id: "mastery", name: "Mastery", kind: "Adaptive learning",
+    problem: "Training gives everyone the same course, and only shows who finished it.",
+    does: "Every answer decides the next question, and every mistake gets its own explanation. The choice is made by plain code, so it's instant and free.",
+    demo: { label: "Watch it adapt", href: "https://yashk3105.github.io/mastery/" }, source: { label: "How it works", href: "https://github.com/yashk3105/mastery" } },
+];
+
 export const skills: Skill[] = [
   { id: "agents", name: "Agentic AI", domain: "ai", context: "Multi-step agents with clear roles, in clinical validation and multi-model workflows.", projects: ["clinical", "black-swan", "evaluation"] },
   { id: "evals", name: "Agent evaluation", domain: "ai", context: "A fixed benchmark, rubric scoring and case-by-case regression checks.", projects: ["evaluation", "black-swan"] },
@@ -290,15 +307,15 @@ export const skills: Skill[] = [
   { id: "orchestration", name: "Multi-LLM orchestration", domain: "ai", context: "Routing, limits and fallbacks across Claude, ChatGPT, Gemini and a local model.", projects: ["black-swan"] },
   { id: "langchain", name: "LangChain", domain: "ai", context: "Validation, exception-handling and reporting agents in production.", projects: ["clinical"] },
   { id: "bedrock", name: "Claude on Bedrock", domain: "ai", context: "Runs the clinical platform's analysis on aggregated data only.", projects: ["clinical"] },
-  { id: "hitl", name: "Human-in-the-loop", domain: "ai", context: "Review gates where a person approves, corrects or rejects.", projects: ["evaluation", "black-swan", "clinical"] },
+  { id: "hitl", name: "Human-in-the-loop", domain: "ai", context: "Review gates where a person approves, corrects or rejects. Nothing my AI Team builds is merged without me.", projects: ["evaluation", "black-swan", "clinical"] },
 
   { id: "python", name: "Python", domain: "backend", context: "Main language for pipelines, services, agents and evaluation.", projects: ["evaluation", "black-swan", "clinical", "modernization"] },
   { id: "typescript", name: "TypeScript", domain: "backend", context: "Typed front ends and tooling, including this site.", projects: ["black-swan"] },
   { id: "fastapi", name: "FastAPI", domain: "backend", context: "The API behind Black Swan's dashboard and job queue.", projects: ["black-swan"] },
   { id: "microservices", name: "Microservices", domain: "backend", context: "Claims logic moved off a legacy system one service at a time.", projects: ["modernization"] },
-  { id: "distributed", name: "Distributed systems", domain: "backend", context: "Leases, retries, idempotent steps and recovery after a crash.", projects: ["black-swan", "modernization"] },
+  { id: "distributed", name: "Distributed systems", domain: "backend", context: "Leases, retries, idempotent steps, and one limit shared by several servers.", projects: ["black-swan", "modernization"] },
   { id: "react", name: "React & Next.js", domain: "backend", context: "Interfaces for dashboards and review tools, including this site.", projects: ["black-swan"] },
-  { id: "java", name: "Java", domain: "backend", context: "A core language alongside Python and SQL.", projects: [] },
+  { id: "java", name: "Java", domain: "backend", context: "Half of my rate limiter, which gives the same answers in Java and in Python.", projects: [] },
 
   { id: "sql", name: "SQL", domain: "data", context: "Validation, reconciliation and tuning over large claims and clinical data.", projects: ["modernization", "clinical", "evaluation"] },
   { id: "postgresql", name: "PostgreSQL", domain: "data", context: "Schema design, query tuning, and a job queue that survives restarts.", projects: ["black-swan", "evaluation"] },
@@ -310,7 +327,7 @@ export const skills: Skill[] = [
 
   { id: "aws", name: "AWS", domain: "infra", context: "Bedrock, S3, EMR, Glue and SNS across AI and claims work.", projects: ["clinical", "modernization"] },
   { id: "playwright", name: "Playwright", domain: "infra", context: "Browser automation with review gates, and interface tests.", projects: ["black-swan"] },
-  { id: "testing", name: "Automated testing", domain: "infra", context: "2,438 tests across Black Swan's backend, local-model engine and front end.", projects: ["black-swan"] },
+  { id: "testing", name: "Automated testing", domain: "infra", context: "2,613 tests across Black Swan's backend, local-model engine and front end.", projects: ["black-swan"] },
   { id: "docker", name: "Docker", domain: "infra", context: "Runs Black Swan's database locally.", projects: ["black-swan"] },
   { id: "mcp", name: "MCP", domain: "infra", context: "A purpose-built server that lets one model review another's work.", projects: ["black-swan"] },
   { id: "cicd", name: "CI/CD", domain: "infra", context: "Automated checks before every release, including this site.", projects: [] },

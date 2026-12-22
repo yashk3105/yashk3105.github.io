@@ -5,6 +5,7 @@ import { Impact, LensBar } from "@/components/Impact";
 import { Modals } from "@/components/Modals";
 import { Nav } from "@/components/Nav";
 import { Palette } from "@/components/Palette";
+import { Projects } from "@/components/Projects";
 import { Provider } from "@/components/Provider";
 import { Skills } from "@/components/Skills";
 import { Timeline } from "@/components/Timeline";
@@ -21,6 +22,7 @@ export default function Home() {
         <LensBar />
         <Impact />
         <Work />
+        <Projects />
         <Timeline />
         <Skills />
       </main>

@@ -22,7 +22,11 @@ describe("content", () => {
     for (const s of skills) { expect(ids(domains)).toContain(s.domain); for (const p of s.projects) expect(ids(projects)).toContain(p); }
     for (const l of lenses) { for (const m of l.metrics) expect(ids(metrics)).toContain(m); for (const s of l.skills) expect(ids(skills)).toContain(s); expect([...l.projects].sort()).toEqual(ids(projects).sort()); }
   });
-  it("keeps one fact the same everywhere", () => { const all = JSON.stringify(data); for (const n of all.match(/\d,\d{3}/g) ?? []) expect(["2,438", "2,400"]).toContain(n); expect(all).not.toMatch(/4\.5\+/); });
+  it("keeps one fact the same everywhere", () => { const all = JSON.stringify(data); for (const n of all.match(/\d,\d{3}/g) ?? []) expect(["2,613", "2,600"]).toContain(n); expect(all).not.toMatch(/4\.5\+/); });
+  it("leads each project with its problem, and calls them personal on the page", () => {
+    for (const b of data.builds) { expect(b.problem.length).toBeLessThan(100); expect(b.demo.href).toMatch(/^https:\/\/yashk3105\.github\.io\//); expect(b.source.href).toMatch(/^https:\/\/github\.com\/yashk3105\//); }
+    expect(fs.readFileSync("src/components/Projects.tsx", "utf8")).toMatch(/personal projects, not connected to, sponsored by or endorsed by any employer/);
+  });
   it("has the résumé file it links to", () => expect(fs.statSync(`public${profile.resumePdf}`).size).toBeGreaterThan(10_000));
 });
 describe("role lens", () => {

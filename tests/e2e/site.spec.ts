@@ -17,7 +17,7 @@ test("the nav is frosted", async ({ page }) => { await page.goto("/"); expect(aw
 test("nothing scrolls sideways", async ({ page }) => { for (const u of ["/", "/projects/claims-automation-analytics/", "/nope/"]) { await page.goto(u); if (u === "/nope/") errors.length = 0; expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0); } });
 test("the role lens reorders the work, works by keyboard and survives a reload", async ({ page }) => {
   await page.goto("/"); const first = page.locator("#architecture article h3").first(); await expect(first).toContainText("Evaluation");
-  await page.getByRole("radio", { name: "Senior SDE" }).click(); await expect(first).toContainText("Black Swan"); await expect(page.locator("#impact [data-group]").first()).toContainText("2,438"); await expect(page.locator("#architecture article")).toHaveCount(4);
+  await page.getByRole("radio", { name: "Senior SDE" }).click(); await expect(first).toContainText("Black Swan"); await expect(page.locator("#impact [data-group]").first()).toContainText("2,613"); await expect(page.locator("#architecture article")).toHaveCount(4);
   await page.keyboard.press("ArrowRight"); await expect(page.getByRole("radio", { name: "Forward Deployed (FDE)" })).toBeFocused(); await expect(first).toContainText("Clinical");
   expect(page.url()).toContain("lens=fde"); await page.reload(); await expect(first).toContainText("Clinical");
 });
@@ -38,7 +38,7 @@ test("experience and skills respond", async ({ page }) => {
   await page.goto("/"); await page.getByRole("button", { name: /Elevance Health/ }).click(); await expect(page.getByText("Claims data engineering")).toBeVisible();
   await page.getByRole("button", { name: "Snowflake", exact: true }).click(); await expect(page.locator("#systems").getByText("Snowflake", { exact: false }).filter({ visible: true }).nth(1)).toBeVisible(); await expect(page.locator("#systems").getByRole("button", { name: /Platform|Pipeline|Modernization/ }).filter({ visible: true })).toHaveText(["Clinical Agentic AI Platform"]);
 });
-test("the content is there without JavaScript", async ({ browser }) => { const c = await browser.newContext({ javaScriptEnabled: false }); const p = await c.newPage(); await p.goto("http://localhost:4173/"); await expect(p.getByText("2,438").last()).toBeVisible(); await p.getByRole("link", { name: /Clinical Agentic/ }).click(); await expect(p.getByRole("heading", { level: 1 })).toContainText("Clinical"); await c.close(); });
+test("the content is there without JavaScript", async ({ browser }) => { const c = await browser.newContext({ javaScriptEnabled: false }); const p = await c.newPage(); await p.goto("http://localhost:4173/"); await expect(p.getByText("2,613").last()).toBeVisible(); await p.getByRole("link", { name: /Clinical Agentic/ }).click(); await expect(p.getByRole("heading", { level: 1 })).toContainText("Clinical"); await c.close(); });
 test("résumé PDF downloads", async ({ request }) => { const r = await request.get("/resume/Yash_Khairnar_Resume.pdf"); expect(r.status()).toBe(200); expect(r.headers()["content-type"]).toContain("pdf"); });
 test("the portrait resolves from signal to photo, and shows the signal under the pointer", async ({ page }) => {
   await page.goto("/"); const box = page.locator(".portrait"), reveal = () => box.evaluate((n) => parseFloat(getComputedStyle(n).getPropertyValue("--reveal")));
@@ -77,6 +77,13 @@ test("each case study has an experiment that answers", async ({ page }) => {
 for (const theme of ["dark", "light"]) test(`experiments are accessible in ${theme}`, async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" }); await page.addInitScript((t) => localStorage.setItem("theme", t), theme);
   for (const s of ["agentic-ai-evaluation-observability", "black-swan-multi-model-ai-platform", "claims-automation-analytics"]) { await page.goto(`/projects/${s}/`); await clean(page); }
+});
+test("each project has a small version that answers", async ({ page }) => {
+  await page.goto("/"); const team = page.locator("#project-ai-team"), flood = page.locator("#project-rate-limiter"), quiz = page.locator("#project-mastery");
+  await team.getByRole("button", { name: "Push it to GitHub" }).click(); await expect(team.getByText("Refused")).toBeVisible(); await team.getByRole("button", { name: "Write the code" }).click(); await expect(team.getByText("Allowed")).toBeVisible();
+  await flood.getByRole("button", { name: "Send 12 at once" }).click(); await expect(flood.locator("[data-lane]").first()).toContainText("10 through"); await expect(flood.getByText(/Come back in/)).toHaveCount(2);
+  await page.waitForTimeout(3200); await flood.getByRole("button", { name: "Send 12 at once" }).click(); await expect(flood.locator("[data-lane]").first()).toContainText("13 through"); await expect(flood.locator("[data-lane]").last()).toContainText("10 through");
+  const code = quiz.locator("pre"), first = await code.innerText(); await quiz.locator("pre + div button").first().click(); await quiz.getByRole("button", { name: "Next question" }).click(); expect(await code.innerText()).not.toBe(first); await expect(quiz.getByText(/of 1 right so far/)).toBeVisible();
 });
 test("the depth gauge reaches 18 m at the bottom of the page", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 }); await page.goto("/"); await page.waitForLoadState("networkidle");

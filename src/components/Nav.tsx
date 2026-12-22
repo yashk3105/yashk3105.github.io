@@ -7,6 +7,7 @@ import { useApp } from "./Provider";
 export const sections = [
   { id: "impact", label: "Impact" },
   { id: "architecture", label: "Architecture" },
+  { id: "projects", label: "Projects" },
   { id: "experience", label: "Experience" },
   { id: "systems", label: "Systems" },
   { id: "contact", label: "Contact" },
