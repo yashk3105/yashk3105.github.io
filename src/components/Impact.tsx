@@ -47,7 +47,7 @@ export function Impact() {
       <div className="mt-10 grid border-y border-line lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         {groups.map((source, g) => (
           <motion.div layout="position" key={source} data-group={source} className={g ? "border-t border-line py-8 lg:border-l lg:border-t-0 lg:pl-10" : "py-8 lg:pr-12"}>
-            <h3 className="text-base">{source === "Career" ? "Career" : "Black Swan, my own platform"}</h3>
+            <h3 className="text-base">{source === "Career" ? "Career" : "My own projects, counted"}</h3>
             <dl className={`mt-5 grid gap-x-10 gap-y-7 ${g ? "sm:grid-cols-2 lg:grid-cols-1" : "sm:grid-cols-2"}`}>
               {shown.filter((m) => m.source === source).map((m) => (
                 <div key={m.id} className="flex flex-col">

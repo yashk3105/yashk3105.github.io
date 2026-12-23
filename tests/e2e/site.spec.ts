@@ -80,7 +80,7 @@ for (const theme of ["dark", "light"]) test(`experiments are accessible in ${the
 });
 test("each project has a small version that answers", async ({ page }) => {
   await page.goto("/"); const team = page.locator("#project-ai-team"), flood = page.locator("#project-rate-limiter"), quiz = page.locator("#project-mastery");
-  await team.getByRole("button", { name: "Push it to GitHub" }).click(); await expect(team.getByText("Refused")).toBeVisible(); await team.getByRole("button", { name: "Write the code" }).click(); await expect(team.getByText("Allowed")).toBeVisible();
+  await team.getByRole("button", { name: "Push it to GitHub" }).click(); await expect(team.getByText("Refused", { exact: true })).toBeVisible(); await team.getByRole("button", { name: "Write the code" }).click(); await expect(team.getByText("Allowed")).toBeVisible();
   await flood.getByRole("button", { name: "Send 12 at once" }).click(); await expect(flood.locator("[data-lane]").first()).toContainText("10 through"); await expect(flood.getByText(/Come back in/)).toHaveCount(2);
   await page.waitForTimeout(3200); await flood.getByRole("button", { name: "Send 12 at once" }).click(); await expect(flood.locator("[data-lane]").first()).toContainText("13 through"); await expect(flood.locator("[data-lane]").last()).toContainText("10 through");
   const code = quiz.locator("pre"), first = await code.innerText(); await quiz.locator("pre + div button").first().click(); await quiz.getByRole("button", { name: "Next question" }).click(); expect(await code.innerText()).not.toBe(first); await expect(quiz.getByText(/of 1 right so far/)).toBeVisible();

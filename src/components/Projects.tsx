@@ -98,7 +98,7 @@ export function Projects() {
   return (
     <section id="projects" className="wrap pt-28" aria-labelledby="projects-title">
       <h2 id="projects-title" className="text-3xl sm:text-4xl">Projects you can try</h2>
-      <p className="mt-3 max-w-[60ch]">Each one starts from a business problem and comes with a small working version.</p>
+      <p className="mt-3 max-w-[60ch]">Each one starts from a costly problem, shows what I counted, and comes with a small working version.</p>
       <div className="mt-10 border-b border-line">
         {builds.map((b) => { const Demo = DEMO[b.id]; return (
           <article key={b.id} id={`project-${b.id}`} className="grid scroll-mt-24 gap-8 border-t border-line py-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-14 lg:py-12">
@@ -109,6 +109,8 @@ export function Projects() {
               <p className="mt-1.5 max-w-[46ch] text-lg leading-relaxed text-ink">{b.problem}</p>
               <h4 className="mt-5 text-sm font-medium text-live">What it does</h4>
               <p className="mt-1.5 max-w-[50ch] leading-relaxed">{b.does}</p>
+              <h4 className="mt-5 text-sm font-medium text-accent">The proof</h4>
+              <p className="mt-1.5 max-w-[50ch] text-[15px] leading-relaxed">{b.proof}</p>
               <div className="mt-7 flex flex-wrap gap-2">
                 <a href={b.demo.href} className="btn-go">{b.demo.label}<ArrowUpRight className="size-4" aria-hidden /></a>
                 <a href={b.source.href} className="btn">{b.source.label}<span className="sr-only">: {b.name} on GitHub</span></a>
