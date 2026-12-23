@@ -63,10 +63,10 @@ export const profile = {
   /** The hero's second line. The résumé keeps `subheadline` as its summary. */
   lede:
     "I'm a technical lead at IBM, where I built the evaluation that catches an AI agent's regressions before release. In my own projects, AI agents build software under rules they can't bend, and every step leaves a record you can check.",
-  /** Three counted facts under the hero. Each has its source in the project it links to. */
+  /** Three facts under the hero: real work first, then two counts from my own projects. */
   proof: [
+    { value: "~29", label: "services I built, used by 500+ technical employees", href: "#experience" },
     { value: "34", label: "tasks built by my AI agents, approved by me", href: "#project-ai-team" },
-    { value: "500+", label: "agent actions refused by a guard", href: "#project-ai-team" },
     { value: "2,613", label: "automated tests on my AI platform", href: "#impact" },
   ],
   subheadline:
@@ -91,7 +91,7 @@ export const brief = {
   proof: [
     "Built the evaluation pipeline that raised agent accuracy and catches regressions before release.",
     "Built Black Swan, a multi-model AI platform covered by 2,600+ automated tests.",
-    "Run a team of AI agents that has built 34 tasks I approved, with tests written first and a record of every step.",
+    "Run a team of AI agents that has built 34 tasks, each approved by me. The team can't approve or merge its own work.",
     "M.S. in Information Systems, Georgia State University.",
   ],
 };
@@ -100,8 +100,8 @@ export const metrics: Metric[] = [
   { id: "leadership", source: "Career", value: "5+ yrs", label: "Leadership & delivery", detail: "Enterprise software, data and AI, now as a technical lead of cross-functional teams." },
   { id: "domains", source: "Career", value: "3", label: "Regulated domains", detail: "Production systems in healthcare, life sciences and healthcare finance." },
   { id: "tests", source: "Personal project", value: "2,613", label: "Automated tests", detail: "Covering a multi-model AI workflow system. Counted December 21, 2026." },
-  { id: "approved", source: "Personal project", value: "34", label: "Agent-built tasks I approved", detail: "Across four projects. Each had tests written first, a build, a review and a test run before it reached me. Counted December 23, 2026." },
-  { id: "refused", source: "Personal project", value: "500+", label: "Agent actions refused", detail: "Of more than 10,000 recorded. A guard checks every action against a list before it runs. Counted December 23, 2026." },
+  { id: "approved", source: "Personal project", value: "34", label: "Agent-built tasks, approved by me", detail: "Across four projects, each with tests written first, a build, a review and a test run. The team can't approve or merge its own work. Counted December 23, 2026." },
+  { id: "services", source: "Career", value: "~29", label: "Services built at Elevance Health", detail: "About 29 services I built there, used by 500+ technical employees." },
   { id: "latency", source: "Personal project", value: "9–37 ms", label: "Median API response", detail: "Across 8 metrics endpoints, one request at a time. Measured December 18, 2026." },
 ];
 
@@ -300,8 +300,8 @@ export interface Build { id: "ai-team" | "mastery" | "rate-limiter"; name: strin
 export const builds: Build[] = [
   { id: "ai-team", name: "AI Team", kind: "AI agents",
     problem: "AI writes code faster than people can check it, and says it's done when it isn't.",
-    does: "Eight roles, from researcher to final checker, each with its own permissions. A step passes only with proof on record, and nothing is merged without me.",
-    proof: "34 tasks approved across four projects, 500+ actions refused by the guard, and 18 lessons written from its own mistakes. Counted December 23, 2026.",
+    does: "Eight roles, from researcher to final checker, each with its own permissions. A step passes only with proof on record, and nothing is merged without my approval.",
+    proof: "34 tasks approved across four projects, and 18 lessons written from its own mistakes. Counted December 23, 2026.",
     demo: { label: "Try to cheat", href: "https://yashk3105.github.io/ai-team/" }, source: { label: "How it works", href: "https://github.com/yashk3105/ai-team" } },
   { id: "rate-limiter", name: "Rate limiter", kind: "Python and Java",
     problem: "One client can slow a service down for everyone, or run up its bill.",
@@ -322,7 +322,7 @@ export const skills: Skill[] = [
   { id: "orchestration", name: "Multi-LLM orchestration", domain: "ai", context: "Routing, limits and fallbacks across Claude, ChatGPT, Gemini and a local model.", projects: ["black-swan"] },
   { id: "langchain", name: "LangChain", domain: "ai", context: "Validation, exception-handling and reporting agents in production.", projects: ["clinical"] },
   { id: "bedrock", name: "Claude on Bedrock", domain: "ai", context: "Runs the clinical platform's analysis on aggregated data only.", projects: ["clinical"] },
-  { id: "hitl", name: "Human-in-the-loop", domain: "ai", context: "Review gates where a person approves, corrects or rejects. Nothing my AI Team builds is merged without me: 34 tasks so far.", projects: ["evaluation", "black-swan", "clinical"] },
+  { id: "hitl", name: "Human-in-the-loop", domain: "ai", context: "Review gates where a person approves, corrects or rejects. My AI Team can't approve or merge its own work: nothing is merged without my approval.", projects: ["evaluation", "black-swan", "clinical"] },
 
   { id: "python", name: "Python", domain: "backend", context: "Main language for pipelines, services, agents and evaluation.", projects: ["evaluation", "black-swan", "clinical", "modernization"] },
   { id: "typescript", name: "TypeScript", domain: "backend", context: "Typed front ends and tooling, including this site.", projects: ["black-swan"] },
@@ -351,14 +351,14 @@ export const skills: Skill[] = [
 
 /** Order matters: the first items are what that reader sees first. Anything not listed still shows, after. */
 export const lenses: Lens[] = [
-  { id: "all", label: "All Focus Areas", short: "All", line: "What I've counted on my own projects, and where I've delivered.",
-    metrics: ["approved", "refused", "leadership", "domains"], projects: ["evaluation", "black-swan", "clinical", "modernization"], skills: [] },
+  { id: "all", label: "All Focus Areas", short: "All", line: "What I've delivered, and what I've counted on my own projects.",
+    metrics: ["services", "leadership", "approved", "tests"], projects: ["evaluation", "black-swan", "clinical", "modernization"], skills: [] },
   { id: "ai", label: "AI & Agentic Systems", short: "AI", line: "Agents that can be measured, traced and trusted in production.",
-    metrics: ["approved", "refused", "leadership", "domains"], projects: ["evaluation", "clinical", "black-swan", "modernization"], skills: ["agents", "evals", "tracing", "orchestration", "langchain", "bedrock", "hitl", "python", "mcp"] },
+    metrics: ["approved", "tests", "services", "leadership"], projects: ["evaluation", "clinical", "black-swan", "modernization"], skills: ["agents", "evals", "tracing", "orchestration", "langchain", "bedrock", "hitl", "python", "mcp"] },
   { id: "sde", label: "Senior SDE", short: "SDE", line: "Services, queues and interfaces built to survive failure.",
     metrics: ["tests", "latency", "leadership", "domains"], projects: ["black-swan", "modernization", "evaluation", "clinical"], skills: ["python", "typescript", "fastapi", "microservices", "distributed", "react", "java", "postgresql", "testing", "cicd", "aws"] },
   { id: "fde", label: "Forward Deployed (FDE)", short: "FDE", line: "From a stakeholder's problem to a system they rely on.",
-    metrics: ["leadership", "domains", "approved", "tests"], projects: ["clinical", "modernization", "evaluation", "black-swan"], skills: ["agents", "hitl", "bedrock", "langchain", "python", "react", "etl", "salesforce", "aws"] },
+    metrics: ["services", "leadership", "approved", "tests"], projects: ["clinical", "modernization", "evaluation", "black-swan"], skills: ["agents", "hitl", "bedrock", "langchain", "python", "react", "etl", "salesforce", "aws"] },
   { id: "data", label: "Data Engineering", short: "Data", line: "Pipelines where quality problems show up early.",
     metrics: ["domains", "leadership", "latency", "tests"], projects: ["modernization", "clinical", "evaluation", "black-swan"], skills: ["sql", "postgresql", "snowflake", "teradata", "etl", "databricks", "bi", "python", "aws"] },
 ];
