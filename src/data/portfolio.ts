@@ -59,10 +59,10 @@ export const profile = {
   location: "Atlanta, GA",
   years: "5+",
   siteUrl: "https://yashk3105.github.io",
-  headline: "I make AI reliable enough to depend on. Then I show the proof.",
+  headline: "AI systems that regulated enterprises can audit and rely on.",
   /** The hero's second line. The résumé keeps `subheadline` as its summary. */
   lede:
-    "I'm a technical lead at IBM, where I built the evaluation that catches an AI agent's regressions before release. In my own projects, AI agents build software under rules they can't bend, and every step leaves a record you can check.",
+    "For 5+ years I've built data and AI systems for healthcare, life sciences and finance, now as a technical lead at IBM. There I built the evaluation that catches an AI agent's regressions before release. In my own projects, AI agents build software under rules they can't change, and every step leaves a record you can check.",
   /** Three facts under the hero: real work first, then two counts from my own projects. */
   proof: [
     { value: "~29", label: "services I built, used by 500+ technical employees", href: "#experience" },
@@ -72,7 +72,7 @@ export const profile = {
   subheadline:
     "Technical lead at IBM, with 5+ years across healthcare, life sciences and finance. I build distributed systems and AI agents people can audit, and the evaluation that proves they work.",
   description:
-    "Yash Khairnar is a technical lead and AI engineer in Atlanta. He makes AI agents reliable enough to depend on, with evaluation, guardrails and records that prove it.",
+    "Yash Khairnar, technical lead and AI engineer in Atlanta, builds AI systems that regulated enterprises can audit and rely on: evaluation, guardrails and records.",
   email: "yashk3105@gmail.com",
   linkedin: "https://www.linkedin.com/in/yashkhairnar",
   github: "https://github.com/yashk3105",
