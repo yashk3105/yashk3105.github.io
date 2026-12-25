@@ -61,14 +61,14 @@ function CrossTheLine() {
 
 /** Black Swan: take models away and see which work moves, and which work refuses to. */
 function RunOut() {
-  const models = ["Claude", "ChatGPT", "Gemini", "Qwen"], [out, setOut] = useState<string[]>([]), up = (list: string[]) => list.find((m) => !out.includes(m)) ?? null;
-  const writer = up(["Claude", "ChatGPT", "Gemini"]), reviewer = writer && up(["ChatGPT", "Gemini", "Claude"].filter((m) => m !== writer)), small = up(["Qwen", "Gemini", "ChatGPT", "Claude"]);
+  const models = ["AI writer", "AI reviewer", "Backup model", "Local model"], the = (m: string) => `the ${m.replace(/^[BL]/, (c) => c.toLowerCase())}`, The = (m: string) => `T${the(m).slice(1)}`, [out, setOut] = useState<string[]>([]), up = (list: string[]) => list.find((m) => !out.includes(m)) ?? null;
+  const writer = up(["AI writer", "AI reviewer", "Backup model"]), reviewer = writer && up(["AI reviewer", "Backup model", "AI writer"].filter((m) => m !== writer)), small = up(["Local model", "Backup model", "AI reviewer", "AI writer"]);
   const lanes = [["Write", writer], ["Review", reviewer], ["Simple", small]] as const;
-  const say = !out.length ? "Everything is available. Claude writes, and a model that didn’t write it does the review."
+  const say = !out.length ? "Everything is available. The AI writer drafts, and a model that didn’t write it does the review."
     : !small ? "All four are out, so everything waits. Nothing is faked, and work resumes when a model is back."
     : !writer ? "Writing waits. The small local model keeps the simple steps moving, but it isn’t trusted to write, so nothing is faked."
-    : !reviewer ? `${writer} could review its own work, but that isn’t a review. The draft stays blocked until another model is back.`
-    : `${out.join(" and ")} ${out.length > 1 ? "are" : "is"} out. ${writer} writes, ${reviewer} reviews, and the log shows which model did what.`;
+    : !reviewer ? `${The(writer)} could review its own work, but that isn’t a review. The draft stays blocked until another model is back.`
+    : `${out.map((m, i) => (i ? the(m) : The(m))).join(" and ")} ${out.length > 1 ? "are" : "is"} out. ${The(writer)} writes, ${the(reviewer)} reviews, and the log shows which model did what.`;
   return (
     <>
       <p className="text-sm">Switch models off, as if they had reached their limit. This is a simplified version of the routing.</p>

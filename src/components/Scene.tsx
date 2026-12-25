@@ -28,12 +28,12 @@ function Trace() {
 
 /** Four models feed one job. One runs out; another takes over, and the line to the right never stops. */
 function Failover() {
-  const names = ["Claude", "ChatGPT", "Gemini", "Qwen"], d = (i: number) => `M82 ${32 + i * 44}C150 ${32 + i * 44} 150 98 214 98`;
+  const names = ["AI writer", "AI reviewer", "Backup model", "Local model"], d = (i: number) => `M92 ${32 + i * 44}C150 ${32 + i * 44} 150 98 214 98`;
   return (
     <>
       {names.map((n, i) => <g key={n}><T x={4} y={36 + i * 44} ink={i === 1}>{n}</T><path d={d(i)} stroke="var(--trace)" strokeDasharray={i ? undefined : "3 5"} /></g>)}
       <path d={d(0)} stroke="var(--accent)" strokeWidth={2} pathLength={100} className="s-out" />
-      <g className="s-pop text-fault" style={late(0.9)}><circle cx={82} cy={32} r={9} fill="var(--card)" stroke="currentColor" /><Cross x={82} y={32} /></g>
+      <g className="s-pop text-fault" style={late(0.9)}><circle cx={92} cy={32} r={9} fill="var(--card)" stroke="currentColor" /><Cross x={92} y={32} /></g>
       <path d={d(1)} stroke="var(--accent)" strokeWidth={2} pathLength={100} className="s-draw" style={late(1.1)} />
       <path d="M214 98H318" stroke="var(--accent)" strokeWidth={2} /><path d="M214 98H318" stroke="var(--ink)" strokeWidth={3} strokeLinecap="round" pathLength={100} className="s-run" />
       <circle cx={214} cy={98} r={7} fill="var(--card)" stroke="var(--accent)" strokeWidth={1.6} />
