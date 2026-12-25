@@ -10,7 +10,7 @@ const ICON = { Scalability: Layers, Reliability: ShieldCheck, Observability: Act
 export function CaseStudy({ project: p, page = false }: { project: Project; page?: boolean }) {
   const Title = page ? "h1" : "h2", Head = page ? "h2" : "h3";
   const payoff = p.summary.impact[p.summary.lead], rest = p.summary.impact.filter((i) => i !== payoff);
-  const links = [{ href: p.links.github, label: "Source on GitHub" }, { href: p.links.demo, label: "Live demo" }, { href: p.links.writeup, label: "Technical write-up" }].filter((l) => l.href);
+  const links = [{ href: p.links.demo, label: "Live demo" }, { href: p.links.github, label: "Source on GitHub" }, { href: p.links.writeup, label: "Technical write-up" }].filter((l) => l.href);
   return (
     <article className={page ? "" : "px-5 pb-12 pt-8 sm:px-10 sm:pt-10"}>
       <p className="label pr-14">{[p.domain, p.timeframe].filter(Boolean).join(" · ")}</p>
@@ -37,7 +37,7 @@ export function CaseStudy({ project: p, page = false }: { project: Project; page
         {p.deepDive.map((d) => { const Icon = ICON[d.topic]; return <li key={d.topic}><p className="flex items-center gap-2 font-mono text-xs text-meta"><Icon className="size-3.5" aria-hidden />{d.topic}</p><p className="mt-2 font-medium text-ink">{d.title}</p><p className="mt-1.5 text-sm leading-relaxed">{d.body}</p></li>; })}
       </ul>
 
-      {links.length > 0 && <div className="mt-10 flex flex-wrap gap-3">{links.map((l) => <a key={l.label} href={l.href!} target="_blank" rel="noopener" className="btn">{l.href!.includes("github.com") && <Github className="size-4" aria-hidden />}{l.label}<ArrowUpRight className="size-4" aria-hidden /></a>)}</div>}
+      {links.length > 0 && <div className="mt-10 flex flex-wrap gap-3">{links.map((l) => <a key={l.label} href={l.href!} target="_blank" rel="noopener" className={l.href === p.links.demo ? "btn-go" : "btn"}>{l.href!.includes("github.com") && <Github className="size-4" aria-hidden />}{l.label}<ArrowUpRight className="size-4" aria-hidden /></a>)}</div>}
       <p className="mt-8 text-sm text-meta">{p.note}</p>
     </article>
   );

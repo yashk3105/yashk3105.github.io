@@ -90,6 +90,7 @@ export const brief = {
   ],
   proof: [
     "Built the evaluation pipeline that raised agent accuracy and catches regressions before release.",
+    "Built VeriLedger, which checks every figure of a financial draft against SEC annual reports: all 41 wrong figures caught in a test of 173, none passed as right.",
     "Built Black Swan, a multi-model AI platform covered by 2,600+ automated tests.",
     "Run a team of AI agents that has built 34 tasks, each approved by me. The team can't approve or merge its own work.",
     "M.S. in Information Systems, Georgia State University.",
@@ -173,7 +174,7 @@ export const projects: CaseStudy[] = [
       { topic: "Reliability", title: "Recover without repeating", body: "Leases expire when a worker dies, late results from a lost job are rejected, and agent sessions resume from saved checkpoints." },
       { topic: "Observability", title: "Metrics without model calls", body: "Every model call is one database row with tokens, latency and outcome. The dashboard is plain SQL over those rows." },
     ],
-    links: { github: null, demo: null, writeup: "https://github.com/yashk3105/black-swan" },
+    links: { github: null, demo: "https://yashk3105.github.io/black-swan/", writeup: "https://github.com/yashk3105/black-swan" },
     note: "A personal project, built with AI coding agents: I set the requirements, made the design decisions and reviewed the results. Source code is private.",
   },
   {
@@ -296,13 +297,28 @@ export const domains: Array<{ id: DomainId; label: string }> = [
 ];
 
 /** Projects with a live demo. Each leads with the business problem, and has a small version on the page (Projects.tsx). */
-export interface Build { id: "ai-team" | "mastery" | "rate-limiter" | "agent-test-lab" | "event-pipeline"; name: string; kind: string; problem: string; does: string; /** A counted fact, with the day it was counted. */ proof: string; demo: { label: string; href: string }; source: { label: string; href: string } }
+export interface Build { id: "veriledger" | "ai-team" | "mastery" | "rate-limiter" | "agent-test-lab" | "event-pipeline"; name: string; kind: string; problem: string; does: string; /** A counted fact, with the day it was counted. */ proof: string; demo: { label: string; href: string }; source: { label: string; href: string } }
 export const builds: Build[] = [
+  { id: "veriledger", name: "VeriLedger", kind: "Finance and audit",
+    problem: "A wrong figure in a report looks just like a right one, and whoever signs can't check them all.",
+    does: "Checks every figure of a draft against the company's annual report. Claude finds the line, and code looks up the quote and does the sum again. No figure is skipped, and each has a proof a second person can confirm.",
+    proof: "173 figures in two test drafts: all 41 wrong ones caught, none passed as right, with the key fixed beforehand. The drafts are invented, the filings are real SEC annual reports. Tested December 24, 2026.",
+    demo: { label: "Catch a wrong figure", href: "https://yashk3105.github.io/veriledger/" }, source: { label: "Read the code", href: "https://github.com/yashk3105/veriledger" } },
+  { id: "agent-test-lab", name: "Agent test lab", kind: "AI evaluation",
+    problem: "A small change can make an AI help desk pay refunds against the rules, and still reply politely.",
+    does: "Runs the old and the new version on the same 61 cases, ten times each. Fixed rules judge every run, then it says whether to release and shows the step where the two part.",
+    proof: "In the new version shown, 13 cases end with a refund against the rules. It found 9 of 9 planted faults and raised no alarm on 4 harmless changes. The shop is invented and the model scripted.",
+    demo: { label: "Compare versions", href: "https://yashk3105.github.io/agent-test-lab/" }, source: { label: "Read the demo's code", href: "https://github.com/yashk3105/agent-test-lab" } },
   { id: "ai-team", name: "AI Team", kind: "AI agents",
     problem: "AI writes code faster than people can check it, and says it's done when it isn't.",
     does: "Eight roles, from researcher to final checker, each with its own permissions. A step passes only with proof on record, and nothing is merged without my approval.",
     proof: "34 tasks approved across four projects, and 18 lessons written from its own mistakes. Counted December 23, 2026.",
     demo: { label: "Try to cheat", href: "https://yashk3105.github.io/ai-team/" }, source: { label: "How it works", href: "https://github.com/yashk3105/ai-team" } },
+  { id: "event-pipeline", name: "Event pipeline", kind: "Python and PostgreSQL",
+    problem: "When a data job crashes halfway, events go missing or count twice, and nobody notices.",
+    does: "Counts a stream of events that arrive twice, late or out of order. Each batch and its place in the stream are saved in one step, so a crash loses nothing.",
+    proof: "In one test, 5 workers are stopped one after another during a run of 3,000 invented events. Every count came out the same as with no stops. The page is a simulation.",
+    demo: { label: "Stop a worker", href: "https://yashk3105.github.io/event-pipeline/" }, source: { label: "Read the demo's code", href: "https://github.com/yashk3105/event-pipeline" } },
   { id: "rate-limiter", name: "Rate limiter", kind: "Python and Java",
     problem: "One client can slow a service down for everyone, or run up its bill.",
     does: "Decides who may go on and says when to come back. Two algorithms in two languages, held to the same answers by shared tests.",
@@ -313,16 +329,6 @@ export const builds: Build[] = [
     does: "Every answer decides the next question, and every mistake gets its own explanation. The choice is made by plain code, so it's instant and free.",
     proof: "118 lessons and 592 practice questions, from Python and SQL to AI engineering. Every example is run before it is published. Counted December 23, 2026.",
     demo: { label: "Watch it adapt", href: "https://yashk3105.github.io/mastery/" }, source: { label: "How it works", href: "https://github.com/yashk3105/mastery" } },
-  { id: "agent-test-lab", name: "Agent test lab", kind: "AI evaluation",
-    problem: "One changed line can make an AI agent pay a refund nobody is owed, and still reply politely.",
-    does: "Runs the old and the new version on the same 61 cases, ten times each. Fixed rules judge every run, then it says whether to release and shows the step where the two part.",
-    proof: "It flagged all 9 faults planted in the test agent. For the 4 harmless changes it answered “can't tell”, and never “don't release”. The shop is invented and the model scripted.",
-    demo: { label: "Compare versions", href: "https://yashk3105.github.io/agent-test-lab/" }, source: { label: "Read the demo's code", href: "https://github.com/yashk3105/agent-test-lab" } },
-  { id: "event-pipeline", name: "Event pipeline", kind: "Python and PostgreSQL",
-    problem: "When a data job crashes halfway, events go missing or count twice, and nobody notices.",
-    does: "Counts a stream of events that arrive twice, late or out of order. Each batch and its place in the stream are saved in one step, so a crash loses nothing.",
-    proof: "In one test, 5 workers are killed one after another while 3000 invented events are counted. The result is the same as with one worker that nobody stops.",
-    demo: { label: "Kill a worker", href: "https://yashk3105.github.io/event-pipeline/" }, source: { label: "Read the demo's code", href: "https://github.com/yashk3105/event-pipeline" } },
 ];
 
 export const skills: Skill[] = [

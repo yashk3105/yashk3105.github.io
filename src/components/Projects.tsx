@@ -1,7 +1,7 @@
 "use client";
 import { ArrowUpRight, Check, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Pipeline, pill, Release, Top } from "@/components/BuildDemos";
+import { Figure, Pipeline, pill, Release, Top } from "@/components/BuildDemos";
 import { builds, type Build } from "@/data/portfolio";
 import { SlidingWindow, TokenBucket } from "@/lib/demo/limiter";
 import { choose, type Given } from "@/lib/demo/practice";
@@ -90,7 +90,7 @@ function Quiz() {
   );
 }
 
-const DEMO: Record<Build["id"], () => React.ReactNode> = { "ai-team": Cheat, "rate-limiter": Flood, mastery: Quiz, "agent-test-lab": Release, "event-pipeline": Pipeline };
+const DEMO: Record<Build["id"], () => React.ReactNode> = { veriledger: Figure, "ai-team": Cheat, "rate-limiter": Flood, mastery: Quiz, "agent-test-lab": Release, "event-pipeline": Pipeline };
 
 export function Projects() {
   return (

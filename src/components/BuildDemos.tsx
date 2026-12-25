@@ -1,9 +1,39 @@
 "use client";
 import { useState } from "react";
+import { check, show, tries, type Figure as Entry } from "@/lib/demo/check";
 
-/* Small versions of the Agent test lab and the Event pipeline. Projects.tsx shows them, and shares the button and the first line. */
+/* Small versions of VeriLedger, the Agent test lab and the Event pipeline. Projects.tsx shows them, and shares the button and the first line. */
 export const pill = "min-h-11 rounded-full border border-line-strong px-4 text-sm text-ink transition-colors hover:bg-hover aria-pressed:border-ink/70 aria-pressed:bg-hover disabled:opacity-50";
 export const Top = ({ children }: { children: React.ReactNode }) => <p className="text-[15px] font-medium text-ink">{children}</p>;
+
+/** One figure of the invented draft on VeriLedger's live page, with its real line in the annual report. */
+const DRAFT = "128.5", SOURCE = "https://www.sec.gov/Archives/edgar/data/789019/000119312526323660/msft-20260630.htm";
+const ENTRY: Entry = { before: "$", number: DRAFT, after: " billion", sum: "155,237/1000", parts: [[0, 0], null], rows: [{ label: "Operating income", heads: ["2026", "2025", "2024"], cells: ["155,237", "128,528", "109,433"], used: [0] }] };
+const TRIES = tries(ENTRY).filter((t) => ["Last year's number", "Swap two digits", "The filing's figure"].includes(t.name));
+export function Figure() {
+  const [text, setText] = useState(DRAFT), now = check(ENTRY, text), row = ENTRY.rows[0], said = `$${text.trim()} billion`, wrong = now.status === "wrong";
+  const took = (i: number) => now.slip?.cells?.some(([, c]) => c === i) && !row.used.includes(i);
+  return (
+    <>
+      <Top>Change the number. Can you get a wrong one past the check?</Top>
+      <div className="mt-4 flex flex-wrap gap-2">{TRIES.map((t) => <button key={t.name} type="button" aria-pressed={text === t.number} onClick={() => setText(t.number)} className={pill}>{t.name}</button>)}</div>
+      <div className="paper mt-5 flex grow flex-col rounded-xl p-3.5 sm:p-5">
+        <p className="text-[17px] leading-loose text-ink">Operating income for fiscal 2026 was <span className="whitespace-nowrap">$<input type="text" inputMode="decimal" autoComplete="off" spellCheck={false} maxLength={9} aria-label="The figure in the draft, in billions of dollars" aria-invalid={now.status !== "right"} value={text} onChange={(e) => setText(e.target.value)} className={`mx-0.5 h-9 w-[5.5rem] rounded-md border-[1.5px] bg-card px-2 text-center font-medium tabular-nums ${now.status === "right" ? "border-live" : "border-fault"}`} /> billion.</span></p>
+        <div role="status" className="mt-3 mb-3 min-h-24 sm:min-h-14">
+          <p className={`text-lg leading-snug font-medium ${now.status === "right" ? "text-live" : "text-fault"}`}>{now.status === "empty" ? "Type a number, such as 155.2" : wrong ? `${said} is wrong. The filing gives ${now.correction}` : `${said} is right`}</p>
+          <p className="mt-1 text-sm">{now.status === "right" ? "The filing supports it, at the precision you wrote." : now.slip?.text}</p>
+        </div>
+        <p className="mt-auto border-t border-line pt-4 text-[13px]">The line in <a href={SOURCE} className="underline underline-offset-2">Microsoft&apos;s annual report</a>, in millions</p>
+        <table className="mt-1 w-full text-right text-[12.5px] tabular-nums sm:text-sm">
+          <thead><tr><td />{row.heads.map((h) => <th key={h} scope="col" className="px-1 pt-1 pb-1 font-normal sm:px-2.5">{h}</th>)}</tr></thead>
+          <tbody><tr><th scope="row" className="pr-1 text-left font-normal text-ink">{row.label}</th>{row.cells.map((c, i) => <td key={c} className={`rounded-md px-1 py-1.5 text-ink sm:px-2.5 ${row.used.includes(i) ? "bg-fill font-medium" : took(i) ? "outline-2 -outline-offset-2 outline-fault" : ""}`}>{c}</td>)}</tr></tbody>
+        </table>
+        <p className="mt-4 text-[13px]">The sum, done again just now</p>
+        <p className="mt-1 font-mono text-sm text-ink">155,237 ÷ 1000 = {now.result ? show(now.result, 3) : "155.237"}</p>
+      </div>
+    </>
+  );
+}
 
 /** The lab's saved verdicts on v05, v09, v03 and v02 against v00, with what both versions did in one case. */
 const CHANGES = [
@@ -38,17 +68,17 @@ export function Release() {
 const EVENTS = 48, BATCH = 8, READ = 5, REPEATS = new Set([14, 30]); // places in the log that hold an event for the second time
 const repeats = (end: number) => [...REPEATS].filter((n) => n < end).length;
 export function Pipeline() {
-  const [saved, setSaved] = useState(0), [lost, setLost] = useState(0), [kills, setKills] = useState(0), done = saved === EVENTS;
+  const [saved, setSaved] = useState(0), [lost, setLost] = useState(0), [stops, setStops] = useState(0), done = saved === EVENTS;
   const say = lost ? `The worker is gone. It had read ${lost} events and saved none. The saved place is still ${saved}, so the next worker reads them again.`
-    : done ? `All ${EVENTS} read, ${EVENTS - REPEATS.size} counted. ${REPEATS.size} came twice and count once. ${kills === 0 ? "Now try it with a killed worker." : `You killed ${kills === 1 ? "a worker" : `${kills} workers`}, and nothing is missing.`}`
+    : done ? `All ${EVENTS} read, ${EVENTS - REPEATS.size} counted. ${REPEATS.size} came twice and count once. ${stops === 0 ? "Now try it with a stopped worker." : `You stopped ${stops === 1 ? "a worker" : `${stops} workers`}, and nothing is missing.`}`
     : saved ? "The counts and the place were saved together, in one step." : "Each square is one event. A worker reads 8, then saves.";
   return (
     <>
-      <Top>Kill the worker in the middle of its work. Is any event lost?</Top>
+      <Top>Stop the worker in the middle of its work. Is any event lost?</Top>
       <div className="mt-4 flex flex-wrap gap-2">
-        {done ? <button type="button" className={pill} onClick={() => { setSaved(0); setKills(0); }}>Start again</button> : <>
+        {done ? <button type="button" className={pill} onClick={() => { setSaved(0); setStops(0); }}>Start again</button> : <>
           <button type="button" className={pill} onClick={() => { setSaved(saved + BATCH); setLost(0); }}>{lost ? "Send the next worker" : "Count the next 8"}</button>
-          <button type="button" className={pill} disabled={lost > 0} onClick={() => { setLost(READ); setKills(kills + 1); }}>Kill the worker</button></>}
+          <button type="button" className={pill} disabled={lost > 0} onClick={() => { setLost(READ); setStops(stops + 1); }}>Stop the worker</button></>}
       </div>
       <div aria-hidden className="mt-6 grid grid-cols-8 gap-1.5 sm:grid-cols-12">{Array.from({ length: EVENTS }, (_, n) => <span key={n} className={`h-6 rounded-[4px] ${n < saved ? (REPEATS.has(n) ? "border-[1.5px] border-line-strong" : "bg-fill") : n < saved + lost ? "border-[1.5px] border-fault" : "bg-disc/40"}`} />)}</div>
       <p className="mt-4 text-sm"><span className="font-medium text-ink tabular-nums">{saved - repeats(saved)} counted</span>, {repeats(saved)} skipped as repeats</p>

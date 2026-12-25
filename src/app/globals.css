@@ -48,6 +48,8 @@
   .wrap { @apply mx-auto w-full max-w-[1180px] px-5 sm:px-8; }
   .label { @apply font-mono text-xs text-meta tabular-nums; }
   .panel { @apply rounded-2xl border border-line bg-card; }
+  /* A sheet of cream paper, the same by day and by night. It carries its own colours. */
+  .paper { --card: #fffdf7; --ink: #23201a; --body: #5a5347; --line: rgb(35 32 26 / 0.16); --accent: #8a4b00; --fill: #f6cf8b; --fault: #ad2f1b; --live: #04694e; color: var(--body); background: #f8f3e6; color-scheme: light; }
   .glass { @apply backdrop-blur-[16px]; background: var(--glass); }
   .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-line-strong px-5 text-sm font-medium text-ink transition-colors duration-200 hover:bg-hover; }
   .btn-go { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-fill px-5 text-sm font-medium text-on-fill transition-[filter] duration-200 hover:brightness-110; }

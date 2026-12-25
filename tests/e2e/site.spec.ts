@@ -85,14 +85,28 @@ test("each project has a small version that answers", async ({ page }) => {
   await page.waitForTimeout(3200); await flood.getByRole("button", { name: "Send 12 at once" }).click(); await expect(flood.locator("[data-lane]").first()).toContainText("13 through"); await expect(flood.locator("[data-lane]").last()).toContainText("10 through");
   const code = quiz.locator("pre"), first = await code.innerText(); await quiz.locator("pre + div button").first().click(); await quiz.getByRole("button", { name: "Next question" }).click(); expect(await code.innerText()).not.toBe(first); await expect(quiz.getByText(/of 1 right so far/)).toBeVisible();
 });
-test("the lab gives its saved verdict, and a killed worker loses no event", async ({ page }) => {
+test("a wrong figure is caught, and a right one passes at its own precision", async ({ page }) => {
+  await page.goto("/"); const one = page.locator("#projects article").first(), box = one.getByRole("textbox"), says = one.getByRole("status"), cell = (n: string) => one.getByRole("cell", { name: n });
+  await expect(one).toHaveAttribute("id", "project-veriledger"); await expect(says).toContainText("$128.5 billion is wrong. The filing gives $155.2 billion"); await expect(cell("128,528")).toHaveClass(/outline-fault/);
+  for (const right of ["155.2", "155", "155.24", "155.237"]) { await box.fill(right); await expect(says).toContainText(`$${right} billion is right`); await expect(box).toHaveAttribute("aria-invalid", "false"); }
+  for (const wrong of ["155.3", "156", "155.23", "15.5"]) { await box.fill(wrong); await expect(says).toContainText(`$${wrong} billion is wrong`); await expect(box).toHaveAttribute("aria-invalid", "true"); }
+  await box.fill(""); await expect(says).toContainText("Type a number");
+  await one.getByRole("button", { name: "Last year's number" }).click(); await expect(says).toContainText("the wrong column"); await one.getByRole("button", { name: "Swap two digits" }).click(); await expect(says).toContainText("$515.2 billion is wrong"); await expect(says).toContainText("Two digits are swapped."); await expect(cell("128,528")).not.toHaveClass(/outline-fault/);
+  await one.getByRole("button", { name: "The filing's figure" }).click(); await expect(box).toHaveValue("155.2"); await expect(says).toContainText("$155.2 billion is right");
+});
+test("each project's main button leads to its live page, the second to its repository", async ({ page }) => {
+  await page.goto("/"); const all = page.locator("#projects article"); await expect(all).toHaveCount(6);
+  for (const one of await all.all()) { const name = (await one.getAttribute("id"))!.replace("project-", ""); await expect(one.locator("a.btn-go")).toHaveAttribute("href", `https://yashk3105.github.io/${name}/`); await expect(one.locator("a.btn")).toHaveAttribute("href", `https://github.com/yashk3105/${name}`); }
+  await page.goto("/projects/black-swan-multi-model-ai-platform/"); await expect(page.locator("article a.btn-go")).toHaveAttribute("href", "https://yashk3105.github.io/black-swan/"); await expect(page.locator('article a.btn[href$="github.com/yashk3105/black-swan"]')).toBeVisible();
+});
+test("the lab gives its saved verdict, and a stopped worker loses no event", async ({ page }) => {
   await page.goto("/"); const lab = page.locator("#project-agent-test-lab"), pipe = page.locator("#project-event-pipeline");
   await lab.getByRole("button", { name: "Read the refund rule only when unsure" }).click(); await expect(lab.getByText("Don't release.")).toBeVisible(); await expect(lab.getByText(/13 of 61 cases/)).toBeVisible();
   await lab.getByRole("button", { name: "End with an offer of more help" }).click(); await expect(lab.getByText("Can't tell.")).toBeVisible();
-  const next = pipe.getByRole("button", { name: "Count the next 8" }), kill = pipe.getByRole("button", { name: "Kill the worker" });
-  await next.click(); await expect(pipe.getByText("8 counted")).toBeVisible(); await kill.click(); await expect(kill).toBeDisabled(); await expect(pipe.getByText("8 counted")).toBeVisible(); await expect(pipe.getByText(/saved place is still 8/)).toBeVisible();
+  const next = pipe.getByRole("button", { name: "Count the next 8" }), stop = pipe.getByRole("button", { name: "Stop the worker" });
+  await next.click(); await expect(pipe.getByText("8 counted")).toBeVisible(); await stop.click(); await expect(stop).toBeDisabled(); await expect(pipe.getByText("8 counted")).toBeVisible(); await expect(pipe.getByText(/saved place is still 8/)).toBeVisible();
   await pipe.getByRole("button", { name: "Send the next worker" }).click(); await expect(pipe.getByText("15 counted")).toBeVisible(); for (let i = 0; i < 4; i++) await next.click();
-  await expect(pipe.getByText("46 counted", { exact: true })).toBeVisible(); await expect(pipe.getByText(/You killed a worker, and nothing is missing/)).toBeVisible();
+  await expect(pipe.getByText("46 counted", { exact: true })).toBeVisible(); await expect(pipe.getByText(/You stopped a worker, and nothing is missing/)).toBeVisible();
 });
 test("the depth gauge reaches 18 m at the bottom of the page", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 }); await page.goto("/"); await page.waitForLoadState("networkidle");
