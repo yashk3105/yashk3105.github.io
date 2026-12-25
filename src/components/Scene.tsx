@@ -53,7 +53,7 @@ function Boundary() {
       <rect x={18} y={36} width={36} height={126} rx={8} stroke="var(--accent)" strokeWidth={1.6} fill="var(--spot)" className="s-scan" />
       <path d="M212 99H296" stroke="var(--accent)" strokeWidth={1.6} pathLength={100} className="s-draw" style={late(1.3)} /><circle cx={212} cy={99} r={4} fill="var(--accent)" />
       <T x={252} y={88} mid ink>Summary</T><T x={252} y={118} mid>only</T>
-      <circle cx={322} cy={99} r={26} stroke="var(--line-strong)" fill="var(--card)" /><T x={322} y={103} mid ink>Claude</T>
+      <circle cx={332} cy={99} r={36} stroke="var(--line-strong)" fill="var(--card)" /><T x={332} y={96} mid ink>AI</T><T x={332} y={109} mid ink>reviewer</T>
     </>
   );
 }

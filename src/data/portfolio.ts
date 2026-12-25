@@ -184,7 +184,7 @@ export const projects: CaseStudy[] = [
     timeframe: "IBM",
     title: "Clinical Agentic AI Platform",
     outcome: "Automates clinical data validation and discrepancy analysis, without patient data ever reaching a model.",
-    tags: ["Claude on Bedrock", "LangChain", "Snowflake"],
+    tags: ["AI reviewer on Bedrock", "LangChain", "Snowflake"],
     summary: {
       problem: "Clinical analysts validated data and investigated discrepancies largely by hand. It was slow, hard to scale and easy to get inconsistent.",
       constraints: "Protected health information could not be exposed to a model, and every flag had to be explainable to the person accountable for it.",
@@ -199,7 +199,7 @@ export const projects: CaseStudy[] = [
       { id: "sources", label: "Clinical data", col: 0, row: 0, kind: "source", what: "Inbound data from several upstream systems.", why: "Arrival is the first point where a problem can be seen, so checks start here.", tradeoff: "Supporting several formats early costs effort and avoids special cases later." },
       { id: "warehouse", label: "Snowflake layer", col: 1, row: 0, kind: "store", what: "SQL and Python checks flag inconsistencies and produce aggregated summaries.", why: "Protected health information stays in this layer. The AI layer can't leak what it never receives.", tradeoff: "Aggregated context makes explanations less specific. In a clinical setting that is the right trade." },
       { id: "agents", label: "LangChain agents", col: 2, row: 0, kind: "service", what: "Separate agents handle validation, exceptions and report writing.", why: "Separate steps can be tested, traced and improved one at a time.", tradeoff: "More moving parts than one prompt, but each failure is visible and recoverable." },
-      { id: "bedrock", label: "Claude on Bedrock", col: 2, row: 1, kind: "model", what: "Explains flagged issues and drafts reports from aggregated data.", why: "Bedrock keeps model access inside the same AWS environment as the rest of the platform.", tradeoff: "A managed service limits tuning options in exchange for simpler governance." },
+      { id: "bedrock", label: "AI reviewer on Bedrock", col: 2, row: 1, kind: "model", what: "Explains flagged issues and drafts reports from aggregated data.", why: "Bedrock keeps model access inside the same AWS environment as the rest of the platform.", tradeoff: "A managed service limits tuning options in exchange for simpler governance." },
       { id: "audit", label: "Agent audit", col: 1, row: 1, kind: "service", what: "Traces execution, results and failures for each run.", why: "Regulated work needs an answer to “why was this flagged?” long after the run.", tradeoff: "Keeping full history costs storage and saves investigations." },
       { id: "analyst", label: "Analyst dashboard", col: 0, row: 1, kind: "human", what: "A Streamlit app on AWS with summaries and issue reports.", why: "Streamlit put a useful tool in front of analysts quickly, in the team's main language.", tradeoff: "Less control over the interface than a custom front end." },
     ],
@@ -259,7 +259,7 @@ export const roles: Role[] = [
     summary: "Architecting production agentic AI, leading engineering teams and delivering enterprise data platforms for healthcare.",
     outcomes: [
       { title: "Agent evaluation", project: "evaluation", context: "Scoring only an agent's final answer showed that it failed, not why.", action: "Built an evaluation pipeline that traces every step, scores it with code checks and a rubric, and sends unclear cases to people.", result: "Higher agent accuracy, with regressions caught before release." },
-      { title: "Clinical agentic AI", project: "clinical", context: "Clinical analysts validated data and chased discrepancies by hand.", action: "Architected an agentic platform with Claude on Amazon Bedrock and LangChain, keeping patient data inside Snowflake.", result: "Validation and reporting run as a traced production workflow, with analysts in control." },
+      { title: "Clinical agentic AI", project: "clinical", context: "Clinical analysts validated data and chased discrepancies by hand.", action: "Architected an agentic platform with an AI reviewer on Amazon Bedrock and LangChain, keeping patient data inside Snowflake.", result: "Validation and reporting run as a traced production workflow, with analysts in control." },
       { title: "Claims automation", project: "modernization", context: "Slow retrieval and manual reports held back healthcare claims.", action: "Led two cross-functional agile teams through warehouse tuning, Python automation, fraud detection and a move to microservices on AWS.", result: "Faster processing and reporting, far less manual work, and automated detection of suspected upcoding." },
       { title: "Patient and provider portal", context: "A life-sciences portal relied on records spread across several databases.", action: "Led discovery with stakeholders, built the matching and de-duplication logic on Salesforce Health Cloud, and redesigned the drug master data.", result: "One consistent view for visitors, and redundant schema removed with zero downtime." },
     ],
@@ -301,7 +301,7 @@ export interface Build { id: "veriledger" | "ai-team" | "mastery" | "rate-limite
 export const builds: Build[] = [
   { id: "veriledger", name: "VeriLedger", kind: "Finance and audit",
     problem: "A wrong figure in a report looks just like a right one, and whoever signs can't check them all.",
-    does: "Checks every figure of a draft against the company's annual report. Claude finds the line, and code looks up the quote and does the sum again. No figure is skipped, and each has a proof a second person can confirm.",
+    does: "Checks every figure of a draft against the company's annual report. An AI reviewer finds the line, and code looks up the quote and does the sum again. No figure is skipped, and each has a proof a second person can confirm.",
     proof: "173 figures in two test drafts: all 41 wrong ones caught, none passed as right, with the key fixed beforehand. The drafts are invented, the filings are real SEC annual reports. Tested December 24, 2026.",
     demo: { label: "Catch a wrong figure", href: "https://yashk3105.github.io/veriledger/" }, source: { label: "Read the code", href: "https://github.com/yashk3105/veriledger" } },
   { id: "agent-test-lab", name: "Agent test lab", kind: "AI evaluation",
@@ -337,7 +337,7 @@ export const skills: Skill[] = [
   { id: "tracing", name: "Agent observability", domain: "ai", context: "Step traces, tool-call records, latency and cost for every run.", projects: ["evaluation", "clinical", "black-swan"] },
   { id: "orchestration", name: "Multi-LLM orchestration", domain: "ai", context: "Routing, limits and fallbacks across Claude, ChatGPT, Gemini and a local model.", projects: ["black-swan"] },
   { id: "langchain", name: "LangChain", domain: "ai", context: "Validation, exception-handling and reporting agents in production.", projects: ["clinical"] },
-  { id: "bedrock", name: "Claude on Bedrock", domain: "ai", context: "Runs the clinical platform's analysis on aggregated data only.", projects: ["clinical"] },
+  { id: "bedrock", name: "AI reviewer on Bedrock", domain: "ai", context: "Runs the clinical platform's analysis on aggregated data only.", projects: ["clinical"] },
   { id: "hitl", name: "Human-in-the-loop", domain: "ai", context: "Review gates where a person approves, corrects or rejects. My AI Team can't approve or merge its own work: nothing is merged without my approval.", projects: ["evaluation", "black-swan", "clinical"] },
 
   { id: "python", name: "Python", domain: "backend", context: "Main language for pipelines, services, agents and evaluation.", projects: ["evaluation", "black-swan", "clinical", "modernization"] },

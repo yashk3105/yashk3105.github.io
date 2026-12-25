@@ -39,18 +39,18 @@ function FindTheFailure() {
 /** Clinical: try to get something past the line. */
 function CrossTheLine() {
   const items = [
-    ["A patient record", false, "Stopped. Protected health information stays in the Snowflake layer. This path never carries a patient record to Claude."],
+    ["A patient record", false, "Stopped. Protected health information stays in the Snowflake layer. This path never carries a patient record to the AI reviewer."],
     ["A raw clinical file", false, "Stopped. SQL and Python check files inside the warehouse, so the check goes to the data and the data doesn’t move."],
-    ["An aggregated summary", true, "It passes. Claude sees aggregated results instead of individual records. The cost is a less specific explanation, and here that is the right trade."],
-    ["A flagged issue", true, "It passes, as aggregated data. The checks decide what is inconsistent. Claude only explains it, and an analyst makes the decision."],
+    ["An aggregated summary", true, "It passes. The AI reviewer sees aggregated results instead of individual records. The cost is a less specific explanation, and here that is the right trade."],
+    ["A flagged issue", true, "It passes, as aggregated data. The checks decide what is inconsistent. The AI reviewer only explains it, and an analyst makes the decision."],
   ] as const;
   const [pick, setPick] = useState<number | null>(null), ok = pick !== null && items[pick][1];
   return (
     <>
-      <p className="text-sm">Choose something and try to send it to Claude.</p>
-      <div role="group" aria-label="Send to Claude" className="mt-5 flex flex-wrap gap-2">{items.map(([name], i) => <button key={name} type="button" aria-pressed={pick === i} onClick={() => setPick(i)} className={pill}>{name}</button>)}</div>
+      <p className="text-sm">Choose something and try to send it to the AI reviewer.</p>
+      <div role="group" aria-label="Send to the AI reviewer" className="mt-5 flex flex-wrap gap-2">{items.map(([name], i) => <button key={name} type="button" aria-pressed={pick === i} onClick={() => setPick(i)} className={pill}>{name}</button>)}</div>
       <div aria-hidden className="relative mt-6 grid h-36 grid-cols-[3fr_2fr] overflow-hidden rounded-xl border border-line-strong font-mono text-xs text-meta">
-        <span className="border-r-2 border-ink/60 bg-canvas p-3.5">Snowflake layer</span><span className="p-3.5 text-right">Claude on Bedrock</span>
+        <span className="border-r-2 border-ink/60 bg-canvas p-3.5">Snowflake layer</span><span className="p-3.5 text-right">AI reviewer on Bedrock</span>
         {pick !== null && <motion.span key={pick} initial={{ left: "4%", x: "0%", opacity: 0 }} animate={ok ? { left: "96%", x: "-100%", opacity: 1 } : { left: ["4%", "60%", "57%"], x: ["0%", "-100%", "-100%"], opacity: 1 }} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           className={`absolute top-[4.25rem] flex items-center gap-2 whitespace-nowrap rounded-2xl max-sm:top-14 max-sm:w-[35%] max-sm:flex-col max-sm:items-start max-sm:gap-1 max-sm:whitespace-normal max-sm:px-2 max-sm:leading-tight [&>svg]:shrink-0 sm:rounded-full border bg-card px-3.5 py-2 text-ink max-sm:text-[11px] ${ok ? "border-accent" : "border-fault"}`}>{ok ? <Check className="size-3.5 text-accent" /> : <X className="size-3.5 text-fault" />}{items[pick][0]}</motion.span>}
       </div>
