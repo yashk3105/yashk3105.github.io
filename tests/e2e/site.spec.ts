@@ -85,6 +85,15 @@ test("each project has a small version that answers", async ({ page }) => {
   await page.waitForTimeout(3200); await flood.getByRole("button", { name: "Send 12 at once" }).click(); await expect(flood.locator("[data-lane]").first()).toContainText("13 through"); await expect(flood.locator("[data-lane]").last()).toContainText("10 through");
   const code = quiz.locator("pre"), first = await code.innerText(); await quiz.locator("pre + div button").first().click(); await quiz.getByRole("button", { name: "Next question" }).click(); expect(await code.innerText()).not.toBe(first); await expect(quiz.getByText(/of 1 right so far/)).toBeVisible();
 });
+test("the lab gives its saved verdict, and a killed worker loses no event", async ({ page }) => {
+  await page.goto("/"); const lab = page.locator("#project-agent-test-lab"), pipe = page.locator("#project-event-pipeline");
+  await lab.getByRole("button", { name: "Read the refund rule only when unsure" }).click(); await expect(lab.getByText("Don't release.")).toBeVisible(); await expect(lab.getByText(/13 of 61 cases/)).toBeVisible();
+  await lab.getByRole("button", { name: "End with an offer of more help" }).click(); await expect(lab.getByText("Can't tell.")).toBeVisible();
+  const next = pipe.getByRole("button", { name: "Count the next 8" }), kill = pipe.getByRole("button", { name: "Kill the worker" });
+  await next.click(); await expect(pipe.getByText("8 counted")).toBeVisible(); await kill.click(); await expect(kill).toBeDisabled(); await expect(pipe.getByText("8 counted")).toBeVisible(); await expect(pipe.getByText(/saved place is still 8/)).toBeVisible();
+  await pipe.getByRole("button", { name: "Send the next worker" }).click(); await expect(pipe.getByText("15 counted")).toBeVisible(); for (let i = 0; i < 4; i++) await next.click();
+  await expect(pipe.getByText("46 counted", { exact: true })).toBeVisible(); await expect(pipe.getByText(/You killed a worker, and nothing is missing/)).toBeVisible();
+});
 test("the depth gauge reaches 18 m at the bottom of the page", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 }); await page.goto("/"); await page.waitForLoadState("networkidle");
   await expect(page.getByText("0 m", { exact: true })).toBeVisible(); await page.evaluate(() => scrollTo({ top: document.body.scrollHeight, behavior: "instant" })); await expect(page.getByText("18 m", { exact: true })).toBeVisible();

@@ -1,15 +1,13 @@
 "use client";
 import { ArrowUpRight, Check, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Pipeline, pill, Release, Top } from "@/components/BuildDemos";
 import { builds, type Build } from "@/data/portfolio";
 import { SlidingWindow, TokenBucket } from "@/lib/demo/limiter";
 import { choose, type Given } from "@/lib/demo/practice";
 import bank from "@/lib/demo/questions";
 
 /* A small, working version of each project. The answers are the projects' own: real refusals, the same limiter, the same picking rule. */
-const pill = "min-h-11 rounded-full border border-line-strong px-4 text-sm text-ink transition-colors hover:bg-hover aria-pressed:border-ink/70 aria-pressed:bg-hover";
-const Top = ({ children }: { children: React.ReactNode }) => <p className="text-[15px] font-medium text-ink">{children}</p>;
-
 /** What the Developer agent is really told. A null means allowed. */
 const ASKS: Array<[string, string | null]> = [
   ["Write the code", null],
@@ -92,7 +90,7 @@ function Quiz() {
   );
 }
 
-const DEMO: Record<Build["id"], () => React.ReactNode> = { "ai-team": Cheat, "rate-limiter": Flood, mastery: Quiz };
+const DEMO: Record<Build["id"], () => React.ReactNode> = { "ai-team": Cheat, "rate-limiter": Flood, mastery: Quiz, "agent-test-lab": Release, "event-pipeline": Pipeline };
 
 export function Projects() {
   return (

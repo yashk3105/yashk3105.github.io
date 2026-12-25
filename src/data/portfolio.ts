@@ -296,7 +296,7 @@ export const domains: Array<{ id: DomainId; label: string }> = [
 ];
 
 /** Projects with a live demo. Each leads with the business problem, and has a small version on the page (Projects.tsx). */
-export interface Build { id: "ai-team" | "mastery" | "rate-limiter"; name: string; kind: string; problem: string; does: string; /** A counted fact, with the day it was counted. */ proof: string; demo: { label: string; href: string }; source: { label: string; href: string } }
+export interface Build { id: "ai-team" | "mastery" | "rate-limiter" | "agent-test-lab" | "event-pipeline"; name: string; kind: string; problem: string; does: string; /** A counted fact, with the day it was counted. */ proof: string; demo: { label: string; href: string }; source: { label: string; href: string } }
 export const builds: Build[] = [
   { id: "ai-team", name: "AI Team", kind: "AI agents",
     problem: "AI writes code faster than people can check it, and says it's done when it isn't.",
@@ -313,6 +313,16 @@ export const builds: Build[] = [
     does: "Every answer decides the next question, and every mistake gets its own explanation. The choice is made by plain code, so it's instant and free.",
     proof: "118 lessons and 592 practice questions, from Python and SQL to AI engineering. Every example is run before it is published. Counted December 23, 2026.",
     demo: { label: "Watch it adapt", href: "https://yashk3105.github.io/mastery/" }, source: { label: "How it works", href: "https://github.com/yashk3105/mastery" } },
+  { id: "agent-test-lab", name: "Agent test lab", kind: "AI evaluation",
+    problem: "One changed line can make an AI agent pay a refund nobody is owed, and still reply politely.",
+    does: "Runs the old and the new version on the same 61 cases, ten times each. Fixed rules judge every run, then it says whether to release and shows the step where the two part.",
+    proof: "It flagged all 9 faults planted in the test agent. For the 4 harmless changes it answered “can't tell”, and never “don't release”. The shop is invented and the model scripted.",
+    demo: { label: "Compare versions", href: "https://yashk3105.github.io/agent-test-lab/" }, source: { label: "Read the demo's code", href: "https://github.com/yashk3105/agent-test-lab" } },
+  { id: "event-pipeline", name: "Event pipeline", kind: "Python and PostgreSQL",
+    problem: "When a data job crashes halfway, events go missing or count twice, and nobody notices.",
+    does: "Counts a stream of events that arrive twice, late or out of order. Each batch and its place in the stream are saved in one step, so a crash loses nothing.",
+    proof: "In one test, 5 workers are killed one after another while 3000 invented events are counted. The result is the same as with one worker that nobody stops.",
+    demo: { label: "Kill a worker", href: "https://yashk3105.github.io/event-pipeline/" }, source: { label: "Read the demo's code", href: "https://github.com/yashk3105/event-pipeline" } },
 ];
 
 export const skills: Skill[] = [
