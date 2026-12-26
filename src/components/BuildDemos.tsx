@@ -1,8 +1,8 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { check, show, tries, type Figure as Entry } from "@/lib/demo/check";
 
-/* Small versions of VeriLedger, the Agent test lab and the Event pipeline. Projects.tsx shows them, and shares the button and the first line. */
+/* Small versions of VeriLedger, the Agent test lab, the Event pipeline and The Climb. Projects.tsx shows them, and shares the button and the first line. */
 export const pill = "min-h-11 rounded-full border border-line-strong px-4 text-sm text-ink transition-colors hover:bg-hover aria-pressed:border-ink/70 aria-pressed:bg-hover disabled:opacity-50";
 export const Top = ({ children }: { children: React.ReactNode }) => <p className="text-[15px] font-medium text-ink">{children}</p>;
 
@@ -83,6 +83,47 @@ export function Pipeline() {
       <div aria-hidden className="mt-6 grid grid-cols-8 gap-1.5 sm:grid-cols-12">{Array.from({ length: EVENTS }, (_, n) => <span key={n} className={`h-6 rounded-[4px] ${n < saved ? (REPEATS.has(n) ? "border-[1.5px] border-line-strong" : "bg-fill") : n < saved + lost ? "border-[1.5px] border-fault" : "bg-disc/40"}`} />)}</div>
       <p className="mt-4 text-sm"><span className="font-medium text-ink tabular-nums">{saved - repeats(saved)} counted</span>, {repeats(saved)} skipped as repeats</p>
       <p aria-live="polite" className="mt-auto min-h-20 pt-5 text-[15px] leading-relaxed">{say}</p>
+    </>
+  );
+}
+
+/** The sector Rail of The Climb's invented market: five of its eight figures, computed by the-climb-demo/stand.js. now and usual are places on the ruler, in percent. */
+const RAIL = [
+  { id: "above200", label: "Above their 200-day average", short: "Above 200-day average", value: "3 of 12", usualText: "8", now: 0, usual: 63.38 },
+  { id: "swing", label: "Daily swing", short: "Daily swing", value: "0.64%", usualText: "0.64%", now: 7.03, usual: 6.92 },
+  { id: "growth", label: "Sales growth, middle company", short: "Sales growth", value: "+60.7%", usualText: "+60.3%", now: 100, usual: 99.48 },
+  { id: "margin", label: "Margin, middle company", short: "Margin", value: "13.6%", usualText: "13.3%", now: 48.24, usual: 45.49 },
+  { id: "sales", label: "Insider sales", short: "Insider sales", value: "2 of 12", usualText: "2", now: 14.29, usual: 11.11 },
+];
+const HEADLINE = "3 of 12 Rail companies stand above their 200-day average, usually 8.";
+const furthest = RAIL.reduce((a, b) => (Math.abs(b.now - b.usual) > Math.abs(a.now - a.usual) ? b : a));
+const same = (r: (typeof RAIL)[number]) => r.value.split(" of ")[0] === r.usualText;
+export function Usual() {
+  const [pick, setPick] = useState<string | null>(null), first = useRef<HTMLButtonElement>(null), one = RAIL.find((r) => r.id === pick), open = Boolean(one);
+  return (
+    <>
+      <Top>One of these five is far from its own usual. Which?</Top>
+      <p className="mt-1 text-sm">Rail, in an invented market.</p>
+      <div className="mt-4 grid gap-1.5">
+        {RAIL.map((r, i) => (
+          <button key={r.id} ref={i ? undefined : first} type="button" aria-pressed={pick === r.id} onClick={() => setPick(r.id)} className={`${pill} grid grid-cols-[minmax(0,1fr)_6.5rem] items-center gap-4 rounded-xl! py-2 text-left sm:grid-cols-[minmax(0,1fr)_11rem]`}>
+            <span className="flex flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-3">
+              <span className="sm:hidden">{r.short}</span><span className="hidden sm:inline">{r.label}</span>
+              <span className="sm:text-right"><span className="font-mono tabular-nums">{r.value}</span><span className="ml-2 text-[13px] text-meta sm:ml-0 sm:block">usual {open ? r.usualText : "?"}</span></span>
+            </span>
+            <span aria-hidden className="relative mx-2 block h-6">
+              <span className="absolute -inset-x-2 top-1/2 h-px bg-line-strong" />
+              <span className={`absolute top-1/2 h-2 -translate-y-1/2 rounded-full transition-[width,left] duration-700 motion-reduce:transition-none ${r === furthest ? "bg-fill" : "bg-ink/40"}`} style={{ left: `${open ? Math.min(r.now, r.usual) : r.now}%`, width: `${open ? Math.abs(r.now - r.usual) : 0}%` }} />
+              <span className={`absolute top-1/2 size-4 -translate-1/2 rounded-full border-[1.5px] border-ink transition-opacity duration-700 motion-reduce:transition-none ${open ? "" : "opacity-0"}`} style={{ left: `${r.usual}%` }} />
+              <span className="absolute top-1/2 size-2 -translate-1/2 rounded-full bg-ink" style={{ left: `${r.now}%` }} />
+            </span>
+          </button>
+        ))}
+      </div>
+      <div className="mt-auto flex min-h-52 flex-col items-start gap-3 pt-5 sm:min-h-28 sm:flex-row sm:justify-between sm:gap-6">
+        <p role="status" className="text-[15px] leading-relaxed">{!one ? "Choose a figure. The ring that shows its usual comes after." : one === furthest ? `Yes. ${HEADLINE}` : `${one.label}: ${one.value}, ${same(one) ? "" : "close to "}this sector's usual${same(one) ? "" : ` of ${one.usualText}`}. The one far from usual: ${HEADLINE}`}</p>
+        {one && <button type="button" className={`${pill} shrink-0`} onClick={() => { setPick(null); first.current?.focus({ preventScroll: true }); }}>Try again</button>}
+      </div>
     </>
   );
 }

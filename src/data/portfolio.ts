@@ -297,7 +297,7 @@ export const domains: Array<{ id: DomainId; label: string }> = [
 ];
 
 /** Projects with a live demo. Each leads with the business problem, and has a small version on the page (Projects.tsx). */
-export interface Build { id: "veriledger" | "ai-team" | "mastery" | "rate-limiter" | "agent-test-lab" | "event-pipeline"; name: string; kind: string; problem: string; does: string; /** A counted fact, with the day it was counted. */ proof: string; demo: { label: string; href: string }; source: { label: string; href: string } }
+export interface Build { id: "veriledger" | "ai-team" | "mastery" | "rate-limiter" | "agent-test-lab" | "event-pipeline" | "the-climb-demo"; name: string; kind: string; problem: string; does: string; /** A counted fact, with the day it was counted. */ proof: string; demo: { label: string; href: string }; source: { label: string; href: string } }
 export const builds: Build[] = [
   { id: "veriledger", name: "VeriLedger", kind: "Finance and audit",
     problem: "A wrong figure in a report looks just like a right one, and whoever signs can't check them all.",
@@ -314,6 +314,11 @@ export const builds: Build[] = [
     does: "Eight roles, from researcher to final checker, each with its own permissions. A step passes only with proof on record, and nothing is merged without my approval.",
     proof: "34 tasks approved across four projects, and 18 lessons written from its own mistakes. Counted December 23, 2026.",
     demo: { label: "Try to cheat", href: "https://yashk3105.github.io/ai-team/" }, source: { label: "How it works", href: "https://github.com/yashk3105/ai-team" } },
+  { id: "the-climb-demo", name: "The Climb", kind: "Market data, made readable",
+    problem: "A screen full of numbers doesn't say which one is unusual today.",
+    does: "Puts the market's figures beside their own usual, on 14 pages, so the unusual one stands out. It says where things stand and makes no forecast.",
+    proof: "120 forecasting rules were tested on 2017 to 2024. None showed which sector would beat the market, so the app makes no forecast. The page runs on an invented market; the app is private. Counted December 26, 2026.",
+    demo: { label: "Spot the unusual figure", href: "https://yashk3105.github.io/the-climb-demo/" }, source: { label: "Read the demo's code", href: "https://github.com/yashk3105/the-climb-demo" } },
   { id: "event-pipeline", name: "Event pipeline", kind: "Python and PostgreSQL",
     problem: "When a data job crashes halfway, events go missing or count twice, and nobody notices.",
     does: "Counts a stream of events that arrive twice, late or out of order. Each batch and its place in the stream are saved in one step, so a crash loses nothing.",

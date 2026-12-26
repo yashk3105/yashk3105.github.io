@@ -95,7 +95,7 @@ test("a wrong figure is caught, and a right one passes at its own precision", as
   await one.getByRole("button", { name: "The filing's figure" }).click(); await expect(box).toHaveValue("155.2"); await expect(says).toContainText("$155.2 billion is right");
 });
 test("each project's main button leads to its live page, the second to its repository", async ({ page }) => {
-  await page.goto("/"); const all = page.locator("#projects article"); await expect(all).toHaveCount(6);
+  await page.goto("/"); const all = page.locator("#projects article"); await expect(all).toHaveCount(7);
   for (const one of await all.all()) { const name = (await one.getAttribute("id"))!.replace("project-", ""); await expect(one.locator("a.btn-go")).toHaveAttribute("href", `https://yashk3105.github.io/${name}/`); await expect(one.locator("a.btn")).toHaveAttribute("href", `https://github.com/yashk3105/${name}`); }
   await page.goto("/projects/black-swan-multi-model-ai-platform/"); await expect(page.locator("article a.btn-go")).toHaveAttribute("href", "https://yashk3105.github.io/black-swan/"); await expect(page.locator('article a.btn[href$="github.com/yashk3105/black-swan"]')).toBeVisible();
 });
@@ -107,6 +107,12 @@ test("the lab gives its saved verdict, and a stopped worker loses no event", asy
   await next.click(); await expect(pipe.getByText("8 counted")).toBeVisible(); await stop.click(); await expect(stop).toBeDisabled(); await expect(pipe.getByText("8 counted")).toBeVisible(); await expect(pipe.getByText(/saved place is still 8/)).toBeVisible();
   await pipe.getByRole("button", { name: "Send the next worker" }).click(); await expect(pipe.getByText("15 counted")).toBeVisible(); for (let i = 0; i < 4; i++) await next.click();
   await expect(pipe.getByText("46 counted", { exact: true })).toBeVisible(); await expect(pipe.getByText(/You stopped a worker, and nothing is missing/)).toBeVisible();
+});
+test("the largest figure is not the unusual one, and the rings show which one is", async ({ page }) => {
+  await page.goto("/"); const climb = page.locator("#project-the-climb-demo"), says = climb.getByRole("status"), growth = climb.getByRole("button", { name: /Sales growth/ });
+  await expect(climb.getByText("usual ?")).toHaveCount(5); await growth.click(); await expect(says).toContainText("this sector's usual"); await expect(says).toContainText("The one far from usual"); await expect(climb.getByText("usual ?")).toHaveCount(0);
+  await climb.getByRole("button", { name: "Try again" }).click(); await expect(climb.getByText("usual ?")).toHaveCount(5); await expect(climb.getByRole("button").first()).toBeFocused();
+  await climb.getByRole("button", { name: /200-day average/ }).click(); await expect(says).toContainText("Yes.");
 });
 test("the depth gauge reaches 18 m at the bottom of the page", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 }); await page.goto("/"); await page.waitForLoadState("networkidle");
