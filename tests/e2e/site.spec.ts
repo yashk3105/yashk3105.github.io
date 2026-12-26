@@ -108,11 +108,12 @@ test("the lab gives its saved verdict, and a stopped worker loses no event", asy
   await pipe.getByRole("button", { name: "Send the next worker" }).click(); await expect(pipe.getByText("15 counted")).toBeVisible(); for (let i = 0; i < 4; i++) await next.click();
   await expect(pipe.getByText("46 counted", { exact: true })).toBeVisible(); await expect(pipe.getByText(/You stopped a worker, and nothing is missing/)).toBeVisible();
 });
-test("the largest figure is not the unusual one, and the rings show which one is", async ({ page }) => {
-  await page.goto("/"); const climb = page.locator("#project-the-climb-demo"), says = climb.getByRole("status"), growth = climb.getByRole("button", { name: /Sales growth/ });
-  await expect(climb.getByText("usual ?")).toHaveCount(5); await growth.click(); await expect(says).toContainText("this sector's usual"); await expect(says).toContainText("The one far from usual"); await expect(climb.getByText("usual ?")).toHaveCount(0);
-  await climb.getByRole("button", { name: "Try again" }).click(); await expect(climb.getByText("usual ?")).toHaveCount(5); await expect(climb.getByRole("button").first()).toBeFocused();
-  await climb.getByRole("button", { name: /200-day average/ }).click(); await expect(says).toContainText("Yes.");
+test("the same day read twice: the loud sector gives way to the unusual one", async ({ page }) => {
+  await page.goto("/"); const climb = page.locator("#project-the-climb-demo"), says = climb.getByRole("status"), screen = climb.getByRole("radio", { name: "As a screen shows it" }), usual = climb.getByRole("radio", { name: "Against its own usual" });
+  await expect(climb.locator("svg[aria-hidden] circle.stroke-card")).toHaveCount(96); await expect(screen).toBeChecked(); await expect(says).toContainText("Power: Kelbarrow Power rose 7.4%.");
+  const far = () => climb.locator('g[data-sector="Shipping"] circle').evaluateAll((all) => Math.min(...all.map((c) => new DOMMatrix(getComputedStyle(c).transform).e)));
+  expect(await far()).toBeLessThan(100); await usual.click(); await expect(says).toContainText("Shipping: All 12 traded more than twice their usual money."); await expect.poll(far).toBeGreaterThan(146);
+  await usual.press("ArrowLeft"); await expect(screen).toBeChecked(); await expect(screen).toBeFocused(); await expect(says).toContainText("Power");
 });
 test("the depth gauge reaches 18 m at the bottom of the page", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 }); await page.goto("/"); await page.waitForLoadState("networkidle");

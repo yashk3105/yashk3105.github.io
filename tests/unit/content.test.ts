@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import { describe, expect, it } from "vitest";
+import * as climb from "@/data/climb";
 import * as data from "@/data/portfolio";
 import { getLens, prioritize } from "@/lib/lens";
 
@@ -29,6 +30,13 @@ describe("content", () => {
   });
   it("gives each project a counted fact, and the hero three", () => { for (const b of data.builds) expect(b.proof).toMatch(/\d/); expect(profile.proof).toHaveLength(3); expect(JSON.stringify(data.builds)).not.toMatch(/six agents/i); });
   it("has the résumé file it links to", () => expect(fs.statSync(`public${profile.resumePdf}`).size).toBeGreaterThan(10_000));
+});
+describe("The Climb's ring", () => {
+  it("holds 96 companies, and only Shipping's twelve passed twice their usual", () => {
+    expect(climb.sectors.flatMap((s) => s.dots)).toHaveLength(96); expect(climb.readings.usual.name).toBe("Shipping");
+    for (const s of climb.sectors) expect(s.dots.filter((d) => d[2] > 1.46)).toHaveLength(s.name === "Shipping" ? 12 : 0);
+    const rose = climb.sectors.flatMap((s) => s.dots).filter((d) => d[1] > 1).length; expect(climb.readings.price.more).toContain(`${rose} of the 96`);
+  });
 });
 describe("role lens", () => {
   it("moves the listed items first and keeps the rest", () => expect(prioritize([{ id: "a" }, { id: "b" }, { id: "c" }], ["c", "a"]).map((x) => x.id)).toEqual(["c", "a", "b"]));

@@ -1,5 +1,6 @@
 "use client";
-import { useRef, useState } from "react";
+import { useState } from "react";
+import { readings, sectors, type Reading } from "@/data/climb";
 import { check, show, tries, type Figure as Entry } from "@/lib/demo/check";
 
 /* Small versions of VeriLedger, the Agent test lab, the Event pipeline and The Climb. Projects.tsx shows them, and shares the button and the first line. */
@@ -87,43 +88,44 @@ export function Pipeline() {
   );
 }
 
-/** The sector Rail of The Climb's invented market: five of its eight figures, computed by the-climb-demo/stand.js. now and usual are places on the ruler, in percent. */
-const RAIL = [
-  { id: "above200", label: "Above their 200-day average", short: "Above 200-day average", value: "3 of 12", usualText: "8", now: 0, usual: 63.38 },
-  { id: "swing", label: "Daily swing", short: "Daily swing", value: "0.64%", usualText: "0.64%", now: 7.03, usual: 6.92 },
-  { id: "growth", label: "Sales growth, middle company", short: "Sales growth", value: "+60.7%", usualText: "+60.3%", now: 100, usual: 99.48 },
-  { id: "margin", label: "Margin, middle company", short: "Margin", value: "13.6%", usualText: "13.3%", now: 48.24, usual: 45.49 },
-  { id: "sales", label: "Insider sales", short: "Insider sales", value: "2 of 12", usualText: "2", now: 14.29, usual: 11.11 },
-];
-const HEADLINE = "3 of 12 Rail companies stand above their 200-day average, usually 8.";
-const furthest = RAIL.reduce((a, b) => (Math.abs(b.now - b.usual) > Math.abs(a.now - a.usual) ? b : a));
-const same = (r: (typeof RAIL)[number]) => r.value.split(" of ")[0] === r.usualText;
-export function Usual() {
-  const [pick, setPick] = useState<string | null>(null), first = useRef<HTMLButtonElement>(null), one = RAIL.find((r) => r.id === pick), open = Boolean(one);
+/** The Climb's invented market twice on one ring: 96 companies by price, then by money against their own usual. A dot moves along its ray, so its angle never changes. */
+const RING = 100, REACH = 193, READINGS: Array<[Reading, string]> = [["price", "As a screen shows it"], ["usual", "Against its own usual"]];
+const arc = ([a, b]: readonly [number, number]) => { const at = (d: number) => `${(Math.sin((d * Math.PI) / 180) * 178).toFixed(1)} ${(-Math.cos((d * Math.PI) / 180) * 178).toFixed(1)}`; return `M${at(a)}A178 178 0 0 1 ${at(b)}`; };
+const glide = "transition-[transform,fill,opacity] duration-1000 ease-in-out motion-reduce:transition-none";
+export function TwoReadings() {
+  const [reading, setReading] = useState<Reading>("price"), now = readings[reading], price = reading === "price";
   return (
     <>
-      <Top>One of these five is far from its own usual. Which?</Top>
-      <p className="mt-1 text-sm">Rail, in an invented market.</p>
-      <div className="mt-4 grid gap-1.5">
-        {RAIL.map((r, i) => (
-          <button key={r.id} ref={i ? undefined : first} type="button" aria-pressed={pick === r.id} onClick={() => setPick(r.id)} className={`${pill} grid grid-cols-[minmax(0,1fr)_6.5rem] items-center gap-4 rounded-xl! py-2 text-left sm:grid-cols-[minmax(0,1fr)_11rem]`}>
-            <span className="flex flex-col sm:flex-row sm:items-center sm:justify-between sm:gap-3">
-              <span className="sm:hidden">{r.short}</span><span className="hidden sm:inline">{r.label}</span>
-              <span className="sm:text-right"><span className="font-mono tabular-nums">{r.value}</span><span className="ml-2 text-[13px] text-meta sm:ml-0 sm:block">usual {open ? r.usualText : "?"}</span></span>
-            </span>
-            <span aria-hidden className="relative mx-2 block h-6">
-              <span className="absolute -inset-x-2 top-1/2 h-px bg-line-strong" />
-              <span className={`absolute top-1/2 h-2 -translate-y-1/2 rounded-full transition-[width,left] duration-700 motion-reduce:transition-none ${r === furthest ? "bg-fill" : "bg-ink/40"}`} style={{ left: `${open ? Math.min(r.now, r.usual) : r.now}%`, width: `${open ? Math.abs(r.now - r.usual) : 0}%` }} />
-              <span className={`absolute top-1/2 size-4 -translate-1/2 rounded-full border-[1.5px] border-ink transition-opacity duration-700 motion-reduce:transition-none ${open ? "" : "opacity-0"}`} style={{ left: `${r.usual}%` }} />
-              <span className="absolute top-1/2 size-2 -translate-1/2 rounded-full bg-ink" style={{ left: `${r.now}%` }} />
-            </span>
-          </button>
+      <Top>The same day, read twice. Which sector is unusual?</Top>
+      <fieldset className="mt-4 grid grid-cols-2 rounded-full border border-line-strong p-1 text-center text-[13px] sm:w-fit sm:text-sm">
+        <legend className="sr-only">How to read the day</legend>
+        {READINGS.map(([key, name]) => (
+          <label key={key} className="relative flex min-h-11 cursor-pointer items-center justify-center rounded-full px-2 leading-tight text-ink transition-colors hover:bg-hover has-checked:bg-ink has-checked:text-canvas has-focus-visible:outline-2 has-focus-visible:outline-offset-3 has-focus-visible:outline-accent sm:px-5">
+            <input type="radio" name="climb-reading" value={key} checked={reading === key} onChange={() => setReading(key)} className="absolute inset-0 cursor-pointer appearance-none rounded-full outline-none" />{name}
+          </label>
         ))}
+      </fieldset>
+      <div className="relative mx-auto mt-5 w-full max-w-[25rem]">
+        <svg aria-hidden viewBox={`${-REACH} ${-REACH} ${2 * REACH} ${2 * REACH}`} className="block w-full">
+          {sectors.map((s) => <path key={s.name} d={arc(s.arc)} fill="none" className={`transition-colors duration-700 motion-reduce:transition-none ${s.name === now.name ? "stroke-ink" : "stroke-line-strong"}`} strokeWidth={s.name === now.name ? 2.5 : 1} />)}
+          <circle r={RING} fill="none" className="stroke-ink/15" strokeWidth="9" /><circle r={RING} fill="none" className="stroke-ink" strokeWidth="1.8" />
+          {sectors.flatMap((s) => s.dots.map(([angle, byPrice, byUsual, size]) => {
+            const out = ((price ? byPrice : byUsual) - 1) * RING, fill = price ? (byPrice > 1 ? "fill-live" : "fill-fault") : s.name === now.name ? "fill-accent" : "fill-meta";
+            return (
+              <g key={angle} data-sector={s.name} transform={`rotate(${angle - 90})`} className={fill}>
+                <rect y={-size * 55} width="1" height={size * 110} className={`${glide} opacity-30`} style={{ transform: `translateX(${RING}px) scaleX(${out.toFixed(1)})` }} />
+                <circle r={(size * 118).toFixed(1)} className={`${glide} stroke-card`} strokeWidth="1" style={{ transform: `translateX(${(RING + out).toFixed(1)}px)` }} />
+              </g>
+            );
+          }))}
+        </svg>
+        <div className="pointer-events-none absolute inset-0 m-auto flex h-fit w-[38%] flex-col items-center text-center">
+          <p className="text-[12px] leading-tight sm:text-[13px]">{now.kicker}</p><p className="mt-1 text-xl font-semibold tracking-tight text-ink sm:text-2xl">{now.name}</p>
+        </div>
       </div>
-      <div className="mt-auto flex min-h-52 flex-col items-start gap-3 pt-5 sm:min-h-28 sm:flex-row sm:justify-between sm:gap-6">
-        <p role="status" className="text-[15px] leading-relaxed">{!one ? "Choose a figure. The ring that shows its usual comes after." : one === furthest ? `Yes. ${HEADLINE}` : `${one.label}: ${one.value}, ${same(one) ? "" : "close to "}this sector's usual${same(one) ? "" : ` of ${one.usualText}`}. The one far from usual: ${HEADLINE}`}</p>
-        {one && <button type="button" className={`${pill} shrink-0`} onClick={() => { setPick(null); first.current?.focus({ preventScroll: true }); }}>Try again</button>}
-      </div>
+      <p className="mt-3 text-center text-[13px] text-meta">{price ? "The ring is no change. Outside it a price rose, inside it fell." : "The ring is each company's usual trading. Further out, more money than usual."}</p>
+      <p role="status" className="mt-auto min-h-24 pt-4 text-[15px] leading-relaxed sm:min-h-18"><span className="font-medium text-ink">{now.name}: {now.line}.</span> {now.more}</p>
+      <p className="mt-1 text-[13px] text-meta">96 companies in an invented market.</p>
     </>
   );
 }
